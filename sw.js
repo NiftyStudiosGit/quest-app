@@ -1,7 +1,7 @@
 // Service worker: lets the installed app open offline.
 // Network first, so a new deploy shows up the next time the app opens online; the cache is only a fallback.
-// build.py replaces 20261123-223430 with a timestamp so every build gets a fresh cache.
-const CACHE = 'qv-20261123-223430';
+// build.py replaces 20261205-171211 with a timestamp so every build gets a fresh cache.
+const CACHE = 'qv-20261205-171211';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
