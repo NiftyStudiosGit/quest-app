@@ -3108,7 +3108,7 @@ function drawShop(now){
   const FLOOR=214, sk=SKIES[getTod()], forge=ui.shopRoom==='forge';
   if (forge) forgeRoom(x,r,now,FLOOR); else shopRoom(x,r,FLOOR,sk);
   // the NPC behind the counter (always her, in a different disguise)
-  const vk=forge?'vill_smith':'vill_shop', bob=Math.round(Math.sin(now/500)); spr(x,vk,0,420,(forge?177:160)+bob,{flip:true});   // shop: feet where the old sprite stood; forge: head where it was (owner liked it)
+  const vk=forge?'vill_smith':'vill_shop', bob=Math.round(Math.sin(now/500)); spr(x,vk,0,420,(forge?189:160)+bob,{flip:true});   // feet where the old sprites stood; one scale for her everywhere (counters get redone later)
   // counter (shop) or workbench (forge)
   if (forge){ r(316,150,164,FLOOR-150+6,'#4a4652'); r(316,150,164,8,'#7a7484'); r(316,158,164,2,'#2e2a36'); for(let i=336;i<480;i+=36) r(i,160,2,FLOOR-154,'#3a3644');
     r(340,128,4,22,'#8a5530'); r(330,122,24,10,'#5a5a66'); r(330,122,24,2,'#9a9aaa'); }
