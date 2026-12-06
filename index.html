@@ -2442,13 +2442,13 @@ function drawActivity(now){
   if (act.k==='nap'){ shadow(HERO_X+60,G+4,60); heroSpr(ctx,'nap',now,HERO_X+20,G+4); spr(ctx,'sheep_grass',Math.floor(now/120),540,G+10,{flip:true}); return; }
   if (act.k==='sheep'){ shadow(HERO_X+40,G+2,40); heroSpr(ctx,'idle',now,HERO_X+40,G); spr(ctx,'sheep_grass',Math.floor(now/120),440,G+4,{flip:true}); spr(ctx,'sheep_grass',Math.floor(now/120)+5,620,G-14); spr(ctx,'sheep_grass',Math.floor(now/130)+2,540,G+30,{flip:true}); return; }
   if (act.k==='train'){
-    const f=Math.floor(t/110), cyc=f%8, hit=cyc===3;
+    const f=Math.floor(t/110), cyc=f%6, hit=cyc===3;   // wind-up, then the hit, repeating (owner, Dec 6: no idle between)
     const wob=hit?0.12:0;
     ctx.save(); ctx.translate(500,G+4); ctx.rotate(wob);
     rect(-5,-120,10,124,'#7a4a28'); rect(-30,-110,60,54,'#e8c994'); rect(-30,-110,60,6,'#f4dca8'); rect(-34,-90,68,10,'#b8803f'); rect(-12,-94,24,24,'#e04a3c'); rect(-5,-87,10,10,'#ffffff'); rect(-20,-148,40,38,'#e8c994'); rect(-10,-134,5,5,'#5a3418'); rect(6,-134,5,5,'#5a3418');
     ctx.restore();
-    shadow(340,G+2,40); heroSpr(ctx,cyc<3?'dummyWind':cyc<5?'dummy':'idle',now,340,G);
-    if (cyc>=3 && cyc<5 && S.cls==='warrior') heroFx('warrior',380,G-70);
+    shadow(340,G+2,40); heroSpr(ctx,cyc<3?'dummyWind':'dummy',now,340,G);
+    if (cyc>=3 && S.cls==='warrior') heroFx('warrior',380,G-70);
     if (hit && !act.flags[f]){ act.flags[f]=1; floats.push({x:490,y:G-170,text:String(1+Math.floor(Math.random()*9)),life:30,c:'#ffffff'}); for(let k=0;k<6;k++) parts.push({x:490,y:G-90,vx:(Math.random()-.5)*5,vy:-Math.random()*4,g:.2,life:24,c:'#f4dca8',sz:4}); }
     return;
   }
