@@ -614,7 +614,18 @@ function hiCanvas(cv, K=3){ const x=cv.getContext('2d'); if (cv._k) return x;
   x.setTransform=(a,b,c,d,e,f)=>st(a*K,b*K,c*K,d*K,e*K,f*K); x.resetTransform=()=>x.setTransform(1,0,0,1,0,0);
   x.setTransform(1,0,0,1,0,0); return x; }
 const cache=new Map(); const memo=(k,fn)=>{ if(!cache.has(k)) cache.set(k,fn()); return cache.get(k); };
-const urlCache=new WeakMap(); const url=c=>{ if(!urlCache.has(c)) urlCache.set(c,c.toDataURL()); return urlCache.get(c); };
+const urlCache=new WeakMap(); const url=(c,cssH)=>{ if(c._res) c=shrink(c,cssH||c.height/c._res);   // smooth art: never shown from a much bigger image
+  if(!urlCache.has(c)) urlCache.set(c,c.toDataURL()); return urlCache.get(c); };
+// big smooth art shown small: halve it step by step to the size it's shown at (times the screen's pixel ratio), so <img> and canvas
+// downscaling never skips pixels (a single big jump looks jagged, like pixel art, on low-density screens)
+function shrink(c, cssH){ return shrinkPx(c, cssH*Math.max(1,devicePixelRatio||1)*1.25); }
+function shrinkPx(c, px){       // px = the height it will be drawn at, in real screen/buffer pixels
+  const want=Math.max(8,Math.ceil(px/8)*8); if (c.height<=want*1.5) return c;   // in 8 px steps, so a squash doesn't make a new copy every frame
+  return memo('shrink:'+(c._id||(c._id=Math.random()))+':'+want, ()=>{
+    let cur=c; while (cur.height/2>=want){ const n=makeCanvas(Math.max(1,Math.round(cur.width/2)),Math.max(1,Math.round(cur.height/2))), g=n.getContext('2d'); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(cur,0,0,n.width,n.height); cur=n; }
+    const k=want/cur.height, n=makeCanvas(Math.max(1,Math.round(cur.width*k)),want), g=n.getContext('2d'); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(cur,0,0,n.width,n.height);
+    if (c._res) n._res=c._res*want/c.height; return n; });
+}
 
 /* Pixel grid (used for the Villainess, who has no sprite in the packs yet) */
 class Grid{
@@ -679,7 +690,8 @@ function spr(ctx, name, i, cx, foot, o={}){
   if (o.alpha!=null) ctx.globalAlpha=o.alpha;
   if (res>1){   // smooth-cartoon art: stored at res x its size, drawn smoothly (pixel placeholders stay nearest-neighbour)
     ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
-    ctx.drawImage(c, left, -h+(m.fy||0)*sy, w, h);
+    const t=ctx.getTransform(), real=Math.abs(h)*Math.hypot(t.c,t.d);   // its height on the canvas buffer
+    ctx.drawImage(shrinkPx(c, real), left, -h+(m.fy||0)*sy, w, h);
   } else ctx.drawImage(c, Math.round(left), Math.round(-h), Math.round(w), Math.round(h));
   ctx.restore();
   return {top: foot-h, w, h};
@@ -1071,8 +1083,8 @@ const spark=(cx,cy,c='#ffffff')=>{ rr(cx,cy-3,1,7,c); rr(cx-3,cy,7,1,c); };
 const glowAt=(cx,cy,rad,col,a=.1)=>GLOWS.push([cx,cy,rad,col,a]);
 function flushGlows(){ const x=RX; x.save(); x.globalCompositeOperation='lighter'; GLOWS.forEach(([cx,cy,rad,col,a])=>{ x.globalAlpha=a; x.fillStyle=col; x.beginPath(); x.arc(cx,cy,rad,0,Math.PI*2); x.fill(); }); x.restore(); GLOWS=[]; }
 const txt=(t,cx,y,size,col)=>{ RX.font=`${size}px "Press Start 2P"`; RX.textAlign='center'; RX.textBaseline='top'; RX.fillStyle=col; RX.fillText(t,Math.round(cx),Math.round(y)); RX.textAlign='left'; };
-const fitIn=(f,cx,foot,mw,mh,max=9)=>{ const s=Math.min(max/(f._res||1),mw/f.width,mh/f.height); if(f._res){ RX.imageSmoothingEnabled=true; RX.imageSmoothingQuality='high'; }
-  RX.drawImage(f,Math.round(cx-f.width*s/2),Math.round(foot-f.height*s),Math.round(f.width*s),Math.round(f.height*s)); RX.imageSmoothingEnabled=false; };
+const fitIn=(f,cx,foot,mw,mh,max=9)=>{ const s=Math.min(max/(f._res||1),mw/f.width,mh/f.height); let g=f; if(f._res){ RX.imageSmoothingEnabled=true; RX.imageSmoothingQuality='high'; const t=RX.getTransform(); g=shrinkPx(f, f.height*s*Math.hypot(t.c,t.d)); }
+  RX.drawImage(g,Math.round(cx-f.width*s/2),Math.round(foot-f.height*s),Math.round(f.width*s),Math.round(f.height*s)); RX.imageSmoothingEnabled=false; };
 const heartPx=col=>strSprite('heart'+col,['.xx.xx.','xxxxxxx','xxxxxxx','.xxxxx.','..xxx..','...x...'],{x:col});
 const BAT=f=>strSprite('bat'+f,f?['.......','k.kkk.k','kkkkkkk','.k...k.']:['k.....k','kk.k.kk','.kkkkk.','..k.k..'],{k:'#1e1a24'});
 const RAVEN_PX=()=>strSprite('raven',['...kk...','..kkkk..','.kkwkko.','.kkkkoo.','kkkkkk..','kkkkkkk.','.kkkkkkk','..kkkk.k','..y..y..'],{k:'#1e1a24',w:'#e8508a',o:'#f6c445',y:'#c9a46a'});
@@ -1136,7 +1148,7 @@ pc('h_portrait','Portrait of you',0,(ax,ay)=>{ rr(ax-28,ay-4,56,72,'#2a1a24'); r
 pc('h_chains','Chains',0,(ax,ay)=>[-14,14].forEach((d,j)=>{ for(let i=0;i<8;i++){ const y=ay-40+i*10+j*8; if(i%2) rr(ax+d-1,y,3,10,'#7a7084'); else { rr(ax+d-3,y,7,10,'#7a7084'); rr(ax+d-1,y+2,3,6,'#2a2430'); } }
   rr(ax+d-7,ay+42+j*8,14,10,'#7a7084'); rr(ax+d-4,ay+44+j*8,8,5,'#2a2430'); }));
 pc('h_wanted','Wanted poster',0,(ax,ay)=>{ rr(ax-28,ay-2,56,78,'#2a1a24'); rr(ax-26,ay,52,74,'#f0dcb0'); rr(ax-26,ay,52,3,'#fff0d0'); txt('WANTED',ax,ay+6,6,'#6a2a20');
-  if (S.cls&&S.sex){ const f=heroThumb(S.cls,S.sex,S.heroLook), ch=Math.round(f.height*.5), s=Math.min(40/f.width,36/ch); RX.imageSmoothingEnabled=!!f._res; RX.drawImage(f,0,0,f.width,ch,Math.round(ax-f.width*s/2),ay+17,Math.round(f.width*s),Math.round(ch*s)); RX.imageSmoothingEnabled=false; }
+  if (S.cls&&S.sex){ const f0=heroThumb(S.cls,S.sex,S.heroLook), s0=Math.min(40/f0.width,36/Math.round(f0.height*.5)), tr=RX.getTransform(), f=f0._res?shrinkPx(f0,f0.height*s0*Math.hypot(tr.c,tr.d)):f0, ch=Math.round(f.height*.5), s=Math.min(40/f.width,36/ch); RX.imageSmoothingEnabled=!!f0._res; RX.imageSmoothingQuality='high'; RX.drawImage(f,0,0,f.width,ch,Math.round(ax-f.width*s/2),ay+17,Math.round(f.width*s),Math.round(ch*s)); RX.imageSmoothingEnabled=false; }
   rr(ax-18,ay+58,36,2,'#8a6a48'); rr(ax-12,ay+64,24,2,'#8a6a48'); rr(ax-2,ay-4,4,4,'#c03030'); });
 pc('h_sign','“No heroes” sign',20,(ax,ay)=>{ rr(ax-1,ay+2,2,14,'#4a4048'); rr(ax-36,ay+14,72,42,'#2a1a24'); rr(ax-34,ay+16,68,38,'#a6724a'); rr(ax-34,ay+16,68,3,'#c08a5a'); txt('NO',ax,ay+23,7,'#3a1a10'); txt('HEROES',ax,ay+36,7,'#3a1a10'); });
 pc('h_heart','Heart wreath',30,(ax,ay)=>{ RX.drawImage(heartPx('#2a1a24'),ax-23,ay+6,46,40); RX.drawImage(heartPx('#c02a4a'),ax-21,ay+8,42,36); RX.drawImage(heartPx('#e8508a'),ax-14,ay+14,28,24); rr(ax-6,ay+4,12,6,'#f6c445'); rr(ax-2,ay+6,4,4,'#fff0b0'); });
@@ -1758,8 +1770,8 @@ function renderClassPick(m){
   const step=!nh.cls?'cls':!nh.sex?'sex':'name', back=`<button class="btn ghost" id="np-back">Back</button>`;
   if (step==='cls'){
     m.innerHTML=`<div class="stack">
-      <div class="title-card"><img alt="" src="${url(villSprite(false,true))}" style="width:78px;height:96px;"><h1>Choose your class</h1><p class="muted">${esc(S.villName)} has already sent today’s mob. Pick how you fight it.</p></div>
-      <div class="classes one">${Object.entries(CLASSES).map(([k,c])=>`<button class="cls px row" data-c="${k}"><span class="pair"><img alt="" src="${url(heroThumb(k,'m'))}"><img alt="" src="${url(heroThumb(k,'f'))}"></span><span class="t"><b>${c.name}</b><span>${c.blurb}</span></span></button>`).join('')}</div>
+      <div class="title-card"><img alt="" src="${url(villSprite(false,true),96)}" style="width:78px;height:96px;"><h1>Choose your class</h1><p class="muted">${esc(S.villName)} has already sent today’s mob. Pick how you fight it.</p></div>
+      <div class="classes one">${Object.entries(CLASSES).map(([k,c])=>`<button class="cls px row" data-c="${k}"><span class="pair"><img alt="" src="${url(heroThumb(k,'m'),72)}"><img alt="" src="${url(heroThumb(k,'f'),72)}"></span><span class="t"><b>${c.name}</b><span>${c.blurb}</span></span></button>`).join('')}</div>
       <p class="small muted" style="text-align:center">Classes are just for looks. Every hero fights the same way.</p><button class="btn ghost" id="np-title">Back to the title screen</button></div>`;
     m.querySelectorAll('.cls').forEach(b=>b.onclick=()=>{ nh.cls=b.dataset.c; render(); });
     $('#np-title').onclick=()=>{ ui.newHero=null; ui.title=true; render(); };
@@ -1768,7 +1780,7 @@ function renderClassPick(m){
   if (step==='sex'){
     m.innerHTML=`<div class="stack">
       <div class="title-card"><h1>Choose your hero</h1><p class="muted">Which ${CLASSES[nh.cls].name.toLowerCase()} are you?</p></div>
-      <div class="classes">${[['m','He'],['f','She']].flatMap(([s,l])=>((HERO_LOOKS[nh.cls]||{})[s]||[['','']]).map(([lk,ln])=>`<button class="cls px pick" data-s="${s}" data-l="${lk}"><img alt="" src="${url(heroThumb(nh.cls,s,lk))}"><b>${l}</b>${ln?`<span class="small">${ln}</span>`:''}</button>`)).join('')}</div>
+      <div class="classes">${[['m','He'],['f','She']].flatMap(([s,l])=>((HERO_LOOKS[nh.cls]||{})[s]||[['','']]).map(([lk,ln])=>`<button class="cls px pick" data-s="${s}" data-l="${lk}"><img alt="" src="${url(heroThumb(nh.cls,s,lk),132)}"><b>${l}</b>${ln?`<span class="small">${ln}</span>`:''}</button>`)).join('')}</div>
       ${back}</div>`;
     m.querySelectorAll('.cls').forEach(b=>b.onclick=()=>{ nh.sex=b.dataset.s; nh.look=b.dataset.l||''; if(!nh.name) nh.name=randName(nh.sex); render(); });
     $('#np-back').onclick=()=>{ nh.cls=null; render(); };
@@ -1804,8 +1816,8 @@ function renderTitle(m){
   m.innerHTML=`<div class="stack title-screen">
     <div class="title-card"><canvas id="titlecv" width="480" height="270" aria-label="A hero faces the Villainess"></canvas>
       <h1 class="logo">HERO <span>vs</span> VILLAINESS</h1><p class="muted">Real-life quests. Pixel monsters. A villainess who sets the rules.</p></div>
-    <button class="cls px row" id="tm-solo"><span class="pair"><img alt="" src="${url(heroThumb('warrior','m'))}"></span><span class="t"><b>Single player</b><span>${slotInfo('solo')||`${esc(S.villName)}, an NPC Villainess, sends your mobs and builds your quests from a few questions.`}</span></span></button>
-    <button class="cls px row" id="tm-duo"><span class="pair"><img alt="" src="${url(heroThumb('archer','f'))}"><img alt="" src="${url(villSprite(false,true))}"></span><span class="t"><b>Multiplayer</b><span>${slotInfo('duo')||'Pair up with a real Villainess. For now you both play on this phone.'}</span></span></button>
+    <button class="cls px row" id="tm-solo"><span class="pair"><img alt="" src="${url(heroThumb('warrior','m'),72)}"></span><span class="t"><b>Single player</b><span>${slotInfo('solo')||`${esc(S.villName)}, an NPC Villainess, sends your mobs and builds your quests from a few questions.`}</span></span></button>
+    <button class="cls px row" id="tm-duo"><span class="pair"><img alt="" src="${url(heroThumb('archer','f'),72)}"><img alt="" src="${url(villSprite(false,true),72)}"></span><span class="t"><b>Multiplayer</b><span>${slotInfo('duo')||'Pair up with a real Villainess. For now you both play on this phone.'}</span></span></button>
     <button class="btn ghost block" disabled>Sign in</button>
     <p class="small muted" style="text-align:center">Single player and Multiplayer are separate saves. Accounts and pairing two phones come later; for now your saves live on this phone.</p></div>`;
   const pick=mode=>{
@@ -1826,7 +1838,7 @@ const QUIZ_STEPS=4;
 function renderQuiz(m){
   const q=ui.setup=ui.setup||{step:0, goals:[], time:'some', pace:'steady', habits:[], treats:SOLO_TREATS.slice(0,5).map(t=>t.name)};
   q.step=q.step||0;
-  const head=(t,sub)=>`<div class="title-card quiz-head"><img alt="" src="${url(villSprite(false,true))}" style="width:58px;height:72px;"><div class="px speech q"><div style="min-width:0"><div class="who2">${esc(S.villName)}</div><p>${t}</p></div></div>${sub?`<p class="small muted">${sub}</p>`:''}<div class="dots">${[...Array(QUIZ_STEPS)].map((_,i)=>`<i class="${i<=q.step?'on':''}"></i>`).join('')}</div></div>`;
+  const head=(t,sub)=>`<div class="title-card quiz-head"><img alt="" src="${url(villSprite(false,true),72)}" style="width:58px;height:72px;"><div class="px speech q"><div style="min-width:0"><div class="who2">${esc(S.villName)}</div><p>${t}</p></div></div>${sub?`<p class="small muted">${sub}</p>`:''}<div class="dots">${[...Array(QUIZ_STEPS)].map((_,i)=>`<i class="${i<=q.step?'on':''}"></i>`).join('')}</div></div>`;
   const chip=(k,label,on,ic)=>`<button class="chip px" data-k="${esc(k)}" aria-pressed="${on}">${ic?`<img alt="" src="${url(icon(ic))}">`:''}${esc(label)}</button>`;
   const nav=(ok,last)=>`<div class="row2"><button class="btn ghost" id="qz-back">Back</button><button class="btn" id="qz-next" ${ok?'':'disabled'}>${last?'Begin your quest':'Next'}</button></div>`;
   let html='';
@@ -2162,8 +2174,9 @@ function breathe(c, key, now, cx, foot, o={}){
   const cc=Math.sin(2*Math.PI*t), lg=Math.sin(2*Math.PI*(t-BREATH.lag));
   const sb=1+BREATH.amp*cc, bw=W/Math.sqrt(sb), bodyH=(H-NK)*sb, rise=(bodyH-(H-NK))+(H-NK)*BREATH.amp*(lg-cc), ov=Math.round(H*0.03);
   c.save(); c.translate(cx,foot); if (o.flip) c.scale(-1,1); c.scale(s,s); c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
-  c.drawImage(f,0,NK,W,H-NK,-bw/2,-bodyH,bw,bodyH);                   // the body, squashed around the feet
-  c.drawImage(f,0,0,W,NK+ov,-W/2,-H-rise,W,NK+ov);                    // the head on top, its own size
+  const tr=c.getTransform(), g=shrinkPx(f, H*Math.hypot(tr.c,tr.d)), r=g.height/H;   // drawn from a copy near its real size
+  c.drawImage(g,0,NK*r,g.width,(H-NK)*r,-bw/2,-bodyH,bw,bodyH);       // the body, squashed around the feet
+  c.drawImage(g,0,0,g.width,(NK+ov)*r,-W/2,-H-rise,W,NK+ov);          // the head on top, its own size
   c.restore(); return {top:foot-(H+rise)*s, w:W*s, h:(H+rise)*s};
 }
 function heroSpr(c, pose, now, cx, foot, o={}){
