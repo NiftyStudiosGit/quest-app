@@ -1938,7 +1938,7 @@ const taunts=()=>S.tasks.filter(t=>t.taunt&&openQ(t)).map(t=>t.taunt);
 const downField=()=>S.mob.state==='dead'&&(S.pending.length>0||S.tasks.some(openQ));
 const ambAlive=()=>!!S.amb&&S.amb.state==='alive';
 const AMB_SPOT={x:66, y:G-60, sc:.75};   // the ambusher lurks on the hill behind him (clear of the INN button)
-const ACTIVITIES={ victory:'Celebrating a clear field', camp:'Resting by the campfire', fish:'Fishing at the pond', nap:'Napping in the grass', sheep:'Watching the sheep', train:'Training on a dummy' };
+const ACTIVITIES={ victory:'Celebrating a clear field', camp:'Resting by the campfire', fish:'Fishing at the pond', nap:'Napping in the grass', train:'Training on a dummy' };
 const IDLE_HINT='Finish quests to wear the mob down. Tap it to poke it.';
 
 function renderIdle(m){
@@ -2398,7 +2398,6 @@ function updateActivity(now){
   if (act.k==='victory') confetti(now, t, HERO_X+60);
   if (act.k==='nap'){ if(!act.z||now-act.z>1100){ act.z=now; floats.push({x:HERO_X+50,y:G-60,text:'z',life:80,c:'#ffffff',drift:1,size:18}); } }
   if (act.k==='camp'){ if(Math.random()<.2) parts.push({x:470+Math.random()*12-6,y:G-60,vx:(Math.random()-.5)*.3,vy:-.9,g:-.002,life:80,c:'rgba(230,230,240,0.55)',sz:5}); }
-  if (act.k==='sheep'){ if(!act.h||now-act.h>2600){ act.h=now; floats.push({x:440+Math.random()*180,y:G-110,text:'♥',life:60,c:'#ff9ec2',size:20}); } }
   if (act.k==='fish'){
     if(!act.next) act.next=now+3000+Math.random()*3000;
     if(now>=act.next && !act.bite){ act.bite=now; }
@@ -2432,7 +2431,6 @@ function drawActivity(now){
     return;
   }
   if (act.k==='nap'){ shadow(HERO_X+60,G+4,60); heroSpr(ctx,'nap',now,HERO_X+20,G+4); spr(ctx,'sheep_grass',Math.floor(now/120),540,G+10,{flip:true}); return; }
-  if (act.k==='sheep'){ shadow(HERO_X+40,G+2,40); heroSpr(ctx,'idle',now,HERO_X+40,G); spr(ctx,'sheep_grass',Math.floor(now/120),440,G+4,{flip:true}); spr(ctx,'sheep_grass',Math.floor(now/120)+5,620,G-14); spr(ctx,'sheep_grass',Math.floor(now/130)+2,540,G+30,{flip:true}); return; }
   if (act.k==='train'){
     const f=Math.floor(t/110), cyc=f%6, hit=cyc===3;   // wind-up, then the hit, repeating (owner, Dec 6: no idle between)
     const wob=hit?0.12:0;
