@@ -289,16 +289,15 @@ details.cat .vlist{margin-top:6px}
 .vrow.off{opacity:.55}
 .vpanel.stats{gap:8px}
 
-/* showcase: big icon + description on the main screen (Talents, Bag) */
-.stage.show{background:repeating-linear-gradient(180deg,var(--wood) 0 14px,var(--line) 14px 16px,var(--wood2) 16px 30px,var(--line) 30px 32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px}
-.pedestal{width:104px;height:104px;display:grid;place-items:center;background:radial-gradient(circle,rgba(246,196,69,.35) 0 38%,transparent 70%)}
-.pedestal img{width:88px;height:88px;object-fit:contain;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.45))}
-.pedestal.locked img{filter:grayscale(.6) drop-shadow(4px 4px 0 rgba(0,0,0,.45));opacity:.75}
-.show .info{display:flex;flex-direction:column;gap:8px;min-width:0;max-height:100%;overflow-y:auto}
-.show h2{margin:0;font-size:11px}
-.show p{font-size:16px;line-height:1.3}
-.show .st{font-family:var(--f-display);font-size:12px;color:var(--muted);line-height:1.6}
-.show .btn{align-self:flex-start}
+
+
+
+
+
+
+
+
+
 
 /* inventory grid (Hero gear, Bag items) */
 
@@ -308,7 +307,7 @@ details.cat .vlist{margin-top:6px}
 
 
 /* talent tree */
-.show .boon{color:#7fd36a}
+
 
 /* forms */
 label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--muted)}
@@ -680,11 +679,11 @@ details.more summary{font-size:17px}.dirgrid b{font-size:16px}.backrow{font-size
 .decree .dbody{border-radius:5px}.decree .rod{border-radius:9px}.inp{border-radius:12px}.stage canvas,.scene canvas{display:block}
 /* small lettering the older rules sized for the wide pixel font */
 body{font-synthesis:none}
-.paper.report .ln span:last-child{font-size:16px}.paper .ln.net span:last-child,.decree .ln.paid b{font-size:21px}.mcard .hd{font-size:22px}.show h2{font-size:18px}
+.paper.report .ln span:last-child{font-size:16px}.paper .ln.net span:last-child,.decree .ln.paid b{font-size:21px}.mcard .hd{font-size:22px}
 .stage .namesign span{font-size:15px}.title-card h1.logo span{font-size:20px}.tpop.spell b{font-size:16px}.innbtn.alert::after{font-size:13px}
 .cal button span,.cal button em,.csgrid span,.decgrid span,.chatlog small{font-size:13px}.decree .mark.stamp{font-size:11px}
 .ribbon{height:17%;right:5%}
-.stage.show{background:var(--chrome)}.show{padding-block:8px}.show p,.show .st{margin:0}.show p{font-size:15px;line-height:1.25}.show .st{line-height:1.2}.show h2{margin:0}.show .btn{font-size:15px;padding:6px 12px 9px}
+
 /* choosing a class: three big text buttons, then the looks side by side */
 .clsbtn{padding:14px 16px;gap:16px}.clsbtn img{width:56px;height:56px;flex:none;object-fit:contain;object-position:center}.clsbtn b{font-size:27px;line-height:1.05}
 .clsnote{margin:0;text-align:center;font-size:15px;line-height:1.4;color:var(--ink);opacity:.9}
@@ -700,7 +699,7 @@ body{font-synthesis:none}
 :root{--page:#f3dcab;--edge:#d9b679;--sel:#fff0c4;--on:#ffc83d}
 .app{background:var(--page)}
 .app.hers{--wood:#5a1f4c;--wood2:#74305f;--wood-hi:#8d3a74;--line:#260b22;--crate:#5a1f4c;--bg:#3d1233;--muted:#e8bfd8;--page:#f6dbe6;--edge:#e3a9c4;--sel:#ffe0ec;--on:#ff9cc3}
-.planks,.stage.show{background:var(--wood)}
+.planks{background:var(--wood)}
 .btn{background:#ffc83d;color:#3a1d08}.btn.hex{background:#ee4f8b;color:#fff}
 main{background:var(--page);color:var(--ink);--ink:#3a2010;--muted:#77573a;--gold:#8a5600;--hex:#b8245c;--ok:#2f7d1e;--bad:#b92a2a;--wood:#fffaf0;--wood2:#fff3d9;--wood-hi:#fff;--crate:#fffaf0}
 .hers main{--ink:#401232;--muted:#80496a;--wood:#fff8fb;--wood2:#ffeaf2;--crate:#fff8fb}
@@ -817,7 +816,7 @@ main h3,.paper h3,.paper h4,.cls b,.clsbtn b,.pactrow b,.menurow b{color:var(--i
 .vrow .t b,.chip,.qi .txt,.csgrid b,.decgrid b,.decspot b{font-weight:700}.decspot b{font-size:var(--t2)}
 .detail p,.paper p{font-size:17px}.paper p.small,.paper p.slain{font-size:15px}.detail p.hand,.paper .hand{font-size:25px}.paper .riddle{font-size:21px}
 .link,.vtip i,main .stack>.link{font-size:15px;color:var(--gold)}.hers main .link,.hers .paper .link,.vtip i{color:var(--hex)}
-.rtag,.qtag,.ptag,.stamp,.show .st{font-size:var(--t4)}
+.rtag,.qtag,.ptag,.stamp{font-size:var(--t4)}
 main .below .hint,main .stack>.hint{text-align:left}
 
 /* start screen */
@@ -867,7 +866,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 /* "Bigger text" in Settings must win over the sizes above */
 .bigtext .detail p:not(.hand),.bigtext .paper p:not(.hand):not(.small):not(.slain):not(.riddle){font-size:21px}.bigtext :is(.small,.hint,label.f,.f,.need,.empty,.clsnote,.menurow span span,.pactrow span span,.cls span,.did>span,.paper .sub,.switch small,.dirgrid span,.lims span),.bigtext .paper p:is(.small,.slain){font-size:18px}
 /* scrolling boxes cut off a button's outline unless they leave room for it */
-.show .info{padding:4px;margin:-4px}
+
 /* her spellbook: the book is the whole screen */
 .bk{flex:1;min-height:0;position:relative;display:flex;margin:0;padding:26px 60px 28px 34px;background:var(--bg)}
 .bk::before{content:"";position:absolute;inset:14px 46px 16px 12px;border-radius:16px 20px 20px 16px;background:linear-gradient(90deg,#5c1830 13px,var(--line) 13px 16px,#8a2a48 16px);box-shadow:0 0 0 3px var(--line)}
@@ -957,6 +956,18 @@ main .lea h3{color:#ffe9b0;margin:22px 2px 11px}.envs{display:grid;grid-template
 .env i{position:absolute;left:50%;top:31px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#d8315b;box-shadow:0 0 0 3px var(--ol),inset 0 3px 0 #f0688a}.env span{position:relative;text-align:center}.env.ready{background:#fff3c9;box-shadow:0 0 0 3px var(--ol),0 0 0 7px #ffc83d}.env.read{background:#ecdcc0}.env.read i{display:none}.env.read::before{height:12px;clip-path:none}.env[disabled]{cursor:default;opacity:1}
 @media (max-width:384px){.rackw .rbar{gap:8px;margin-inline:2px}.rackw .rbtn{padding-inline:10px}.rsort{padding-left:4px}.rsort span{display:none}}
 @media (prefers-reduced-motion:reduce){.peg img{transition:none}}
+/* her Rules: one framed proclamation, pink answers, a card below */
+.lawv{--ol:#2b1024;flex:1;min-height:0;display:flex;flex-direction:column;background:#4a1a45}.lawsc{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;padding:0 16px}.lawsc .vtip{flex:none;margin:14px 0 0}
+.lawbox{position:relative;flex:1 0 auto;display:flex;padding-top:32px}.crw{position:absolute;left:50%;top:8px;width:54px;margin-left:-27px;z-index:1}
+.law{flex:1;min-width:0;background:#fff4ec;color:#3a1230;border-radius:12px 12px 0 0;box-shadow:0 0 0 3px var(--ol),0 0 0 9px #ffc83d,0 0 0 12px var(--ol);padding:26px 17px 14px}main .law h1{margin:0 0 9px;text-align:center;font:400 25px/1.1 var(--f-display);color:#8f1c4d}
+.nb{white-space:nowrap}.lw{display:flex;gap:11px;padding:6px 0;border-top:2px dashed #efc3cf;align-items:flex-start}.lw>img{width:30px;height:30px;object-fit:contain;flex:none;margin-top:2px}.lw p{flex:1;min-width:0;margin:0;font:700 17px/1.8 var(--f-body);color:#3a1230}.lw small{display:block;font:600 15px/1.3 var(--f-body);color:#80496a;margin:2px 0 4px}.mln{display:block}
+.bl{position:relative;display:inline-block;max-width:100%;vertical-align:baseline;margin:0 2px;border:0;cursor:pointer;background:#ffe0ea;border-radius:9px;box-shadow:0 0 0 2px #d9628f;padding:4px 10px 5px;font:400 16px/1.25 var(--f-display);color:#a01f55;text-align:left;overflow-wrap:anywhere}.bl::before{content:"";position:absolute;inset:-6px -3px}.bl.add{background:none;box-shadow:0 0 0 2px #d08aa6;color:#8a3a62}.bl[aria-pressed="true"]{background:#ffc83d;color:#3a1230;box-shadow:0 0 0 3px var(--ol)}
+.two{display:inline-flex;vertical-align:-4px;margin-left:7px}.two i{width:17px;height:17px;border-radius:50%;background:#d8315b;box-shadow:0 0 0 2.5px var(--ol),inset 0 2px 0 #f0688a}.two i+i{margin-left:-3px;background:#3f8a35;box-shadow:0 0 0 2.5px var(--ol),inset 0 2px 0 #79c46a}
+.sigrow{align-items:baseline;justify-content:flex-end;gap:8px;font:600 15px/1.3 var(--f-body);color:#80496a}.sig{border:0;background:none;cursor:pointer;border-radius:9px;padding:5px 8px;min-height:40px;font:600 26px/1.15 var(--f-hand);color:#8f1c4d;text-decoration:underline 2px #e39ab4;text-underline-offset:5px;overflow-wrap:anywhere}.sig[aria-pressed="true"]{background:#ffc83d;color:#3a1230;text-decoration:none}
+.lawft{background:#6b2560;box-shadow:0 -3px 0 var(--ol),inset 0 5px 0 #96428a}.ft3{display:flex;gap:11px}.ft3 button{position:relative;flex:1;min-width:0;border:0;cursor:pointer;border-radius:13px;background:#fffaf5;color:#3a1230;font:400 15px/1.1 var(--f-display);box-shadow:0 0 0 3px var(--ol),inset 0 -4px 0 #ecc6d2;padding:8px 4px 11px;display:flex;flex-direction:column;align-items:center;gap:3px}.ft3 img{width:28px;height:28px;object-fit:contain}.ft3 .pip{position:absolute;right:-3px;top:-4px;width:14px;height:14px;border-radius:50%;background:#ff4f7b;box-shadow:0 0 0 3px var(--ol)}
+.lcard{position:relative;background:#fffaf5;color:#3a1230;border-radius:18px;box-shadow:0 0 0 3px var(--ol);padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}main .lcard h2{margin:0;padding-right:38px;font-size:var(--t2)}.lcard p{margin:-7px 0 0;padding-right:24px;font:600 15px/1.32 var(--f-body);color:#7a4a66}.lx{position:absolute;right:4px;top:3px;width:44px;height:44px;border:0;background:none;cursor:pointer;font:400 27px/1 var(--f-body);color:#80496a}.lcard .btnrow,.lcard .seg{margin:0}.lcard input[type=range]{width:100%}
+.stp{display:flex;gap:11px;align-items:stretch}.stp [data-st]{flex:none;width:44px;border:0;cursor:pointer;border-radius:12px;background:#fff;color:#3a1230;font:400 24px/1 var(--f-display);box-shadow:0 0 0 3px var(--ol),inset 0 -4px 0 #ecc6d2}.stp [data-st][disabled]{opacity:.4;cursor:default}.stp .inp{flex:1;min-width:0;text-align:center;text-align-last:center;font:400 17px/1.2 var(--f-display);padding-inline:6px 22px}.stp .btn{flex:none;padding-inline:13px}
+.bigtext .lw p{font-size:20px}.bigtext .bl{font-size:19px}.bigtext .lcard p{font-size:18px}@media (max-width:374px){.lawsc{padding-inline:14px}.stp{gap:8px}.stp [data-st]{width:38px}}
 
 </style>
 
@@ -2327,7 +2338,7 @@ function renderMain(){
   else ({mobs:renderVMobs,vshop:renderVShop,lair:renderLair,spells:renderSpells,rules:renderVRules})[ui.villTab](m);
 }
 // re-render the current tab but keep the scroll position of the part below the main screen
-function rerender(){ const b=$('#main .below'), sc=b?b.scrollTop:$('#main').scrollTop; renderMain(); const nb=$('#main .below'); if(nb) nb.scrollTop=sc; else $('#main').scrollTop=sc; }
+function rerender(){ const b=$('#main .below,#main .lawsc'), sc=b?b.scrollTop:$('#main').scrollTop; renderMain(); const nb=$('#main .below,#main .lawsc'); if(nb) nb.scrollTop=sc; else $('#main').scrollTop=sc; }
 // a simple animated main screen (hero sheet, her views): one canvas, one draw function
 function stageLoop(cv, fn){
   if (!atlasReady) return; const x=hiCanvas(cv); x.imageSmoothingEnabled=true;
@@ -3679,9 +3690,6 @@ const talEarned=lv=>lv<TAL_LV?0:Math.floor((lv-TAL_LV)/2)+1;   // lv 10 → 1, l
 const talPoints=()=>Math.max(0,talEarned(S.level)-talSpent());
 const talOpen=k=>talSpent()>=TALENTS[TAL[k].tier].need;
 const talBoon=(k,n)=>{ const o={}; for(const b in TAL[k].boon) o[b]=TAL[k].boon[b]*n; return o; };
-function showcase(img, title, desc, extra='', locked=false){
-  return `<div class="stage show planks"><div class="pedestal${locked?' locked':''}"><img alt="" src="${img}"></div><div class="info"><h2>${esc(title)}</h2><p>${esc(desc)}</p>${extra}</div></div>`;
-}
 // Each class gets its own sky (owner, Dec 22): the same nine talents, order and rules, drawn as a different constellation.
 // at: where the nine sit (TALENTS order), in a 390 x 508 picture; line: joined stars, by number or as a bare [x,y]; art: the faint drawing behind
 const SKYMAP={
@@ -3906,7 +3914,7 @@ const sizeBtns=(id,v)=>`<div class="row3 sizes" id="${id}" role="group" aria-lab
 function questIdeas(n=4){ if(!ui.ideas||ui.ideas.some(e=>S.tasks.some(t=>t.name===e.name))) ui.ideas=shuffle(seasonPool().filter(e=>!S.tasks.some(t=>t.name===e.name))).slice(0,n); return ui.ideas; }
 const ideaChips=()=>`<div class="ideas">${questIdeas().map((e,i)=>`<button type="button" class="idea" data-idea="${i}">${esc(e.name)}</button>`).join('')}<button type="button" class="idea dice" id="idea-more" aria-label="Show other ideas">More ideas</button></div><select class="inp slim" id="idea-season" aria-label="What kind of ideas"><option value="">Ideas: a bit of everything</option>${Object.entries(SEASONS).filter(([k])=>k!=='duo'||!solo()).map(([k,x])=>`<option value="${k}" ${ui.season===k?'selected':''}>Ideas: ${x.n}</option>`).join('')}</select>`;
 // jump straight to one of her tabs, and to a section on it
-function openVill(tab,id=''){ ui.villTab=tab; ui.vsec={[tab]:id}; if(tab==='mobs') ui.mobRoom='field'; if(tab==='vshop') ui.shopRoom='shop'; render(); const w=$('#main .below'); if(w) w.scrollTop=0; }
+function openVill(tab,id=''){ ui.villTab=tab; ui.lawSel=null; ui.vsec={[tab]:id}; if(tab==='mobs') ui.mobRoom='field'; if(tab==='vshop') ui.shopRoom='shop'; render(); const w=$('#main .below'); if(w) w.scrollTop=0; }
 // one short tip the first time she opens each tab, gone for good once she taps it (S.vtips)
 const TIPS={ mobs:()=>`Every quest ${P.he} finishes hits the mob. Enough hits before the day ends, and ${P.he} wins.`,
   vshop:()=>`${P.He} spends V.coins here on treats you hand over in real life.`,
@@ -3914,7 +3922,7 @@ const TIPS={ mobs:()=>`Every quest ${P.he} finishes hits the mob. Enough hits be
   lair:()=>'Anything that needs an answer from you shows up here.',
   theater:()=>`Little picture stories for ${P.him}. Send one now, or pick one when you plan a day.`,
   best:()=>'Favorites turn up more often. Banned mobs stay home unless you send them yourself.',
-  rules:()=>'Everything here has a sensible default. Change things only when you feel like it.'};
+  rules:()=>'These already work fine. Tap a pink answer whenever you want to change one.'};
 const tip=k=>S.mode==='duo'&&S.vset&&!secOpen(k)&&!(S.vtips||{})[k]?`<button type="button" class="px vtip" data-tip="${k}"><img alt="" src="${url(villSprite(false))}"><span>${TIPS[k]()}</span><i>Got it</i></button>`:'';
 const bindTip=m=>m.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>{ (S.vtips??={})[b.dataset.tip]=1; save(); b.remove(); });
 /* Her first time (multiplayer): four short steps that end with a real day set up. Everything can be skipped. S.vset = done */
@@ -4523,48 +4531,76 @@ function renderSpells(m){
   $('#sp-cast').onclick=()=>{ if (spellWhy(sp.k)) return; sync(); const msg=spells[sp.k](); if(!msg) return;
     mb.cast={...(mb.cast||{}), [sp.k]:1}; S.spellDay[sp.k]=S.date; sfx('spell'); save(); renderTabs(); rerender(); toast(msg); };
 }
-const xpVal=()=>xpSet()?xpSet()+'%':'Off';
 const xpText=()=>xpSet()?`${xpSet()>xpPct()?'From tomorrow, each':'Each'} mob that gets away takes ${xpSet()}% of a full level: ${Math.round(expNeed(S.level)*xpSet()/100)} EXP at ${P.his} level now. ${P.He} can drop levels.`:`Off. ${P.He} keeps every bit of EXP when a mob gets away.`;
 const taxNow=()=>Math.min(S.taxRate,(S.mob.px||{}).t??1,((S.mob.px||{}).tax??100)/100), taxGoal=()=>Math.min(S.taxRate,(pactP('tax').lim??100)/100);
 const taxText=(ex,g)=>pactGoal('tax')?`Of ${ex} V.coins, ${P.he} gets ${Math.round(ex*(1-taxGoal()))} and you get ${ex-Math.round(ex*(1-taxGoal()))} Infamy.${taxGoal()<S.taxRate?` ${P.His} limit is ${pactP('tax').lim}%.`:''}`:g>ex?`Just for show: ${P.his} receipt says ${g} earned, ${g-ex} taxed. ${P.He} still gets the full ${ex}, and you get ${g-ex} Infamy.`:`No tax, and no Infamy from ${P.his} wins.`;
+/* Her Rules (owner, Dec 22): the law of the realm in plain sentences. Every pink answer is a button (data-law) that opens its card below, like the
+   blanks in her spellbook. Two wax seals = he has to say yes too. Disguises, streak treats and settings are pages of their own (ui.vsec.rules). */
+const LAW_SPAWN=[...Array(19)].map((_,i)=>300+i*30), hmName=v=>v===0?'midnight':hm(v), pctOf=v=>Math.round(v*100);
+const lawTax=()=>pctOf(pactGoal('tax')?taxGoal():S.taxRate), taxChip=()=>lawTax()?lawTax()+'%':'nothing', xpChip=()=>xpSet()?`${xpSet()}% of a level`:'no EXP', innChip=()=>`${S.inn.per} day${S.inn.per===1?'':'s'}`;
 function renderVRules(m){
-  const md=ui.mileDraft||(ui.mileDraft={days:7, name:'', desc:'', icon:'star'});
-  const mine=endBy()==='vill', hisEnd=endBy()==='hero'&&!S.endProp.no, ex=20, gross=S.taxRate>0?Math.round(ex/(1-S.taxRate)):ex, spawnOpts=[...Array(19)].map((_,i)=>300+i*30), todOpts=[['auto','Match the phone clock'],['morning','Morning'],['day','Day'],['evening','Evening'],['night','Night']];
+  if (['npc','miles','test'].includes(secOpen('rules'))) return renderRulePage(m);
+  const L=ui.lawSel, duo=!solo(), xpOn=solo()||pactGoal('xp'), seals=duo?'<span class="two" role="img" aria-label="Needs both of you"><i></i><i></i></span>':'';
+  const b=(k,t,cls='')=>`<button type="button" class="bl ${cls}" data-law="${k}" aria-pressed="${L===k}">${t}</button>`, r=(ic,t)=>`<div class="lw"><img alt="" src="${url(ic,30)}"><p>${t}</p></div>`;
+  const both=t=>`<span class="nb">${t}${seals}</span>`, miles=(S.miles||[]).slice().sort((x,y)=>x.days-y.days);
   m.classList.add('split');
-  m.innerHTML=showcase(url(villSprite(false,true)), S.villName, 'Your realm, your rules. The defaults are fine to start with.', '')+`<div class="below wrap"><div class="stack">
-    ${tip('rules')}
-    ${vhome('rules',`<div class="menu">
-      ${vrowBtn('you',url(villSprite(false)),'You and your taxes',`${esc(S.villName)} · ${Math.round(S.taxRate*100)}% tax`)}
-      ${pactRow()}
-      ${vrowBtn('day',url(icon('cocoa')),`${P.His} day`,`Mob at ${hm(S.spawnMin)} · ends ${hm(S.dayEnd)}`)}
-      ${vrowBtn('rest',url(icon('key')),'Days off',`${S.inn.per} a month · ${innLeft()} left`)}
-      ${vrowBtn('miles',url(icon('trophy')),'Streak treats',(S.miles||[]).length?`${S.miles.length} set · ${P.he}’s at ${S.streak} day${S.streak===1?'':'s'}`:'None yet')}
-      ${vrowBtn('see',url(icon('orb')),`What ${P.he} sees`,`Damage ${S.showDmg?'shown':'hidden'}`)}
-      ${vrowBtn('flee',url(icon('sword')),'When a mob gets away',`Streak falls${pactGoal('xp')&&xpSet()?`, and ${xpSet()}% of a level`:''}`)}
-      ${vrowBtn('npc',url(smithFace()),'Your disguises',Object.values(S.lines).some(l=>l.length)?'Speaking your lines':'Speaking the default lines')}
-      ${vrowBtn('test',url(icon('scroll')),'Settings and saves',RELEASE?'Sound, backups, start over':'Sound, backups, tester tools')}</div>`)}
+  m.innerHTML=`<div class="lawv"><div class="lawsc">${tip('rules')}<div class="lawbox"><img class="crw" alt="" src="${url(CROWN(),54)}"><div class="law"><h1>The law of the realm</h1>
+    ${r(icon('cocoa'),`A mob arrives at ${b('spawn',hmName(S.spawnMin))} and ${P.his} day ends at ${both(b('end',hmName(S.dayEnd)))}${endBy()?`<small>${endBy()==='hero'?S.endProp.no?'':`${P.He} asks for ${hmName(S.endProp.min)}.`:S.endProp.no?`${P.He} said no to ${hmName(S.endProp.min)}.`:`You asked for ${hmName(S.endProp.min)}.`}</small>`:''}`)}
+    ${r(icon('key'),`${P.He} may hide at the inn ${b('inn',innChip())} a month.`)}
+    ${r(COIN(),`${pactGoal('tax')?'I':'I pretend to'} tax ${pactGoal('tax')?both(b('tax',taxChip())):b('tax',taxChip())} of ${P.his} V.coins.`)}
+    ${r(icon('sword'),`If a mob gets away, ${P.he} loses ${P.his} streak and ${xpOn?both(b('xp',xpChip())):b('xp','+ EXP','add')}`)}
+    ${r(icon('trophy'),`${miles.map(x=>`<span class="mln">${x.days} days in a row: ${b('m:'+x.id,esc(x.name))}</span>`).join('')||'A long streak earns '}<button type="button" class="bl add" data-open="miles">${miles.length?'+ Add':'+ a treat'}</button>`)}
+    ${r(icon('orb'),`Each quest’s damage is ${b('dmg',S.showDmg?'shown':'hidden')}. Juicy bounties ${b('crown',S.showValue?'wear a crown':'look ordinary')}`)}
+    <div class="lw sigrow"><span>Signed,</span><button type="button" class="sig" data-law="name" aria-pressed="${L==='name'}" aria-label="Your name: ${esc(S.villName)}">${esc(S.villName)}</button></div></div></div></div>
+    <div class="scount lawft">${lawCard(L)||`<div class="ft3">${duo?`<button type="button" data-open="pact"><img alt="" src="${url(icon('scroll'),28)}">Agreement${S.pactQ[side()]?'':'<i class="pip" aria-label="Five questions for you"></i>'}</button>`:''}<button type="button" data-open="npc"><img alt="" src="${url(smithFace())}">Disguises</button><button type="button" data-open="test"><img alt="" src="${url(icon('book'),28)}">Settings</button></div>`}</div></div>`;
+  bindSecs(m,'rules'); bindTip(m); if ($('[data-open="pact"]')) $('[data-open="pact"]').onclick=showPact;
+  m.querySelectorAll('[data-law]').forEach(e=>e.onclick=()=>{ const k=e.dataset.law; openLaw(ui.lawSel===k?null:k); });
+  bindLaw(m,L);
+}
+// open or shut a card without losing the place, and keep the tapped answer in sight above it
+function openLaw(k){ ui.lawSel=k; ui.lawT=null; rerender(); const w=$('#main .lawsc'), e=k&&[...document.querySelectorAll('[data-law]')].find(x=>x.dataset.law===k); if(!e) return;
+  const d=e.getBoundingClientRect().bottom+16-w.getBoundingClientRect().bottom; if(d>0) w.scrollTop+=d; e.focus({preventScroll:true}); }
+function lawCard(L){
+  if (!L) return ''; const X='<button type="button" class="lx" id="law-x" aria-label="Close">×</button>', box=(t,p,h)=>`<div class="lcard">${X}<h2>${t}</h2>${p?`<p id="law-p">${p}</p>`:''}${h}</div>`;
+  const slide=(id,max,step,v,label)=>`<input type="range" id="${id}" min="0" max="${max}" step="${step}" value="${v}" aria-label="${label}">`, two=(id,on,a,z)=>`<div class="seg" id="${id}"><button type="button" data-v="1" aria-selected="${on}">${a}</button><button type="button" data-v="" aria-selected="${!on}">${z}</button></div>`;
+  const step=(id,opts,v,go,off)=>`<div class="stp"><button type="button" data-st="-1" aria-label="Earlier" ${v===opts[0]?'disabled':''}>&minus;</button><select class="inp" id="${id}" aria-label="Time">${opts.map(o=>`<option value="${o}" ${o===v?'selected':''}>${o===0?'Midnight':hm(o)}</option>`).join('')}</select><button type="button" data-st="1" aria-label="Later" ${v===opts[opts.length-1]?'disabled':''}>+</button><button type="button" class="btn" id="law-go" ${off?'disabled':''}>${go}</button></div>`;
+  if (L==='spawn'){ const v=ui.lawT??S.spawnMin; return box('A mob arrives at','Right after breakfast works well.',step('vd-spawn',LAW_SPAWN,v,'Set it',v===S.spawnMin)); }
+  if (L==='end'){ const by=endBy(), no=by&&S.endProp.no, v=ui.lawT??S.dayEnd;
+    if (by==='hero'&&!no) return box(`${P.He} asks for ${hmName(S.endProp.min)}`,`${P.His} day ends at ${hmName(S.dayEnd)} now.`,'<button type="button" class="btn block" id="law-lair">Answer on your Lair</button>');
+    if (by==='vill'&&!no) return box(`You asked for ${hmName(S.endProp.min)}`,`Waiting for ${P.him} to say yes. Until then it stays ${hmName(S.dayEnd)}.`,'<button type="button" class="btn ghost block" id="vd-withdraw">Take it back</button>');
+    return box(`${P.His} day ends at`,`${no&&by==='vill'?`${P.He} said no to ${hmName(S.endProp.min)}. You can ask again.`:`${P.He} has to say yes too. It starts the day after.`}`,step('vd-end',END_OPTS,v,`Ask ${P.him}`,v===S.dayEnd)); }
+  if (L==='inn') return box('Days off',`One day off, no questions asked. ${P.His} streak stays safe. ${innLeft()} left this month.`,slide('vd-inn',10,1,S.inn.per,'Inn tokens a month')+'<button type="button" class="btn ghost block" id="vd-gift">Give one extra this month</button>');
+  if (L==='tax') return box(pactGoal('tax')?'Tax (real)':'Pretend tax',taxLine(),slide('vr-rate',50,5,pctOf(S.taxRate),'Tax rate'));
+  if (L==='xp') return solo()||pactGoal('xp')?box(`EXP ${P.he} loses`,xpText()+(pactP('xp').lim!=null&&!solo()?` ${P.His} own limit is ${pactP('xp').lim}%.`:''),slide('vr-xp',100,5,xpPct(),'EXP lost when a mob gets away')):box(`Make it cost ${P.him} EXP`,'A mob that gets away can take EXP too, if you both say yes.','<button type="button" class="btn block" id="law-pact">Your agreement</button>');
+  if (L==='dmg') return box('Each quest’s damage',`Hidden, ${P.he} can’t cherry-pick the strongest quests.`,two('vr-dmg',!!S.showDmg,'Shown','Hidden'));
+  if (L==='crown') return box('Juicy bounties',`A mob worth more than ${DEF.bounty} V.coins can wear a crown, so ${P.he} knows.`,two('vr-show',!!S.showValue,'Wear a crown','Look ordinary'));
+  if (L==='name') return box('Your name','',`<input class="inp" id="vr-name" maxlength="${LIM.vill}" value="${esc(S.villName)}" aria-label="Your name">`);
+  const x=(S.miles||[]).find(z=>'m:'+z.id===L); return x?box(`${x.days} days: ${esc(x.name)}`,esc(x.desc)||`Free for ${P.him}, once ${P.he} gets there.`,`<div class="btnrow"><button type="button" class="btn ghost" id="law-rm">Remove it</button><button type="button" class="btn" id="law-ok">Keep it</button></div>`):'';
+}
+const taxLine=()=>{ const g=S.taxRate>0?Math.round(20/(1-S.taxRate)):20; return taxText(20,g)+(solo()||pactGoal('tax')?'':' It can be real if you both want that.'); };
+function bindLaw(m,L){
+  const chip=t=>{ const e=[...m.querySelectorAll('[data-law]')].find(x=>x.dataset.law===L); if(e) e.textContent=t; }, on=(q,ev,fn)=>{ const e=$(q); if(e) e[ev]=fn; };
+  on('#law-x','onclick',()=>openLaw(null)); on('#law-ok','onclick',()=>openLaw(null)); on('#law-lair','onclick',()=>{ ui.lawSel=null; openVill('lair'); }); on('#law-pact','onclick',showPact);
+  const sel=$('#vd-spawn')||$('#vd-end'); if(sel){ const set=v=>{ ui.lawT=v; rerender(); }, opts=[...sel.options].map(o=>+o.value);
+    sel.onchange=()=>set(+sel.value); m.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ set(opts[sel.selectedIndex+ +b.dataset.st]); const n=$(`[data-st="${b.dataset.st}"]`); if(n) n.focus({preventScroll:true}); });
+    // the time only counts once she presses the button: stepping past an hour must never send a mob early
+    $('#law-go').onclick=()=>{ const v=+sel.value; if(L==='spawn'){ S.spawnMin=v; ui.lawSel=ui.lawT=null; save(); tick(); render(); toast('Mobs now arrive at '+hmName(v)+'.'); } else { S.endProp={min:v, by:'vill'}; ui.lawT=null; save(); rerender(); toast(`Asked. ${P.He} has to say yes.`); } }; }
+  on('#vd-withdraw','onclick',()=>{ S.endProp=null; save(); rerender(); });
+  on('#vd-inn','oninput',e=>{ S.inn.per=+e.target.value; chip(innChip()); save(); }); on('#vd-inn','onchange',()=>rerender());
+  on('#vd-gift','onclick',()=>{ const k=innKey(); S.inn.extra[k]=(S.inn.extra[k]||0)+1; soft(); save(); rerender(); toast('One extra day off, this month only.'); });
+  on('#vr-rate','oninput',e=>{ S.taxRate=(+e.target.value)/100; save(); chip(taxChip()); $('#law-p').textContent=taxLine(); });
+  const xp0=xpSet();   // he only hears about it once she lets go of the slider
+  on('#vr-xp','oninput',e=>{ S.xpLoss=+e.target.value; save(); chip(xpChip()); $('#law-p').textContent=xpText(); });
+  on('#vr-xp','onchange',()=>{ if(xpSet()===(ui.xpTold??xp0)) return; ui.xpTold=xpSet(); tellHero({ic:'scroll',h:'A new decree',t:xpSet()?`From tomorrow, a mob that gets away takes ${xpSet()}% of a level’s EXP with it. Yes, you can drop levels. So don’t let it.`:'Mobs that get away no longer take your EXP. You’re welcome.'}); save(); });
+  [['#vr-dmg','showDmg'],['#vr-show','showValue']].forEach(([q,k])=>m.querySelectorAll(q+' button').forEach(b=>b.onclick=()=>{ S[k]=!!b.dataset.v; save(); rerender(); }));
+  on('#vr-name','onchange',e=>{ S.villName=e.target.value.trim()||'Lady Malvessa'; save(); renderHud(); rerender(); });
+  on('#law-rm','onclick',()=>{ S.miles=S.miles.filter(r=>'m:'+r.id!==L); ui.lawSel=null; save(); rerender(); toast('Removed.'); });
+}
+function renderRulePage(m){
+  const md=ui.mileDraft||(ui.mileDraft={days:7, name:'', desc:'', icon:'star'}), todOpts=[['auto','Match the phone clock'],['morning','Morning'],['day','Day'],['evening','Evening'],['night','Night']];
+  m.classList.add('split');
+  m.innerHTML=`<div class="below wrap"><div class="stack">
     ${vsec('rules','npc','Your disguises',`<p class="small muted">One line per row, up to 6 each. Leave a box empty for the default lines.</p><div class="px vpanel">${[['shop','The Shopkeeper',SHOP_LINES],['forge','The Blacksmith',FORGE_LINES],['inn','The Innkeeper',INN_LINES]].map(([k,l,d])=>`<label class="f">${l}<textarea class="inp tallbox" data-line="${k}" placeholder="${esc(d[0])}">${esc((S.lines[k]||[]).join('\n'))}</textarea></label>`).join('')}</div>`)}
-    ${vsec('rules','you','You and your taxes',`<div class="px vpanel"><label class="f">Your name<input class="inp" id="vr-name" maxlength="${LIM.vill}" value="${esc(S.villName)}"></label>
-      <div class="f"><div class="switch"><span>${pactGoal('tax')?'Tax (real)':'Pretend tax'}</span><span class="rateval" id="vr-rv">${Math.round(S.taxRate*100)}%</span></div><input type="range" id="vr-rate" min="0" max="50" step="5" value="${Math.round(S.taxRate*100)}" aria-label="Tax rate">
-        <span class="small muted" id="vr-ex">${taxText(ex,gross)}</span></div>
-      ${solo()?'':`<p class="small muted">${pactGoal('tax')?`Real tax: you both agreed. ${P.He} can stop it any time.`:'Just for show. It can be real if you both want that.'}</p><button type="button" class="btn ghost block" data-pa="1">Your agreement</button>`}</div>`)}
-    ${vsec('rules','see',`What ${P.he} sees`,`<div class="px vpanel">
-      <label class="switch"><span>Show each quest’s damage<br><span class="small muted">Off: ${P.he} can’t cherry-pick the strongest ones</span></span><input type="checkbox" id="vr-dmg" ${S.showDmg?'checked':''}></label>
-      <label class="switch"><span>Crown on juicy bounties<br><span class="small muted">When a mob is worth more than ${DEF.bounty} V.coins</span></span><input type="checkbox" id="vr-show" ${S.showValue?'checked':''}></label></div>`)}
-    ${vsec('rules','flee','When a mob gets away',`<div class="px vpanel">
-      <p class="small muted">${P.His} streak falls and the bounty is gone. That’s the default.</p>
-      ${solo()||pactGoal('xp')?`<div class="f"><div class="switch"><span>EXP ${P.he} loses</span><span class="rateval" id="vr-xv">${xpVal()}</span></div><input type="range" id="vr-xp" min="0" max="100" step="5" value="${xpPct()}" aria-label="EXP lost when a mob gets away">
-        <p class="small muted" id="vr-xt">${xpText()}</p></div>${pactP('xp').lim!=null&&!solo()?`<p class="small muted">${P.His} own limit is ${pactP('xp').lim}%.</p>`:''}`:`<p class="small muted">It can also cost ${P.him} EXP, if you both say yes.</p><button type="button" class="btn ghost block" data-pa="1">Your agreement</button>`}</div>`)}
-    ${vsec('rules','day',`${P.His} day`,`<div class="px vpanel">
-      <label class="f">Mob arrives at<select class="inp" id="vd-spawn">${spawnOpts.map(v=>`<option value="${v}" ${S.spawnMin===v?'selected':''}>${hm(v)}</option>`).join('')}</select></label>
-      ${hisEnd?`<div class="f"><span>Day ends at ${hm(S.dayEnd)}</span><span class="small muted">${P.He} proposes ${hm(S.endProp.min)} instead. Answer ${P.him} on your Lair.</span></div>`
-        :`<label class="f">Day ends at<select class="inp" id="vd-end">${END_OPTS.map(v=>`<option value="${v}" ${(mine&&!S.endProp.no?S.endProp.min:S.dayEnd)===v?'selected':''}>${hm(v)}${v===0?' (midnight)':''}</option>`).join('')}</select>
-        <span class="small muted">${mine?(S.endProp.no?`${P.He} declined ${hm(S.endProp.min)}. The day still ends at ${hm(S.dayEnd)}.`:`Waiting for ${P.him} to accept ${hm(S.endProp.min)}.`):`You both have to agree. It starts the day after ${P.he} accepts.`}</span></label>
-      ${mine?`<button class="btn ghost block" id="vd-withdraw">${S.endProp.no?'OK':'Withdraw the proposal'}</button>`:''}`}</div>`)}
-    ${vsec('rules','rest','Days off',`<div class="px vpanel">
-      <div class="f"><div class="switch"><span>Inn tokens a month</span><span class="rateval" id="vd-iv">${S.inn.per}</span></div><input type="range" id="vd-inn" min="0" max="10" step="1" value="${S.inn.per}" aria-label="Inn tokens per month">
-        <span class="small muted">One token is one day off, no questions asked. ${P.His} streak stays safe.</span></div>
-      <button class="btn ghost block" id="vd-gift">Give an extra token this month</button></div>`)}
     ${vsec('rules','miles','Streak treats',`
       ${(S.miles||[]).length?`<div class="vlist">${S.miles.slice().sort((a,b)=>a.days-b.days).map(r=>`<div class="vrow"><img alt="" src="${url(icon(r.icon))}"><div class="t"><b>${r.days} days · ${esc(r.name)}</b><span class="small muted">${esc(r.desc)}</span></div><button class="x" data-mdel="${r.id}" aria-label="Remove the ${r.days}-day milestone">X</button></div>`).join('')}</div>`:`<div class="empty">A free, extra-special treat for a long streak. Set one below.</div>`}
       <form class="px vpanel" id="ms-f" autocomplete="off">
@@ -4573,8 +4609,8 @@ function renderVRules(m){
         <label class="f">Details<textarea class="inp" id="ms-desc" maxlength="${LIM.desc}" placeholder="e.g. A whole weekend away. You pick the place.">${esc(md.desc)}</textarea></label>
         ${more('msicon',`Icon <img alt="" src="${url(icon(md.icon))}">`,`<div class="pick" id="ms-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${md.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div>`)}
         <button class="btn hex block" type="submit">Set it</button></form>`)}
-    ${vsec('rules','test','Settings and saves',`<div class="px vpanel">
-      <button class="btn ghost block" id="pc-set">Sound and settings</button>
+    ${vsec('rules','test','Settings',`<div class="px vpanel">
+      <button class="btn ghost block" id="pc-set">Sound, text and reminders</button>
       ${solo()?'':'<button class="btn ghost block" id="pc-tour">Replay the walkthrough</button>'}
       <button class="btn ghost block" id="pc-bk">Back up or restore</button><button class="btn ghost block" id="pc-title">Back to the title screen</button>
       ${solo()?`<button class="btn ghost block" id="pc-quiz">Retake the solo questions</button>`:''}<button class="btn ghost block" id="pc-cls">Let ${P.him} pick a new class</button></div>
@@ -4586,30 +4622,16 @@ function renderVRules(m){
       <label class="f">Time of day in scenes<select class="inp" id="pc-tod">${todOpts.map(([v,l])=>`<option value="${v}" ${S.tod===v?'selected':''}>${l}</option>`).join('')}</select></label>
       <button class="btn ghost block" id="pc-gold">Give ${P.him} 50 gold and 50 V.coins</button><button class="btn ghost block" id="pc-inf">Give yourself 100 Infamy</button><button class="btn ghost block" id="pc-lv">Level ${P.him} up</button></div>
       <div class="px vpanel" ${linked()||S.demo?'hidden':''}><button class="btn ghost block" id="pc-reset" style="${ui.resetArm?'background:var(--bad);color:#fff':''}">${ui.resetArm?`Tap again to erase this ${solo()?'Single player':'Multiplayer'} save`:'Reset this save'}</button></div>`)}</div></div>`;
-  bindSecs(m,'rules',()=>msync()); bindTip(m); if ($('#pc-tour')) $('#pc-tour').onclick=()=>{ S.vset=0; S.vtips={}; ui.vw=null; ui.vsec={}; save(); render(); };
+  bindSecs(m,'rules',()=>msync()); if ($('#pc-tour')) $('#pc-tour').onclick=()=>{ S.vset=0; S.vtips={}; ui.vw=null; ui.vsec={}; save(); render(); };
   $('#pc-set').onclick=showSettings;
   m.querySelectorAll('[data-line]').forEach(b=>b.onchange=()=>{ S.lines[b.dataset.line]=b.value.split('\n').map(t=>clip(t.trim(),LIM.line)).filter(Boolean).slice(0,6); save(); toast('Rehearsed.'); });
-  $('#vr-name').onchange=e=>{ S.villName=e.target.value.trim()||'Lady Malvessa'; save(); renderHud(); rerender(); };
-  $('#vr-rate').oninput=e=>{ S.taxRate=(+e.target.value)/100; save(); const g=S.taxRate>0?Math.round(ex/(1-S.taxRate)):ex; $('#vr-rv').textContent=e.target.value+'%'; $('#vr-ex').textContent=taxText(ex,g); };
-  $('#vr-show').onchange=e=>{ S.showValue=e.target.checked; save(); };
-  if (m.querySelector('[data-open="pact"]')) m.querySelector('[data-open="pact"]').onclick=showPact; m.querySelectorAll('[data-pa]').forEach(b=>b.onclick=showPact);
-  const xp0=xpSet();   // he only hears about it once she lets go of the slider
-  if ($('#vr-xp')) $('#vr-xp').oninput=e=>{ S.xpLoss=+e.target.value; save(); $('#vr-xv').textContent=xpVal(); $('#vr-xt').textContent=xpText(); };
-  if ($('#vr-xp')) $('#vr-xp').onchange=()=>{ if(xpSet()===(ui.xpTold??xp0)) return; ui.xpTold=xpSet(); tellHero({ic:'scroll',h:'A new decree',t:xpSet()?`From tomorrow, a mob that gets away takes ${xpSet()}% of a level’s EXP with it. Yes, you can drop levels. So don’t let it.`:'Mobs that get away no longer take your EXP. You’re welcome.'}); save(); };
-  $('#vr-dmg').onchange=e=>{ S.showDmg=e.target.checked; save(); };
   $('#pc-tod').onchange=e=>{ S.tod=e.target.value; save(); toast('Scenes now show: '+(S.tod==='auto'?'the phone clock ('+getTod()+')':S.tod)+'.'); };
-  $('#vd-spawn').onchange=e=>{ S.spawnMin=+e.target.value; save(); tick(); render(); toast('Mobs now spawn at '+hm(S.spawnMin)+'.'); };
-  if ($('#vd-end')) $('#vd-end').onchange=e=>{ const v=+e.target.value; S.endProp=v===S.dayEnd?null:{min:v, by:'vill'}; save(); rerender(); toast(S.endProp?`Proposal sent. ${P.He} has to accept it.`:'Proposal withdrawn.'); };
-  if ($('#vd-withdraw')) $('#vd-withdraw').onclick=()=>{ S.endProp=null; save(); rerender(); };
-  $('#vd-inn').oninput=e=>{ S.inn.per=+e.target.value; $('#vd-iv').textContent=e.target.value; save(); };
-  $('#vd-inn').onchange=()=>rerender();
   const msync=()=>{ md.days=+$('#ms-days').value; md.name=$('#ms-name').value; md.desc=$('#ms-desc').value; };
   $('#ms-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ msync(); md.icon=b.dataset.k; const sc=$('#main .below').scrollTop; rerender(); $('#main .below').scrollTop=sc; });
   $('#ms-f').onsubmit=e=>{ e.preventDefault(); msync(); const name=md.name.trim(); if(!name){ toast('Name the reward first.'); return; }
     S.miles=(S.miles||[]).filter(r=>r.days!==md.days).concat({id:nid(), days:md.days, name, desc:md.desc.trim(), icon:md.icon});
     toast(`${md.days}-day streak: ${name}.`); ui.mileDraft={days:md.days, name:'', desc:'', icon:md.icon}; save(); const sc=$('#main .below').scrollTop; rerender(); $('#main .below').scrollTop=sc; };
   m.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{ S.miles=S.miles.filter(r=>r.id!==b.dataset.mdel); save(); rerender(); });
-  $('#vd-gift').onclick=()=>{ const k=innKey(); S.inn.extra[k]=(S.inn.extra[k]||0)+1; soft(); save(); rerender(); toast('One extra Inn token, this month only.'); };
   // the clock only moves forward: skew is added to the real time
   const jump=to=>{ S.skew+=Math.max(0,to-clock()); const before=S.day; tick(); render(); toast(S.day>before?(S.fled&&!S.fled.rest?`The mob fled. Day ${S.day} begins.`:`Day ${S.day} begins.`)+(S.mob.state==='alive'?' A new mob has spawned.':''):S.mob.state==='alive'?'The mob has spawned.':'Time flies.'); };
   if ($('#pc-spawn')) $('#pc-spawn').onclick=()=>jump(spawnAt(S.date)+1000);
