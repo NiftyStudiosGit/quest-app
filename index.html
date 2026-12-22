@@ -986,6 +986,17 @@ main .lea h3{color:#ffe9b0;margin:22px 2px 11px}.envs{display:grid;grid-template
 .ln{display:flex;align-items:center;gap:10px;font:700 16px/1.25 var(--f-body)}.ln>span:first-child{flex:1;min-width:0}.ln small{display:block;font:600 14px/1.3 var(--f-body);color:#7a4a66}.ln>select.inp{flex:none;width:auto}.lcard h3{margin:4px 0 -2px}
 .nst{flex:none;display:flex;gap:8px}.nst button{width:42px;border:0;cursor:pointer;border-radius:12px;background:#fff;color:#a01f55;font:400 22px/1 var(--f-display);box-shadow:0 0 0 2.5px #d9628f}main .nst .inp{width:82px;box-sizing:border-box;min-height:42px;text-align:center;padding-inline:3px;font:400 18px/1.2 var(--f-display);appearance:textfield;-moz-appearance:textfield}.nst .inp::placeholder{font-size:16px;color:#3a1230;opacity:1}.nst .inp::-webkit-inner-spin-button,.nst .inp::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .bigtext .ln{font-size:18px}.bigtext .ln small{font-size:16px}@media (max-width:374px){.nst{gap:6px}.nst button{width:38px}main .nst .inp{width:74px}.its{font-size:14px}}
+/* spells on his side (Dec 22) */
+.qspell{--c:#7a4fb0;display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fffaf0);box-shadow:0 0 0 3px var(--c);color:#3a2010;font:600 15px/1.35 var(--f-body)}
+.qspell span{flex:1;min-width:0}.qspell button{flex:none;min-height:44px;padding:8px 14px;border:0;border-radius:11px;background:#fffaf0;box-shadow:0 0 0 3px var(--line);color:var(--ink);font:400 16px/1.1 var(--f-display);cursor:pointer}
+.qtag.ran{background:#8a6a10}
+.hpick{display:grid;gap:9px;margin:12px 0 14px}.hpick button{min-height:46px;padding:10px 12px;border:0;border-radius:11px;background:#fffaf0;box-shadow:0 0 0 2.5px #d9b98a;color:var(--ink);font:700 16px/1.25 var(--f-body);text-align:left;cursor:pointer;overflow-wrap:anywhere}.hpick button[aria-pressed="true"]{background:#ffe3bd;box-shadow:0 0 0 3.5px #d9781a}
+.rtries{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:0 0 8px;font:600 15px/1.35 var(--f-body);overflow-wrap:anywhere}.rtries s{color:#a0402a}
+.slot.taken img{filter:brightness(0);opacity:.24}.peg.held em{background:#8a6a10}
+.sptale{margin:6px 0 0;font:600 15px/1.35 var(--f-body);overflow-wrap:anywhere}
+.bkpage.long .sigil{width:78px;height:78px;margin:4px 0 13px}.bkpage.long .sigil img{width:46px}.bkpage.long .inc{line-height:1.38}
+.bkpage #sp-cast{position:sticky;bottom:0;z-index:2}.rtries~.small{margin-top:14px}
+@media (max-height:700px){.bkpage.long .sigil{width:64px;height:64px;margin:2px 0 12px}.bkpage.long .sigil img{width:38px}}
 
 </style>
 
@@ -1441,7 +1452,7 @@ function npcRoll(n){
 }
 // nothing assigned by spawn time? Solo: the NPC fills his day. Paired: her past quests, then the NPC's list
 function fillQuests(){
-  const open=S.tasks.filter(t=>!t.done).length;
+  const open=S.tasks.filter(t=>!t.done&&!t.ran).length;
   if (solo()){ const want=TIME[(S.solo||{}).time||'some'].n; S.tasks.push(...npcRoll(Math.max(1,want-open))); return; }
   if (open) return;
   if (S.past&&S.past.length) S.tasks.push(...S.past.map(q=>({...q, id:nid(), done:false, hit:false})));
@@ -1975,7 +1986,7 @@ function freshState(){
     amb:null, news:[], reports:[], reportNew:null,   // today's ambusher, spell news for him, her end-of-day scouting reports
     csQ:[],   // cutscenes waiting to play for him
     decor:{own:[], rooms:{}}, look:{dye:'crimson'}, infEarn:0, chests:[], vset:0, vtips:{},
-    spellDay:{}, sick:null, missed:[], story:[], letters:[], xpLoss:0,
+    spellDay:{}, ransom:null, sick:null, missed:[], story:[], letters:[], xpLoss:0,
     lib:{}, dex:{}, soft:0, softSeen:0, softNew:0, lines:{}, chat:[],
     // Dec 22, second round (pact.js, maker.js, solo.js): the agreement, her reactions and prizes, items she makes, unlocking, solo extras
     pact:{}, pactQ:{}, pactLog:[], vnews:[], myReact:[], reactN:{}, prizes:[], owed:[], claim:null, prizeWeek:'', custom:[], gotC:[], curse:null, beg:null,
@@ -2014,8 +2025,8 @@ function upgrade(S){
   // Dec 22: the owner said no to small days, skips, vacations, grudges, the truce, Mirror and the talent extras. Clean up test saves that had them
   if ((S.held||[]).length) S.tasks=(S.tasks||[]).concat(S.held.map(q=>({...q,id:nid(),done:false,hit:false})));
   ['trip','smallOk','smallWeek','skipWeek','held','grudges','truce','truces','meals','show'].forEach(k=>delete S[k]);
-  if (S.mob){ ['mir','small','grudge','gSeen','back','backSeen','meal','skips'].forEach(k=>delete S.mob[k]); if(S.mob.why==='trip') S.mob.why=''; if(S.mob.cast) delete S.mob.cast.mirror; }
-  if (S.spellDay) delete S.spellDay.mirror; (S.tasks||[]).forEach(t=>{ delete t.skip; delete t.in; });
+  if (S.mob){ ['mir','small','grudge','gSeen','back','backSeen','meal','skips'].forEach(k=>delete S.mob[k]); if(S.mob.why==='trip') S.mob.why=''; if(S.mob.cast) { delete S.mob.cast.mirror; delete S.mob.cast.blessing; } delete S.mob.bless; delete S.mob.fogLift; if(S.mob.fog===true) delete S.mob.fog; }
+  S.ransom??=null; if (S.spellDay){ delete S.spellDay.mirror; delete S.spellDay.blessing; } (S.tasks||[]).forEach(t=>{ delete t.skip; delete t.in; });
   S.decor??={own:[], rooms:{}}; S.look??={dye:'crimson'}; S.infEarn??=S.infamy||0;   // her grounds and rooms
   { const was={gb_ivy:40,gb_arch:50,gb_topiary:80,gc_sundial:40,gc_heart:60,gc_statue:150,gc_gazebo:180,gf_pumpkin:25,gf_roses:30,gf_sun:30,gf_glow:60};   // Dec 22: the Garden closed, what she paid for its pieces comes back
     (S.decor.own||[]).forEach(k=>{ S.infamy+=was[k]||0; }); S.decor.own=(S.decor.own||[]).filter(k=>!(k in was)); if(S.decor.rooms) delete S.decor.rooms.garden; }
@@ -2029,13 +2040,13 @@ const addInf=n=>{ S.infamy+=n; S.infEarn=(S.infEarn||0)+n; };   // her Infamy, a
 // sending quests earns her +1 each, up to 3 a day
 const questInf=()=>{ if(!S.infQ||S.infQ.d!==S.date) S.infQ={d:S.date,n:0}; if(S.infQ.n<3){ S.infQ.n++; addInf(1); } };
 const CHEST_MAX=5;   // sealed chests waiting in his Bag at once
-const LIM={hero:14, vill:30, mob:30, lore:160, quest:80, taunt:140, note:90, reward:40, desc:200, price:9999, qty:99, coins:999, letter:600, line:120, riddle:140, chat:300, react:60};
+const LIM={hero:14, vill:30, mob:30, lore:160, quest:80, taunt:140, note:90, reward:40, desc:200, price:9999, qty:99, coins:999, letter:600, line:120, riddle:140, guess:60, chat:300, react:60};
 const clip=(v,n)=>typeof v==='string'?[...v].slice(0,n).join(''):v;   // by characters, so emoji never split
 const clampN=(v,lo,hi)=>v==null?v:Math.max(lo,Math.min(hi,Math.round(+v)||0));
 function tidyText(){
   S.heroName=clip(S.heroName,LIM.hero); S.villName=clip(S.villName,LIM.vill);
   if (S.mob){ S.mob.name=clip(S.mob.name,LIM.mob); S.mob.note=clip(S.mob.note,LIM.note); S.mob.taunt=clip(S.mob.taunt,LIM.taunt); S.mob.bounty=clampN(S.mob.bounty,0,LIM.coins); S.mob.gold=clampN(S.mob.gold,0,LIM.coins); }
-  (S.tasks||[]).forEach(t=>{ t.name=clip(t.name,LIM.quest); t.taunt=clip(t.taunt,LIM.taunt); t.pfWhy=clip(t.pfWhy,LIM.taunt); });
+  (S.tasks||[]).forEach(t=>{ t.name=clip(t.name,LIM.quest); t.taunt=clip(t.taunt,LIM.taunt); t.pfWhy=clip(t.pfWhy,LIM.taunt); if(t.riddle&&t.riddle.tries) t.riddle.tries=t.riddle.tries.slice(0,3).map(g=>clip(String(g),LIM.guess)); });
   Object.values(S.plans||{}).forEach(p=>{ p.name=clip(p.name,LIM.mob); p.note=clip(p.note,LIM.note); p.taunt=clip(p.taunt,LIM.taunt); (p.quests||[]).forEach(q=>q.name=clip(q.name,LIM.quest)); });
   (S.shop||[]).forEach(r=>{ r.name=clip(r.name,LIM.reward); r.desc=clip(r.desc,LIM.desc); r.price=clampN(r.price,1,LIM.price); if(r.qty!=null) r.qty=clampN(r.qty,0,LIM.price); });
   (S.bag||[]).forEach(r=>{ r.name=clip(r.name,LIM.reward); r.desc=clip(r.desc,LIM.desc); });
@@ -2176,10 +2187,10 @@ function spawnMob(){
   if (p.horde!=null) m.group=p.horde;
   if (p.boss){ m.boss=1; m.group=1; }
   dexOf(m).met++;
-  const total=S.tasks.reduce((a,t)=>a+t.dmg,0), threshold=p.threshold??npcThreshold();
+  const total=S.tasks.reduce((a,t)=>a+t.dmg,0), most=S.tasks.reduce((a,t)=>a+dmgOf(t),0), threshold=p.threshold??npcThreshold();
   // her taunt for the day pops up on his field; the NPC Villainess borrows one of her quest taunts
   const qt=S.tasks.filter(t=>t.taunt).map(t=>t.taunt), taunt=p.taunt||m.taunt||(solo()&&qt.length?qt[Math.floor(Math.random()*qt.length)]:'');
-  Object.assign(m, {threshold, hp:Math.max(1,total*threshold/100), dmg:0, bounty:p.bounty??DEF.bounty, gold:p.gold, name:p.name||m.name||'', note:p.note||'', taunt, state:'alive', csK:p.csK||null});
+  Object.assign(m, {threshold, hp:Math.max(1,Math.min(most,total*threshold/100)), dmg:0, bounty:p.bounty??DEF.bounty, gold:p.gold, name:p.name||m.name||'', note:p.note||'', taunt, state:'alive', csK:p.csK||null});
   if (solo()){ npcChest(); if(!S.npcLetter&&S.day>=3){ S.npcLetter=1; S.letters.push({id:nid(),...NPC_LETTER,npc:1}); } }
   if (p.csA) queueCut(p.csA,'arrive');   // her cutscene for its arrival plays the next time he opens the Idle tab
   else if (solo() && !p.csK) npcBossDay();
@@ -2187,22 +2198,34 @@ function spawnMob(){
 }
 const hpFrac=()=>S.mob.state==='alive'?Math.max(0,1-S.mob.dmg/S.mob.hp):0;
 const openQ=t=>!t.done&&!t.burnt;   // still to do (a quest that burned up under Haste is gone)
-const fogged=()=>!!S.mob.fog;        // Fog: the mob hides until his first quest lands
+const dmgOf=t=>t.half??t.dmg;        // a riddle he couldn't solve leaves its quest weaker
+// how much he could still beat the mob by if he did everything that's left. Spells may use this room up, never more: doing it all always wins
+const slack=()=>S.mob.dmg+S.tasks.filter(t=>!t.hit&&!t.burnt).reduce((a,t)=>a+dmgOf(t),0)-S.mob.hp;
+const sideQ=t=>!!(t.amb||t.ran);     // ambushers, mimics and ransoms: never hidden, timed or riddled
+const plainOpen=()=>S.tasks.filter(t=>openQ(t)&&!sideQ(t));
 // a mob that flees takes part of his bar with it, down into earlier levels if need be (never below level 1). Talents he has bought stay
 function loseExp(){ const want=Math.round(expNeed(S.level)*xpPct()/100); S.exp-=want; while(S.exp<0&&S.level>1){ S.level--; S.exp+=expNeed(S.level); } const short=Math.min(0,S.exp); S.exp-=short; return want+short; }
 function gainExp(n){ S.exp+=n; let up=false; while(S.exp>=expNeed(S.level)){ S.exp-=expNeed(S.level); S.level++; up=true; } return up; }
 // one finished quest's hidden damage lands; returns true if this blow kills the mob
 function landHit(task){
-  if (task.amb) return landAmb(task);
+  // an ambusher that joined the fight is driven off first; then its quest lands on the mob like any other
+  if (task.amb&&!(task.join&&!ambAlive())) return landAmb(task);
   task.hit=true; S.pending=S.pending.filter(id=>id!==task.id); S.tally.quests++; curseStep('quest');
   const m=S.mob;
   if (m.state==='dead'){ const g=KICK_LOOT[Math.floor(Math.random()*KICK_LOOT.length)]+heroBoons().kick; task.kick=g; S.gold+=g; m.eg=(m.eg||0)+g; S.tally.kicks++; }
   if (m.state!=='alive'){ save(); return false; }
-  m.dmg+=task.dmg;
-  if (m.fog){ m.fog=false; m.fogLift=1; }   // his first quest lands: the fog lifts
+  m.dmg+=dmgOf(task); secondWind();
   if (m.dmg < m.hp-1e-6){ save(); return false; }
+  return mobFalls();
+}
+// Second Wind: the first time the mob is nearly beaten it catches its breath. The heal never outgrows what's left to do
+function secondWind(){ const m=S.mob; if(m.wind!==1||m.dmg<m.hp*.75) return; const room=slack(); m.dmg=Math.min(m.dmg,m.hp); const heal=Math.min(WIND_HEAL,room,slack(),m.dmg);
+  if(heal<=0) return; m.dmg-=heal; m.wind=2; m.windNew=1;
+  tellHero({ic:'heart',h:'Second Wind!',t:'You thought it was over? So did it, for a moment. Up it gets.'}); tellVill(`Your Second Wind worked. The mob was nearly beaten, and got back up.`,'sw'+S.date); }
+function mobFalls(){
+  const m=S.mob;
   m.state='dead'; m.killAt=clock();
-  const gold=curseGold(((m.gold??LOOT[Math.floor(Math.random()*LOOT.length)])+heroBoons().gold)*(m.bless?2:1));   // Blessing doubles the drop
+  const gold=curseGold(((m.gold??LOOT[Math.floor(Math.random()*LOOT.length)])+heroBoons().gold));
   // pretend tax: he gets the full bounty and the receipt is padded. Real tax (only if both agreed): it comes out of the bounty
   const real=pactOn('tax'), rate=real?taxNow():S.taxRate, paid=real?Math.round(m.bounty*(1-rate)):m.bounty, gross=real?m.bounty:S.taxRate>0?Math.round(m.bounty/(1-S.taxRate)):m.bounty;
   S.vcoins+=paid; S.gold+=gold; m.eg=(m.eg||0)+gold; m.ev=paid; addInf(gross-paid); S.streak++; S.best=Math.max(S.best,S.streak); S.tally.slain++; dexOf(m).slain++; checkMiles(S.streak-1); lettersReady();
@@ -2210,8 +2233,9 @@ function landHit(task){
   S.loot={day:S.day, name:dailyName(m), mb:{b:m.b,v:m.v}, note:m.note||(!solo()?'':NPC_NOTES[Math.floor(Math.random()*NPC_NOTES.length)]), bounty:paid, gross, rate, gold, streak:S.streak, up:gainExp(curseExp(EXP_KILL+heroBoons().exp))};
   curseStep('win'); taleWin(); save(); return true;
 }
-// the ambusher falls to its one quest: gold only, it never touches the daily mob's HP
+// the ambusher falls to its one quest. A mimic's is worth its loot; an ambusher joined the mob's fight, so its quest then hits the mob too
 function landAmb(task){
+  if (task.join&&S.mob.state==='alive'&&ambAlive()){ const a=S.amb; a.state='dead'; task.kick=a.gold; task.mid=1; S.gold+=a.gold; S.mob.eg=(S.mob.eg||0)+a.gold; save(); return false; }
   task.hit=true; S.pending=S.pending.filter(id=>id!==task.id); S.tally.quests++; curseStep('quest');
   const a=S.amb; if (a&&a.state==='alive'&&a.mim){ a.state='dead'; task.kick=a.gold; task.loot=chestLoot(a.chest); takeLoot(a.chest); }
   else if (a&&a.state==='alive'){ a.state='dead'; task.kick=a.gold; S.gold+=a.gold; S.mob.eg=(S.mob.eg||0)+a.gold; }
@@ -2228,16 +2252,17 @@ const proofsWaiting=()=>S.tasks.filter(t=>t.pf==='wait');
 function sealProof(t, ok, why=''){
   dropProof(t.id); addInf(2);   // reviewing proof earns her a little Infamy
   if (!ok){ t.done=false; t.pf='no'; t.pfWhy=clip(why.trim(),LIM.taunt); S.mob.refused=(S.mob.refused||0)+1;
+    if(t.haste) t.haste=Math.max(t.haste,Math.min(clock()+15*60000,dayEndAt(S.date)));   // time for a new photo
     tellHero({t:(t.pfWhy||'Not good enough.')+` (Proof refused: “${t.name}”.)`}); return; }
   t.pf='ok'; delete t.pfWhy; S.mob.proofs=(S.mob.proofs||0)+1;
   if (S.mob.state==='rest') t.hit=true; else S.pending.push(t.id);
 }
 // her raven's end-of-day scouting report: what he did with the day she gave him
 function scout(m){
-  const qs=S.tasks.filter(t=>!t.amb).map(t=>({n:t.name, s:t.burnt?'burnt':t.hit?(t.kick?'kick':'done'):'missed'}));
+  const qs=S.tasks.filter(t=>!sideQ(t)).map(t=>({n:t.name, s:t.burnt?'burnt':t.hit?(t.kick?'kick':'done'):'missed'}));
   const side=t=>t?{n:t.name, s:t.hit?'done':'missed'}:null;   // her ambusher or a mimic: driven off or not
   const r={day:S.day, date:S.date, name:dailyName(m), out:m.state==='dead'?'slain':m.state==='rest'?'rest':'fled', at:m.killAt||null, qs,
-    amb:side(S.tasks.find(t=>t.amb&&!t.mim)), mim:side(S.tasks.find(t=>t.mim)), spells:Object.keys(m.cast||{}),
+    amb:side(S.tasks.find(t=>t.amb&&!t.mim)), mim:side(S.tasks.find(t=>t.mim)), spells:Object.keys(m.cast||{}), ...(spellTale()?{sp:{t:spellTale()}}:{}),
     gold:m.eg||0, vc:m.ev||0, streak:S.streak, was:S.fled&&!S.fled.rest?S.fled.streak||0:0, proofs:m.proofs||0, refused:m.refused||0, ...(m.why?{why:m.why}:{})};
   S.reports=[r,...(S.reports||[])].slice(0,30); S.reportNew=r.day;
 }
@@ -2247,7 +2272,7 @@ function endDay(){
   // proof she never checked is approved when the day ends, so he isn't punished for her silence
   proofsWaiting().forEach(t=>{ dropProof(t.id); t.pf='ok'; if(m.state!=='rest') S.pending.push(t.id); else t.hit=true; });
   // quests checked off but not watched yet still count for the day that's ending
-  S.pending.slice().forEach(id=>{ const t=S.tasks.find(x=>x.id===id); if(t) landHit(t); });
+  S.pending.slice().forEach(id=>{ const t=S.tasks.find(x=>x.id===id); if(t){ landHit(t); if(!t.hit) landHit(t); } });
   // yesterday's lost streak could only be saved today; unanswered revive asks lapse too
   if (S.lost && S.lost.date<=S.date) S.lost=null;
   // a rest request she never answered is approved when the day ends
@@ -2257,11 +2282,11 @@ function endDay(){
   scout(m); writeStory(m,m.state==='dead'?'slain':m.state==='rest'?'rest':'fled');
   if (m.state==='rest'&&S.plans[S.date]){ S.missed=S.missed.concat(S.plans[S.date].quests).slice(0,12); delete S.plans[S.date]; }   // planned quests that never went out wait for her
   S.req=null; S.rev=null; S.endFor=null; S.day++;
-  const hers=S.tasks.filter(t=>!t.npc&&!t.rid&&!t.amb); if (hers.length) S.past=hers.map(({name,dmg,taunt})=>({name,dmg,taunt}));
+  const hers=S.tasks.filter(t=>!t.npc&&!t.rid&&!sideQ(t)); if (hers.length) S.past=hers.map(({name,dmg,taunt})=>({name,dmg,taunt}));
   S.npcRecent=S.tasks.filter(t=>t.npc==='roll').map(t=>t.name);
   // repeating quests come back fresh with the new day (only on their days); her unfinished one-offs carry over
   // (ambush quests and ones that burned up under Haste go with the day)
-  S.tasks=S.tasks.filter(t=>!t.rid&&!t.done&&t.npc!=='roll'&&!t.amb&&!t.burnt); S.tasks.forEach(t=>{ delete t.haste; delete t.riddle; delete t.pf; delete t.pfWhy; });
+  S.tasks=S.tasks.filter(t=>!t.rid&&!t.done&&t.npc!=='roll'&&!t.amb&&!t.burnt); S.tasks.forEach(t=>{ delete t.haste; delete t.riddle; delete t.half; delete t.pf; delete t.pfWhy; });
   S.pending=[]; reseal(); S.amb=null; S.csQ=(S.csQ||[]).filter(c=>c.when!=='arrive'&&c.when!=='rest');   // a boss intro or rest-day scene he never saw goes with its day
   startDay(addDays(S.date,1));
   // photos left behind by an old save or a reset are never kept
@@ -2269,7 +2294,7 @@ function endDay(){
 }
 // catch the game up with the clock: end finished days, spawn the mob when it's time. Returns true if anything changed
 function tick(){
-  regCustom(); if (holdTick()) return false;
+  regCustom(); if (holdTick()){ let c=false; if(S.mode) PACT_K.forEach(k=>{ if(settlePact(k)) c=true; }); if(c) save(); return c; }   // her phone waits for his to turn the day, but agreements still settle
   const t=clock(); let n=0, changed=false;
   if (S.date&&!S.tz){ S.tz=myTz(); changed=true; }
   if (!S.miles&&S.mode){ seedMiles(); changed=true; }   // first milestones, once the mode is picked   // saves from before travel support: today is on this clock
@@ -2281,7 +2306,9 @@ function tick(){
   if (n>=3 && solo() && S.mob) queueCut('welcome','now');   // solo: the NPC notices he was gone a while
   if (n>=400) startDay(dateOf(t));   // gone for over a year
   if (S.mob.state==='coming' && t>=spawnAt(S.date)){ spawnMob(); changed=true; }
-  S.tasks.forEach(q=>{ if(q.haste&&!q.done&&!q.burnt&&t>=q.haste){ q.burnt=true; changed=true; } });   // Haste: too late, it burns up
+  S.tasks.forEach(q=>{ if(q.haste&&!q.done&&!q.burnt&&t>=q.haste){ q.burnt=true; changed=true; tellVill(`Haste: “${q.name}” ran out of time and burned up.`,'hb'+q.id+S.date); } });   // Haste: too late, it burns up
+  if (S.mob.state==='alive'&&S.mob.dmg>=S.mob.hp-1e-6&&!S.pending.length&&iAm()!=='vill'){ mobFalls(); changed=true; }   // she called off the ambusher that was keeping it standing
+  if (checkRansom()) changed=true;
   if (!S.stock || S.stock.week!==weekOf(S.date)){ rollForge(); changed=true; }
   if (S.mode){ PACT_K.forEach(k=>{ if(settlePact(k)) changed=true; }); if(checkCurse()) changed=true; if(iAm()!=='vill'&&!S.demo&&checkUnlock()) changed=true; if(checkVerdict()) changed=true; if(checkTale()) changed=true; }
   if (changed) save();
@@ -2419,7 +2446,7 @@ function slotInfo(mode){ const v=current(mode); return v&&v.heroName&&v.cls&&CLA
 /* Save backup (Dec 22): one file with both modes' saves, until accounts and cloud saves exist. Proof photos are never in it.
    Restoring cleans the file first (it could come from anywhere) and keeps the old saves, so it can be undone */
 const UNDO=KEY+'-undo', BK_MAX=3e6;
-const BK_TEXT=new Set(['re','text','q','held','line','why','shop','forge','inn','loot','name','desc','note','taunt','t','n','h','lore','horde','pfWhy','heroName','villName']);   // shown escaped, so any letters are fine
+const BK_TEXT=new Set(['tries','re','text','q','held','line','why','shop','forge','inn','loot','name','desc','note','taunt','t','n','h','lore','horde','pfWhy','heroName','villName']);   // shown escaped, so any letters are fine
 const longText=k=>k==='text'?LIM.letter+100:300;
 function cleanSave(v,k='',depth=0){
   if (depth>12) return null;
@@ -2577,7 +2604,7 @@ const BOSS=[{x:468,y:G+16,sc:2.05}];   // a boss fills the right half of the fie
 const mobSpots=()=>S.mob.boss?BOSS:S.mob.group>1?PACK:SOLO;
 const mobSlots=()=>mobSpots().slice(0,membersAlive());
 const taunts=()=>S.tasks.filter(t=>t.taunt&&openQ(t)).map(t=>t.taunt);
-const downField=()=>S.mob.state==='dead'&&(S.pending.length>0||S.tasks.some(openQ));
+const downField=()=>S.mob.state==='dead'&&(S.pending.length>0||S.tasks.some(t=>openQ(t)&&!t.ran));
 const ambAlive=()=>!!S.amb&&S.amb.state==='alive';
 const AMB_SPOT={x:86, y:G-60, sc:.75};   // the ambusher lurks on the hill behind him (clear of the INN button)
 const ACTIVITIES={ victory:'Celebrating a clear field', camp:'Resting by the campfire', fish:'Fishing at the pond', nap:'Napping in the grass', train:'Training on a dummy' };
@@ -2641,7 +2668,7 @@ function idleHint(){
   if (st==='rest') return `${ACTIVITIES[act.k]}. ${restWord(S.mob)}: your streak is safe.`;
   if (pend) return 'Your finished quests are about to land…';
   if (ambAlive()) return S.amb.mim?'A mimic! Finish its quest and it coughs up the loot.':'Ambush! Finish its quest to drive it off.';
-  if (st==='alive') return fogged()?'Something lurks in the fog. Finish a quest to see what it is.':IDLE_HINT;
+  if (st==='alive') return IDLE_HINT;
   if (downField()) return 'It’s down! Every quest you finish now kicks bonus gold out of it.';
   return ACTIVITIES[act.k]+'. Every quest is done for today.';
 }
@@ -2679,7 +2706,7 @@ function update(now){
       const before=membersAlive(), spots=mobSpots();
       hit.killed = hit.task ? landHit(hit.task) : (S.pending.shift(), false);
       hit.to=hpFrac();
-      if (S.mob.fogLift){ delete S.mob.fogLift; save(); floats.push({x:W/2-150,y:G-260,text:'THE FOG LIFTS!',life:110,c:'#ffffff',size:18}); }
+      if (S.mob.windNew){ delete S.mob.windNew; save(); floats.push({x:W/2-120,y:G-260,text:'SECOND WIND!',life:110,c:'#b8ffb0',size:18}); }
       if (hit.killed){ hit.corpse=spots.slice(0,before); shake(now,420,3.2); }
       sfx(hit.killed?'ko':'hit'); buzz(hit.killed?[60,40,120]:45);
       if (!hit.killed) for(let i=membersAlive();i<before;i++) booms.push({x:spots[i].x, y:spots[i].y, t0:now, sc:spots[i].sc});
@@ -2772,7 +2799,7 @@ function onPoke(e){
       for(let k=0;k<10;k++){ const a=Math.random()*Math.PI*2; parts.push({x:px,y:py,vx:Math.cos(a)*2,vy:Math.sin(a)*2-1,g:.05,life:26,c:['#ffe9a0','#e8508a','#8fd4f4'][k%3],sz:4}); }
       floats.push({x:px-20,y:py-30,text:['poke','tickle','*bonk*','hey!'][Math.floor(Math.random()*4)],life:40,c:'#ffe9a0'});
       wob[i]=performance.now();
-      const t=taunts(); popTaunt(t.length?t[Math.floor(Math.random()*t.length)]:fogged()?'Curious, are we? Do a quest and find out.':('Stop poking my '+MOB_BASES[S.mob.b].n.toLowerCase()+'. Do the quest.'));
+      const t=taunts(); popTaunt(t.length?t[Math.floor(Math.random()*t.length)]:('Stop poking my '+MOB_BASES[S.mob.b].n.toLowerCase()+'. Do the quest.'));
       return;
     }
   }
@@ -2881,13 +2908,13 @@ function heroDraw(pose, now, x=HERO_X, foot=G-(ui.qUp?112:172)){   // the air at
   if (pose==='ouch'){ shadow(HERO_X,G+2,40); return heroSpr(ctx,'ouch',now,HERO_X-14,G,{fx:(performance.now()-shakeT<140)?'tint:#ff3030':''}); }
   shadow(HERO_X,G+2,40); return heroSpr(ctx,'idle',now,HERO_X,G);
 }
-const crowned=()=>!fogged()&&(!!S.mob.boss||S.showValue&&S.mob.bounty>DEF.bounty);   // a juicier bounty than usual
+const crowned=()=>!!S.mob.boss||S.showValue&&S.mob.bounty>DEF.bounty;   // a juicier bounty than usual
 function mobDraw(i, s, pose, now, knock=0, fxo=''){
   const a=mobArt(S.mob, pose==='atk'?'atk':'idle'), sc=(a.scale||1)*s.sc;
   let x=s.x+knock, rot=0, fx=a.fx;
   if (pose==='hurt'){ x+=14; rot=0.2; if(now-shakeT<130) fx='solid:#ffffff'; }
   if (pose==='atk') x-=28;
-  if (fxo) fx=fxo; else if (fogged()) fx=pose==='hurt'&&now-shakeT<130?'solid:#ffffff':'solid:#4e5566';   // a shape in the mist
+  if (fxo) fx=fxo;
   if (wob[i] && now-wob[i]<260) x+=Math.round(Math.sin((now-wob[i])/22)*5);
   shadow(s.x,s.y+2,(34*(a.scale>1?1:a.scale||1)+6)*s.sc);
   if (crowned()){ ctx.globalAlpha=.25+.12*Math.sin(now/220); ctx.fillStyle='#f6c445'; ctx.beginPath(); ctx.ellipse(s.x,s.y-40*s.sc,56*s.sc,58*s.sc,0,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
@@ -2940,12 +2967,6 @@ function drawAmbHit(now){
   heroDraw('idle',now);
 }
 // Fog: stepped banks of mist drift over the mob in held cuts
-function fogDraw(now){
-  const st=Math.floor(now/700)%4; ctx.fillStyle='rgba(232,236,246,.8)';
-  [[380,G-170,180,56],[470,G-96,230,66],[560,G-230,160,52],[410,G-30,280,46]].forEach(([x,y,w,h],k)=>{ const dx=((k+st)%4-1.5)*8;
-    const X=x+dx, m=y+h/2; ctx.beginPath(); [[.16,.1,.5],[.36,-.16,.66],[.6,-.08,.74],[.83,.08,.52],[.5,.3,.5]].forEach(([p,q,z])=>{ const r=h*z, a=X+w*p, b=m+h*q; ctx.moveTo(a+r*1.3,b); ctx.ellipse(a,b,r*1.3,r,0,0,Math.PI*2); }); ctx.fill(); });
-  text('???', 512, G-150, '#ffffff', 24, '#4e5566');
-}
 function mobDown(s, now, bump){
   const a=mobArt(S.mob,'idle'), sc=(a.scale||1)*s.sc, c=frame(a.name,0,a.fx), h=c.height*sc*1.5, w=c.width*sc*1.5;
   shadow(s.x, s.y+2, h*0.55);
@@ -3054,7 +3075,6 @@ function draw(now){
     }
     // puffs for members that drop off, and for the kill
     booms.forEach(b=>{ const f=Math.min(7,Math.floor((now-b.t0)/85)); spr(ctx,'fx_boom',f,b.x,b.y+50,{scale:b.sc||1}); });
-    if (fogged() && S.mob.state==='alive' && !(hit && hit.landed)) fogDraw(now);
   }
   parts.forEach(p=>{ if(!p.img){ const z=(p.sz||4); if(p.g===0||/ffe066|ffe9a0/.test(p.c)) return twinkle(ctx,p.x,p.y,z*1.5,p.c); ctx.fillStyle=p.c; ctx.beginPath(); ctx.ellipse(p.x,p.y,z*.62,z*.62,0,0,Math.PI*2); return ctx.fill(); } const w=Math.floor(now/120+p.floor)%3===1?12:24; ctx.drawImage(p.img,Math.round(p.x-w/2),Math.round(p.y-24),w,24); });
   const sk=SKIES[tod]; if (sk.overlay){ ctx.fillStyle=sk.overlay; ctx.fillRect(-10,-TOP-10,W+20,H+TOP+20); }
@@ -3203,7 +3223,7 @@ function playCuts(){
 }
 function showCut(c, done){
   const T=csTpl(c.k); if (!T){ done&&done(); return; }
-  const n=T.panels.length, sc=csDefault(T), steps=[], mob={...c.mob, sil:c.when==='arrive'&&c.date===S.date&&fogged()};
+  const n=T.panels.length, sc=csDefault(T), steps=[], mob={...c.mob};
   for (let i=0;i<=n;i++){ sc.gaps[i].forEach(l=>steps.push({p:-1,l})); if(i<n){ if(sc.on[i].length) sc.on[i].forEach(l=>steps.push({p:i,l})); else steps.push({p:i,l:null}); } }
   const o=document.createElement('div'); o.className='overlay cut-ov';
   o.innerHTML=`<div class="cut" role="dialog" aria-label="Cutscene: ${esc(T.n)}"><canvas width="${CW}" height="${CH}"></canvas>
@@ -3399,11 +3419,11 @@ function drawInn(now){
 const CHECK_SVG=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17 L12 25 L29 3" stroke="#2b1a10" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // The mob's name, its health and the time left, on top of the picture. No numbers for the health, ever
 function renderFieldHp(){
-  const el=$('#fhp'); if(!el) return; const m=S.mob, alive=m.state==='alive', pct=Math.round(hpFrac()*100), fog=fogged();
-  const nm=alive?(fog?'???':esc(dailyName(m))):m.state==='coming'?`Mob arrives at ${spawnHm()}`:m.state==='rest'?esc(restWord(m)):`${esc(dailyName(m))}: beaten!`;
+  const el=$('#fhp'); if(!el) return; const m=S.mob, alive=m.state==='alive', pct=Math.round(hpFrac()*100);
+  const nm=alive?esc(dailyName(m)):m.state==='coming'?`Mob arrives at ${spawnHm()}`:m.state==='rest'?esc(restWord(m)):`${esc(dailyName(m))}: beaten!`;
   if (!el.firstChild) el.innerHTML='<div><b></b><span id="dayleft"></span></div><u role="img"><i></i></u>';
   el.querySelector('b').innerHTML=(alive&&crowned()?`<img alt="" src="${url(CROWN())}">`:'')+nm; $('#dayleft').textContent=dayLeftText();
-  const u=el.querySelector('u'); u.hidden=!alive; u.classList.toggle('boss',!!m.boss&&!fog); u.setAttribute('aria-label','Mob health: '+(pct>66?'still strong':pct>33?'wounded':'nearly beaten')); u.firstChild.style.width=pct+'%';
+  const u=el.querySelector('u'); u.hidden=!alive; u.classList.toggle('boss',!!m.boss); u.setAttribute('aria-label','Mob health: '+(pct>66?'still strong':pct>33?'wounded':'nearly beaten')); u.firstChild.style.width=pct+'%';
 }
 /* The Quest Log. Crossing off is one quick quill stroke (0.17 s) that never blocks the next tap; finished quests sink to the
    bottom only once he hasn't tapped for SINK_MS, so the list never moves under a fast finger (owner, Dec 22) */
@@ -3416,18 +3436,23 @@ function renderQuestLog(){
   const was=new Map([...box.querySelectorAll('.qi[data-id]')].map(e=>[e.dataset.id,e.offsetTop])), wait=SINK_MS-(now-qTap);
   clearTimeout(qSink); if (wait>0) qSink=setTimeout(renderQuestLog,wait+20);
   const byId=new Map(S.tasks.map(t=>[t.id,t]));
-  const L=wait>0?[...qOrder.filter(id=>byId.has(id)).map(id=>byId.get(id)),...S.tasks.filter(t=>!qOrder.includes(t.id))]:S.tasks.slice().sort((a,b)=>gone(a)-gone(b));
+  const L0=wait>0?[...qOrder.filter(id=>byId.has(id)).map(id=>byId.get(id)),...S.tasks.filter(t=>!qOrder.includes(t.id))]:S.tasks.slice().sort((a,b)=>gone(a)-gone(b));
+  const mist=new Set(fogList().slice(1)), L=L0.filter(t=>!mist.has(t)), race=hasteWaits();   // Fog: only one of her quests shows
   qOrder=L.map(t=>t.id);
-  const note=m.state==='dead'&&S.tasks.some(openQ)?'Bonus quests kick gold out of it.':m.bless&&(m.state==='alive'||m.state==='coming')?'Blessed: double gold when it falls.':'';
-  box.innerHTML=`<div class="seal" aria-hidden="true"><img alt="" src="${url(CROWN_IN('#7a1424'))}"></div><h2>Quest Log</h2><p class="by">by order of ${esc(S.villName)}</p>${note?`<p class="qnote">${note}</p>`:''}
+  const note=m.state==='dead'&&S.tasks.some(t=>openQ(t)&&!t.ran)?'Bonus quests kick gold out of it.':'';
+  box.innerHTML=`<div class="seal" aria-hidden="true"><img alt="" src="${url(CROWN_IN('#7a1424'))}"></div><h2>Quest Log</h2><p class="by">by order of ${esc(S.villName)}</p>${note?`<p class="qnote">${note}</p>`:''}${race?`<div class="qspell" style="--c:#d9781a"><span><b>Haste!</b> Pick one quest to race. Nothing else counts until you do.</span><button type="button" id="q-race">Pick</button></div>`:''}
       <ul class="ql">${L.map(t=>{ const el=now-(inkAt.get(t.id)??-1e9), fresh=t.done&&el<260;
         return `<li class="qi ${t.done?'done':''} ${t.hit||t.burnt?'killed':''} ${t.burnt?'burnt':''} ${t.amb?'amb':''} ${fresh?'fresh':''}" ${fresh?`style="--ago:-${Math.round(el)}ms"`:''} data-id="${t.id}" role="checkbox" aria-checked="${t.done}" tabindex="${t.hit||t.burnt?-1:0}">
-        <span class="box">${t.done?CHECK_SVG:t.burnt?'<b aria-hidden="true">X</b>':''}</span><span class="txt"><span class="qn">${t.riddle&&!t.riddle.open?`“${esc(t.riddle.q)}”`:esc(t.name)}${fresh?QUILL:''}</span>${qTags(t)}${t.pf==='no'&&t.pfWhy?`<small class="pfwhy">“${esc(t.pfWhy)}”</small>`:''}</span></li>`; }).join('')||'<li class="empty" style="color:#7a5a3a">No quests today. Suspicious.</li>'}</ul>`;
+        <span class="box">${t.done?CHECK_SVG:t.burnt?'<b aria-hidden="true">X</b>':''}</span><span class="txt"><span class="qn">${t.riddle&&!t.riddle.open?`“${esc(t.riddle.q)}”`:esc(t.name)}${fresh?QUILL:''}</span>${qTags(t)}${t.pf==='no'&&t.pfWhy?`<small class="pfwhy">“${esc(t.pfWhy)}”</small>`:''}</span></li>`; }).join('')||'<li class="empty" style="color:#7a5a3a">No quests today. Suspicious.</li>'}</ul>${mist.size?`<div class="qspell" style="--c:#6a7c98"><span><b>Fog.</b> ${mist.size} more quest${mist.size>1?'s':''} hidden in it. Finish this one to see the next.</span>${m.fog.sh?'':'<button type="button" id="q-swap">Swap it</button>'}</div>`:''}`;
+  if ($('#q-race')) $('#q-race').onclick=pickRace;
+  if ($('#q-swap')) $('#q-swap').onclick=()=>{ const l=fogList().map(t=>t.id); m.fog={...m.fog, seq:[...l.slice(1),l[0]], sh:1}; sfx('pop'); save(); renderQuestLog(); toast('Swapped. That was your one swap today.'); };
   const calm=prefs.calm||matchMedia('(prefers-reduced-motion:reduce)').matches;
   box.querySelectorAll('.qi[data-id]').forEach(el=>{ const id=el.dataset.id, d=was.has(id)?was.get(id)-el.offsetTop:0;
     if (d&&!calm&&wait<=0) el.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:180,easing:'ease-out'});
-    const go=()=>{ const t=S.tasks.find(x=>x.id===id); if(!t||t.hit) return;
+    const go=()=>{ const t=S.tasks.find(x=>x.id===id); if(!t||t.hit||t.mid) return;
       if (t.burnt){ toast('Too late. It burned up.'); return; }
+      if (hasteWaits()&&!t.done){ pickRace(); return; }
+      if (t.ran){ payRansom(t); return; }
       if (t.riddle&&!t.riddle.open){ openRiddle(t); return; }
       if (t.pf==='wait'||t.pf==='ok'){ toast(t.pf==='wait'?`Waiting for ${S.villName}’s seal.`:'Sealed. No take-backs.'); return; }
       if (!t.done && t.proof && S.mob.state!=='rest'){ askProof(t); return; }
@@ -3452,9 +3477,11 @@ function bindSheet(){
 const dayLeftText=()=>dur(dayEndAt(S.date)-clock())+' left';
 // little ink tags on a quest: her spells and proof checks (never whether it repeats)
 function qTags(t){ const a=[];
-  if (S.showDmg && !t.amb && t.dmg) a.push(`<i class="qtag dmg">${t.dmg} DMG</i>`);   // only if she switched it on (off by default)
+  if (S.showDmg && t.dmg) a.push(`<i class="qtag dmg">${dmgOf(t)} DMG</i>`);   // only if she switched it on (off by default)
   if (t.amb) a.push(`<i class="qtag amb">${t.mim?'Mimic':'Ambush'}</i>`);
-  if (t.riddle&&!t.riddle.open) a.push('<i class="qtag pf">Riddle</i>');
+  if (t.ran) a.push(`<i class="qtag ran">Ransom${S.ransom&&GEAR[S.ransom.k]?': '+esc(gName(S.ransom.k)):''}</i>`);
+  if (t.riddle&&!t.riddle.open) a.push(`<i class="qtag pf">Riddle, ${triesLeft(t.riddle)} guess${triesLeft(t.riddle)===1?'':'es'} left</i>`);
+  if (t.half!=null&&t.half<t.dmg) a.push('<i class="qtag bad">Weakened</i>');
   if (t.burnt) a.push('<i class="qtag bad">Burned up</i>');
   else if (t.haste && !t.done) a.push(`<i class="qtag haste">Haste <span data-h="${t.id}">${dur(t.haste-clock())}</span></i>`);
   if (t.proof && !t.hit && !t.burnt) a.push(t.pf==='wait'?'<i class="qtag pf">Awaiting her seal</i>':t.pf==='no'?'<i class="qtag bad">Proof refused. Try again</i>':t.pf==='ok'?'<i class="qtag pf">Sealed</i>':'<i class="qtag pf">Photo proof</i>');
@@ -3589,9 +3616,9 @@ const boonShort=b=>BOONS.filter(([k])=>b[k]).map(([k])=>`${b[k]>0?'+':'−'}${Ma
 const wornIn=k=>S.equip[GEAR[k].slot]||null;
 const gearDiff=k=>{ const a=GEAR[k].boon, w=wornIn(k), z=w?GEAR[w].boon:{}, o={}; BOONS.forEach(([b])=>{ o[b]=(a[b]||0)-(z[b]||0); }); return o; };
 const diffHTML=k=>{ const d=gearDiff(k); return BOONS.filter(([b])=>d[b]).map(([b])=>`<span class="${d[b]>0?'up':'dn'}">${d[b]>0?'+':'−'}${Math.abs(d[b])} ${BOON_S[b]}</span>`).join('')||'<span>No change</span>'; };
-const finerOwned=s=>S.gear.filter(k=>GEAR[k]?.slot===s).sort(bySlot)[0];   // the rarest piece he owns for a slot
+const finerOwned=s=>S.gear.filter(k=>GEAR[k]?.slot===s&&!taken(k)).sort(bySlot)[0];   // the rarest piece he owns for a slot
 const canFiner=s=>{ const k=finerOwned(s), w=S.equip[s]; return !!k&&!curseSlot(s)&&(!w||GEAR[k].r>GEAR[w].r); };
-function wear(k){ const s=GEAR[k].slot, was=S.equip[s]; if(curseSlot(s)){ toast(`“${gName(S.curse.k)}” won’t come off.`); return false; } S.equip[s]=k; ui.eqFx=performance.now(); startCurse(k,was); return true; }
+function wear(k){ const s=GEAR[k].slot, was=S.equip[s]; if(taken(k)){ toast(`${S.villName} is holding that one.`); return false; } if(curseSlot(s)){ toast(`“${gName(S.curse.k)}” won’t come off.`); return false; } S.equip[s]=k; ui.eqFx=performance.now(); startCurse(k,was); return true; }
 const putOn=k=>{ if(wear(k)&&!(S.curse&&S.curse.k===k)) toast(`Equipped: ${gName(k)}.`); };
 function heroBoons(){ const t={gold:0,exp:0,min:0,kick:0}; Object.values(S.equip).forEach(k=>{ const g=GEAR[k]; if(g&&!(S.curse&&S.curse.k===k)) for(const b in g.boon) t[b]+=g.boon[b]; });
   for (const k in S.tal) if (TAL[k]) for (const b in TAL[k].boon) t[b]+=TAL[k].boon[b]*S.tal[k];   // talents add the same kinds
@@ -3610,8 +3637,8 @@ function renderHero(m){
   const rack=S.gear.filter(k=>GEAR[k]&&(!fs||GEAR[k].slot===fs)).sort(GEAR_SORT[sort][1]);
   if (!rack.includes(ui.gearSel)) ui.gearSel=null;
   const sel=ui.gearSel, on=k=>S.equip[GEAR[k].slot]===k, finer=GEAR_SLOTS.some(([s])=>canFiner(s));
-  const slotBtn=s=>{ const g=S.equip[s], l=slotName(s); return `<button class="slot${curseSlot(s)?' cursed':''}" data-slot="${s}" ${g?`style="--rc:${rarOf(g).c}"`:''} aria-pressed="${s===fs}" aria-label="${l}: ${g?esc(gName(g)):'empty'}">${g?`<img alt="" src="${url(gearIcon(g))}">`:`<span>${l.replace(' ','<br>')}</span>`}${canFiner(s)?'<i class="pip" aria-hidden="true"></i>':''}</button>`; };
-  const peg=k=>`<button type="button" class="peg${on(k)?' on':''}" data-g="${k}" style="--rc:${rarOf(k).c}" aria-pressed="${k===sel}" aria-label="${esc(gName(k))}, ${rarOf(k).n} ${slotName(GEAR[k].slot)}${on(k)?' (wearing it)':''}"><img alt="" src="${url(gearIcon(k),62)}">${on(k)?'<em>Worn</em>':''}<s></s></button>`;
+  const slotBtn=s=>{ const g=S.equip[s], l=slotName(s), rk=!g&&S.ransom&&GEAR[S.ransom.k]?.slot===s?S.ransom.k:null; return `<button class="slot${curseSlot(s)?' cursed':''}${rk?' taken':''}" data-slot="${s}" ${g?`style="--rc:${rarOf(g).c}"`:''} aria-pressed="${s===fs}" aria-label="${l}: ${g?esc(gName(g)):rk?`empty, she has your ${esc(gName(rk))}`:'empty'}">${g||rk?`<img alt="" src="${url(gearIcon(g||rk))}">`:`<span>${l.replace(' ','<br>')}</span>`}${canFiner(s)?'<i class="pip" aria-hidden="true"></i>':''}</button>`; };
+  const peg=k=>`<button type="button" class="peg${on(k)?' on':taken(k)?' on held':''}" data-g="${k}" style="--rc:${rarOf(k).c}" aria-pressed="${k===sel}" aria-label="${esc(gName(k))}, ${rarOf(k).n} ${slotName(GEAR[k].slot)}${on(k)?' (wearing it)':taken(k)?' (held for ransom)':''}"><img alt="" src="${url(gearIcon(k),62)}">${on(k)?'<em>Worn</em>':taken(k)?'<em>Taken</em>':''}<s></s></button>`;
   const rows=l=>{ let h=''; for(let i=0;i<l.length;i+=4) h+=`<div class="pegs">${l.slice(i,i+4).map(peg).join('')}</div>`; return h; };
   const wall=sort==='type'&&!fs?SLOT_ORDER.map(s=>{ const l=rack.filter(k=>GEAR[k].slot===s); return l.length?`<h3 class="plab">${slotName(s)}</h3>${rows(l)}`:''; }).join(''):rows(rack);
   m.classList.add('split');
@@ -3625,18 +3652,19 @@ function renderHero(m){
     <div class="scount"><div class="tcard">${sel?gearCard(sel,on(sel)):`<div class="t"><p class="tst">${finer?'You own something finer than what you’re wearing.':S.gear.length?'Tap a slot or a piece of gear.':'Your gear will hang here.'}</p>${finer?'<p class="gd">A gold dot marks the slot.</p>':''}</div>${finer?'<button class="btn" id="finest">Wear my best</button>':''}`}</div></div></div>`;
   const keep=fn=>()=>{ const sc=m.querySelector('.shopsc').scrollTop; fn(); renderMain(); const n=$('#main .shopsc'); if(n) n.scrollTop=sc; };
   m.querySelectorAll('[data-g]').forEach(el=>el.onclick=keep(()=>{ ui.gearSel=ui.gearSel===el.dataset.g?null:el.dataset.g; }));
-  m.querySelectorAll('[data-slot]').forEach(el=>el.onclick=()=>{ keep(()=>{ const s=el.dataset.slot; ui.slotSel=fs===s?null:s; ui.gearSel=ui.slotSel?S.equip[s]||finerOwned(s)||null:null; })(); showRack(); });
+  m.querySelectorAll('[data-slot]').forEach(el=>el.onclick=()=>{ keep(()=>{ const s=el.dataset.slot; ui.slotSel=fs===s?null:s; ui.gearSel=ui.slotSel?S.equip[s]||(S.ransom&&GEAR[S.ransom.k]?.slot===s?S.ransom.k:finerOwned(s))||null:null; })(); showRack(); });
   $('#hr-jr').onclick=()=>{ ui.journal=ui.jrLast||'story'; renderMain(); }; $('#hr-st').onclick=showSettings;
   if ($('#gsort')) $('#gsort').onchange=e=>{ prefs.gearSort=e.target.value; savePrefs(); keep(()=>{})(); showRack(); };
   if ($('#all')) $('#all').onclick=keep(()=>{ ui.slotSel=null; ui.gearSel=null; });
   if ($('#finest')) $('#finest').onclick=keep(()=>{ let n=0; GEAR_SLOTS.forEach(([s])=>{ if(canFiner(s)&&wear(finerOwned(s))) n++; }); ui.gearSel=null; sfx('pop'); save(); toast(n===1?'One finer piece on.':`${n} finer pieces on.`); });
-  if (sel) $('#eq').onclick=keep(()=>{ const g=GEAR[sel]; if(on(sel)){ if(curseSlot(g.slot)) return showCurse(); delete S.equip[g.slot]; toast(`Took off: ${gName(sel)}.`); } else putOn(sel); save(); });
+  if ($('#eq')) $('#eq').onclick=keep(()=>{ const g=GEAR[sel]; if(on(sel)){ if(curseSlot(g.slot)) return showCurse(); delete S.equip[g.slot]; toast(`Took off: ${gName(sel)}.`); } else putOn(sel); save(); });
   stageLoop($('#herocv'), drawHeroStage);
 }
 // on a short phone the first pegs can sit below the fold: bring them up after filtering or sorting, no further than needed
 function showRack(){ const w=$('#main .shopsc'), p=w&&(w.querySelector('.plab')||w.querySelector('.pegs')); if(!p) return; const need=p.getBoundingClientRect().top+Math.min(118,w.clientHeight*.5)-w.getBoundingClientRect().bottom; if(need>0) w.scrollTop+=need; }
 function gearCard(k,worn){
   const g=GEAR[k], cur=wornIn(k), cursed=worn&&curseSlot(g.slot);
+  if (taken(k)) return `<div class="t"><h2>${esc(gName(k))}</h2><p>${esc(S.villName)} is holding this for ransom, boon and all.</p><p class="gd">Do “${esc(S.tasks.find(t=>t.id===S.ransom.id)?.name||'her quest')}” and it’s yours again.</p></div>`;
   return `<div class="t"><h2>${esc(gName(k))}</h2><p>${rarOf(k).n} · ${slotName(g.slot)} · <b>${cursed?`Cursed. ${curseWhat(S.curse)}`:boonShort(g.boon)}</b></p><p class="gd">${esc(gDesc(k))}</p>${!worn&&cur?`<div class="gdiff"><small>Instead of your ${esc(gName(cur))}</small>${diffHTML(k)}</div>`:''}</div><button class="btn${worn?' ghost':''}" id="eq">${worn?cursed?'Break the curse':'Take off':'Wear it'}</button>`;
 }
 /* The Journal: everything about his past in one book, bookmarks like her spellbook. ui.journal = the open page, null = closed */
@@ -4020,7 +4048,7 @@ function renderVMobs(m){
   if (k==='mob'){ m.innerHTML=stage+mobPage(pd,ahead,wd); stageLoop($('#fieldcv'),drawField); bindMobPage(m,pd,ahead); return; }
   const recOf=t=>t.rid&&S.recur.find(r=>r.rid===t.rid), left=S.tasks.filter(openQ).length;
   const row=(key,q,sub,done)=>`<button type="button" class="q${done?' dn':''}" data-open="${key}" aria-pressed="${k===key}" aria-label="${esc(q.name)}, ${esc(sizeName(q.dmg))}${done?', '+done:''}">${swords(q.dmg)}<span class="t"><b>${esc(q.name)}</b>${sub?`<small>${sub}</small>`:''}</span>${done?`<i class="tstamp" style="--s:${done==='Done'?'#2f7a2a':'#a3204a'}">${done}</i>`:''}</button>`;
-  const tState=t=>t.pf==='wait'?'Proof waiting on your Lair':t.done&&!t.hit?'Done, about to land':t.burnt||t.hit?'':t.haste?'Due '+clockHm(t.haste):t.mim?'Mimic':t.amb?'Ambush':t.riddle&&!t.riddle.open?'Hidden in a riddle':'';
+  const tState=t=>t.pf==='wait'?'Proof waiting on your Lair':t.done&&!t.hit?'Done, about to land':t.burnt||t.hit?'':t.haste?'Haste: due '+clockHm(t.haste):t.mim?'Mimic':t.amb?'Ambush':t.ran?'Ransom'+(S.ransom&&GEAR[S.ransom.k]?' for '+esc(gName(S.ransom.k)):''):t.riddle?t.riddle.open?t.riddle.won?'Riddle solved':'Riddle not solved':`Hidden in a riddle${(t.riddle.tries||[]).length?`, ${t.riddle.tries.length} wrong`:''}`:'';
   const cap=t=>t[0].toUpperCase()+t.slice(1), subs=(...a)=>a.filter(Boolean).join(' · ');
   const rows=(now?S.tasks.map(t=>row('t:'+t.id,t,subs(tState(t),recOf(t)&&cap(daysText(recOf(t).days))),t.burnt?'Burned':t.hit?'Done':'')):S.recur.filter(r=>recurOn(r,pd)).map(r=>row('r:'+r.rid,r,cap(daysText(r.days)))))
     .concat(ahead?p.quests.map((q,i)=>row('p:'+i,q,q.proof?'Photo proof':'')):[]).join('');
@@ -4047,9 +4075,9 @@ function addCard(pd,now,wd){
 }
 // change or call off one quest. Its size is fixed once the mob is here: the mob's HP was set by it
 function questCard(k,ahead){
-  const q=ordFind(k), t=k[0]==='t', r=t?q.rid&&S.recur.find(z=>z.rid===q.rid):k[0]==='r'?q:null, over=t&&(q.done||q.hit||q.burnt), odd=q.amb||q.mim, size=!t||ahead&&!over;
-  const why=over?q.burnt?'It burned up.':`${P.He} has done this one.`:odd?'Part of your ambush. Remove it to call that off.':size?r?'Changes count every time it comes back.':'':`Its size is locked: the mob’s health is already set.${r?' A new name counts every time.':''}`;
-  return `<div class="lcard">${ordX}<h2>${over||odd?esc(q.name):'Change this quest'}</h2>${why?`<p>${why}</p>`:''}${over||odd?'':`<input class="inp" id="qe-name" maxlength="${LIM.quest}" value="${esc(q.name)}" aria-label="The quest">`}${size&&!odd?sizeBtns('qe-size',q.dmg):''}
+  const q=ordFind(k), t=k[0]==='t', r=t?q.rid&&S.recur.find(z=>z.rid===q.rid):k[0]==='r'?q:null, over=t&&(q.done||q.hit||q.burnt), odd=q.amb||q.mim||q.ran, tries=t&&q.riddle&&(q.riddle.tries||[]).length?`${P.His} guesses: ${q.riddle.tries.map(g=>`“${esc(g)}”`).join(', ')}.`:'', size=!t||ahead&&!over;
+  const why=over?q.burnt?'It burned up.':`${P.He} has done this one.`:q.ran?`Remove it to give ${P.him} ${P.his} gear back.`:odd?'Part of your ambush. Remove it to call that off.':size?r?'Changes count every time it comes back.':'':`Its size is locked: the mob’s health is already set.${r?' A new name counts every time.':''}`;
+  return `<div class="lcard">${ordX}<h2>${over||odd?esc(q.name):'Change this quest'}</h2>${tries||why?`<p>${[tries,why].filter(Boolean).join(' ')}</p>`:''}${over||odd?'':`<input class="inp" id="qe-name" maxlength="${LIM.quest}" value="${esc(q.name)}" aria-label="The quest">`}${size&&!odd?sizeBtns('qe-size',q.dmg):''}
     <div class="btnrow">${r?`${t?'<button type="button" class="btn ghost" id="qe-del">Not today</button>':''}<button type="button" class="btn ghost" id="qe-stop">Stop repeating</button>`:`<button type="button" class="btn ghost" id="qe-del">Remove</button>`}${r&&t?'':`<button type="button" class="btn" data-open="">${over||odd?'Close':'Done'}</button>`}</div></div>`;
 }
 function bindOrders(m,k,pd,now,wd){
@@ -4086,8 +4114,9 @@ function bindOrders(m,k,pd,now,wd){
   if ($('#qe-size')) $('#qe-size').querySelectorAll('button').forEach(b=>b.onclick=()=>{ q.dmg=+b.dataset.n; if(r) r.dmg=q.dmg; if(S.mob.state==='coming') copies().forEach(z=>{ z.dmg=q.dmg; }); save(); rerender(); });
   if ($('#qe-del')) $('#qe-del').onclick=()=>{ ui.vsec.mobs='';
     if (!t){ plan().quests.splice(+k.slice(2),1); tidy(); rerender(); toast('Removed.'); return; }
-    if (q.amb&&!q.hit&&ambAlive()){ reseal(); S.amb=null; }   // calling off the ambush (a mimic goes back to being a chest)
-    dropProof(q.id); S.tasks=S.tasks.filter(x=>x.id!==q.id); S.pending=S.pending.filter(x=>x!==q.id); save(); renderTabs(); rerender(); toast(r?'Not today, then.':'Removed.'); };
+    if (q.amb&&!q.hit&&ambAlive()){ if(S.amb.hp) S.mob.hp-=S.amb.hp; reseal(); S.amb=null; }   // calling off the ambush: the HP it brought goes too (a mimic goes back to being a chest)
+    if (q.ran&&!q.hit) giveBack();
+    dropProof(q.id); S.tasks=S.tasks.filter(x=>x.id!==q.id); S.pending=S.pending.filter(x=>x!==q.id); tick(); save(); renderTabs(); rerender(); toast(r?'Not today, then.':'Removed.'); };
   if ($('#qe-stop')) $('#qe-stop').onclick=()=>{ ui.vsec.mobs=''; S.recur=S.recur.filter(x=>x!==r);
     // today's copy goes too, unless it's already done
     S.tasks=S.tasks.filter(z=>z.rid!==r.rid||z.done||z.hit); S.tasks.forEach(z=>{ if(z.rid===r.rid) delete z.rid; }); save(); renderTabs(); rerender(); toast(`“${r.name}” stopped repeating.`); };
@@ -4342,7 +4371,7 @@ function reportRows(r, ln){
     +(r.qs.length?`<ul class="scout">${r.qs.map(q=>`<li class="${q.s}"><span>${esc(q.n)}</span><i>${QSTATE[q.s]}</i></li>`).join('')}</ul>`:'')
     +(r.amb?ln('Ambush',`${esc(r.amb.n)}: ${r.amb.s==='done'?'driven off':'ignored'}`):'')
     +(r.mim?ln('Mimic',`${esc(r.mim.n)}: ${r.mim.s==='done'?'beaten':'snapped shut again'}`):'')
-    +(r.spells.length?ln('Spells cast',r.spells.map(k=>SPELLS.find(x=>x.k===k)?.n||k).join(', ')):'')
+    +(r.spells.length?ln('Spells cast',r.spells.map(spellName).join(', ')):'')+(r.sp&&r.sp.t?`<p class="sptale">${esc(r.sp.t)}</p>`:'')
     +(r.proofs||r.refused?ln('Proofs',`${r.proofs} sealed${r.refused?` · ${r.refused} refused`:''}`):'')
     +ln('Earned',`${r.gold} gold · ${r.vc} V.coins`)+ln('Streak',r.was?`lost (was ${r.was})`:r.streak);
 }
@@ -4480,84 +4509,94 @@ function renderTheater(m){
   $('#cs-send').onclick=()=>{ queueCut(T.k,'now'); save(); rerender(); toast(`It plays the next time ${P.he} opens ${P.his} quests.`); };
   m.querySelectorAll('[data-unq]').forEach(b=>b.onclick=()=>{ S.csQ=S.csQ.filter(c=>c.id!==b.dataset.unq); save(); rerender(); toast('Called off.'); });
 }
-/* Her spells: each can be cast once a day, free. None of them ever damages the mob or changes the threshold;
-   he hears about each one in a pop-up on his field. Shown as a spellbook of 6 pages (owner, Nov 1): one spell per
-   spread, two blank pages waiting for spells not designed yet */
+/* Her spells (rethought with the owner, Dec 22). One a day, three days' rest each, free. They are always in HER favour, but every
+   one leaves him a choice, a gamble or a laugh, and she gets to see how it went (spellTale). No spell can make the day unwinnable
+   by doing everything (slack). One spell a page */
 const SPELLS=[
-  {k:'ambush',ic:'sword',n:'Ambush',c:'#b8342e',tag:()=>'A surprise mob with one quest of its own.',d:()=>`Send a surprise mob with one quest of its own. It sneaks up behind ${P.him} and never touches the daily mob’s HP. Driving it off drops the gold you choose.`},
-  {k:'haste',ic:'potion',n:'Haste',c:'#d9781a',tag:()=>'A deadline on one quest. Too slow, and it burns.',d:()=>`Put a deadline on one of ${P.his} quests. If it isn’t done in time, it burns up and its damage is lost for the day.`},
-  {k:'fog',ic:'orb',n:'Fog',c:'#6a7c98',tag:()=>`Hides today’s mob until ${P.his} first hit.`,d:()=>`Hide today’s mob in the mist. ${P.He} can’t see what it is until ${P.his} first quest lands.`},
-  {k:'blessing',ic:'star',n:'Blessing',c:'#c9a020',tag:()=>'Double gold when the mob falls.',d:()=>'Double the gold the mob drops when it falls today. Even villainesses have soft days.'},
-  {k:'riddle',ic:'scroll',n:'Riddle',c:'#7a4fb0',tag:()=>'Hides one quest behind a riddle.',d:()=>`Hide one of ${P.his} quests behind a riddle you write. ${P.He} can guess, or give up and look.`}
+  {k:'ambush',ic:'sword',n:'Ambush',c:'#b8342e',tag:()=>'A second mob jumps in, and brings a quest.'},
+  {k:'haste',ic:'potion',n:'Haste',c:'#d9781a',tag:()=>`You turn the hourglass. ${P.He} picks what to race.`},
+  {k:'fog',ic:'orb',n:'Fog',c:'#6a7c98',tag:()=>`${P.He} sees one quest at a time.`},
+  {k:'riddle',ic:'scroll',n:'Riddle',c:'#7a4fb0',tag:()=>'One quest hides. Three guesses.'},
+  {k:'ransom',ic:'key',n:'Ransom',c:'#c9a020',tag:()=>`Take something ${P.he}’s wearing. Name your price.`},
+  {k:'wind',ic:'heart',n:'Second Wind',c:'#3a9a5c',tag:()=>`A secret. ${P.He} won’t see it coming.`}
 ];
-const BLANK={ic:'', n:'Blank page', c:'#8a7a6a', tag:()=>'Reserved for a spell not yet written.', d:()=>'This page is still blank. A new spell will be written here someday.'};
-const PAGES=[...SPELLS, {...BLANK,k:'blank6'}], ROMAN=['I','II','III','IV','V','VI'];
-const HASTE_MIN=[30,60,120,180,240];
-const hasteable=()=>S.tasks.filter(t=>openQ(t)&&!t.amb&&!t.haste);
-const riddleable=()=>S.tasks.filter(t=>openQ(t)&&!t.amb&&!t.riddle&&!t.haste);
+const spellName=k=>SPELLS.find(x=>x.k===k)?.n||({blessing:'Blessing',mirror:'Mirror'})[k]||k;
+const HASTE_MIN=[30,60,120,180,240], minWord=n=>n<60?n+' minutes':n/60+' hour'+(n>60?'s':'');
+const AMB_HP=10, WIND_HEAL=10, FOG_MIN=3;
+const ambAdds=size=>Math.max(0,Math.min(AMB_HP,slack()+size));   // the HP an ambusher brings: one Medium quest, less if that would be too much
+const hasteable=()=>plainOpen().filter(t=>!t.haste);
+const riddleable=()=>plainOpen().filter(t=>!t.riddle&&!t.haste);
+const ransomable=()=>Object.values(S.equip).filter(k=>GEAR[k]&&!(S.curse&&S.curse.k===k));
 // why a spell can't be cast right now ('' = it can)
 function spellWhy(k){
   const m=S.mob, st=m.state;
   const rest=spellRest(k), other=spellToday();
   if ((m.cast||{})[k]) return `Cast today. It’s ready again in ${rest} days.`;
   if (rest) return `Still recharging: ${rest} more day${rest>1?'s':''}.`;
-  if (other) return `One spell a day, and you’ve cast ${SPELLS.find(x=>x.k===other)?.n||'one'}.`;
+  if (other) return `One spell a day, and you’ve cast ${spellName(other)}.`;
   if (st==='rest') return `${P.He}’s resting at the inn today.`;
   if (st==='dead') return 'Today’s mob is already beaten.';
   if (k==='riddle' && !riddleable().length) return 'There’s no open quest to cast it on.';
   if (k==='ambush' && ambAlive()) return 'A mimic is already loose behind '+P.him+'. One surprise at a time.';
-  if (k==='ambush' && st!=='alive') return `Wait for today’s mob: it arrives at ${spawnHm()}.`;
+  if ((k==='ambush'||k==='wind') && st!=='alive') return `Wait for today’s mob: it arrives at ${spawnHm()}.`;
   if (k==='haste' && !hasteable().length) return 'No open quests to put a deadline on.';
   if (k==='haste' && dayEndAt(S.date)-clock()<HASTE_MIN[0]*60000) return 'The day is nearly over already.';
-  if (k==='fog' && (m.dmg>0 || S.pending.length || S.tasks.some(t=>t.hit&&!t.amb))) return `${P.He}’s already started. Fog only works before ${P.his} first quest lands.`;
+  if (k==='fog' && plainOpen().length<FOG_MIN) return `Fog needs at least ${FOG_MIN} open quests to hide.`;
+  if (k==='ransom' && S.ransom) return `You’re already holding ${P.his} ${esc(gName(S.ransom.k))}.`;
+  if (k==='ransom' && !ransomable().length) return `${P.He}’s not wearing anything you could take.`;
+  if (k==='wind' && (slack()<=1e-6||!plainOpen().length)) return `${P.He} already needs every quest today. There’s no room for the mob to heal.`;
   return '';
 }
 function renderSpells(m){
-  const i=Math.max(0,PAGES.findIndex(x=>x.k===ui.spellSel)), sp=PAGES[i], blank=!SPELLS.includes(sp);
-  const why=blank?'':spellWhy(sp.k), castT=k=>!!(S.mob.cast||{})[k], turn=ui.turn||''; ui.turn='';
-  const ad=ui.ambDraft||(ui.ambDraft={name:'', gold:10, taunt:''}), left=dayEndAt(S.date)-clock(), H=esc(S.heroName);
+  const i=Math.max(0,SPELLS.findIndex(x=>x.k===ui.spellSel)), sp=SPELLS[i], why=spellWhy(sp.k), castT=k=>!!(S.mob.cast||{})[k], turn=ui.turn||''; ui.turn='';
+  const ad=ui.ambDraft||(ui.ambDraft={name:'', gold:10, dmg:5, taunt:''}), rd=ui.ranDraft||(ui.ranDraft={k:'', name:''}), left=dayEndAt(S.date)-clock(), H=esc(S.heroName);
   const pickQ=(l,id)=>`<select class="inp" id="${id}" aria-label="Which quest">${l.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>`;
   // the incantation: a sentence in her own hand, with the choices as blanks inside it
   const words={
-    ambush:()=>`By my crown, a beast shall pounce on ${H}! To drive it off, ${P.he} must <textarea class="inp wide" rows="2" id="sp-name" maxlength="${LIM.quest}" aria-label="The ambusher’s quest" placeholder="e.g. Take out the trash, right now">${esc(ad.name)}</textarea> It drops <input class="inp num" id="sp-gold" aria-label="Gold it drops" type="number" inputmode="numeric" min="1" max="${LIM.coins}" value="${ad.gold}"> gold.`,
-    haste:()=>`Let the sand run fast! ${H} must finish ${pickQ(hasteable(),'sp-q')} within <select class="inp" id="sp-min" aria-label="Time to finish it">${HASTE_MIN.filter(n=>n*60000<=left).map(n=>`<option value="${n}">${n<60?n+' minutes':n/60+' hour'+(n>60?'s':'')}</option>`).join('')}</select> or it burns to ash.`,
-    fog:()=>`Rise, mist, and swallow my mob! ${H} shall not see it until ${P.his} first blow lands.`,
-    blessing:()=>`Fine. Just this once. When today’s mob falls, let its pockets spill double gold.`,
-    riddle:()=>`Hide ${pickQ(riddleable(),'sp-q')} from ${H}, and let ${P.him} puzzle over this: <textarea class="inp wide" rows="3" id="sp-rid" maxlength="${LIM.riddle}" aria-label="Your riddle" placeholder="e.g. I’m full every night and empty every morning. What am I?">${esc(ui.ridDraft||'')}</textarea>`};
-  const fine={ambush:'It never touches the daily mob’s HP.', haste:'If it burns, its damage is lost for the day.', riddle:`${P.He} can guess, or give up and look.`}[sp.k];
-  const rest=blank?0:spellRest(sp.k), stamp=blank?'':castT(sp.k)?'<span class="stamp cast">Cast today</span>':rest?`<span class="stamp not">${rest} day${rest>1?'s':''}</span>`:why?'<span class="stamp not">Not now</span>':'<span class="stamp">Ready</span>';
+    ambush:()=>`Pounce on ${H}, my beast! To drive it off, ${P.he} must <textarea class="inp wide" rows="2" id="sp-name" maxlength="${LIM.quest}" aria-label="The ambusher’s quest" placeholder="e.g. Take out the trash, right now">${esc(ad.name)}</textarea> It’s a <select class="inp" id="sp-size" aria-label="Size of the quest">${SIZES.map(([n,l])=>`<option value="${n}" ${+ad.dmg===n?'selected':''}>${l.toLowerCase()}</option>`).join('')}</select> quest. It drops <input class="inp num" id="sp-gold" aria-label="Gold it drops" type="number" inputmode="numeric" min="1" max="${LIM.coins}" value="${ad.gold}"> gold.`,
+    haste:()=>`Let the sand run fast! ${H} shall pick one quest and finish it within <select class="inp" id="sp-min" aria-label="Time to finish it">${HASTE_MIN.filter(n=>n*60000<=left).map(n=>`<option value="${n}">${minWord(n)}</option>`).join('')}</select> or it burns to ash.`,
+    fog:()=>`Rise, mist, and swallow ${P.his} list! ${H} shall see one quest, and one quest only, until it is done.`,
+    riddle:()=>`Hide ${pickQ(riddleable(),'sp-q')} from ${H}, and let ${P.him} puzzle over this: <textarea class="inp wide" rows="3" id="sp-rid" maxlength="${LIM.riddle}" aria-label="Your riddle" placeholder="e.g. I’m full every night and empty every morning. What am I?">${esc(ui.ridDraft||'')}</textarea>`,
+    ransom:()=>`I’ll be taking ${P.his} <select class="inp" id="sp-gear" aria-label="What you take">${ransomable().map(k=>`<option value="${k}" ${rd.k===k?'selected':''}>${esc(gName(k))} (${boonShort(GEAR[k].boon)})</option>`).join('')}</select> If ${H} wants it back, ${P.he} must <textarea class="inp wide" rows="2" id="sp-ran" maxlength="${LIM.quest}" aria-label="The quest that buys it back" placeholder="e.g. Write me three nice sentences">${esc(rd.name)}</textarea>`,
+    wind:()=>`Just when ${H} thinks it’s over, let my mob draw one more breath.`};
+  const ambFine=()=>{ const n=Math.round(ambAdds(+ad.dmg)*10)/10; return `${n?`The mob gains ${n} HP.`:'The mob is too tough already to gain HP.'} This quest hits it for ${+ad.dmg}.`; };
+  const fine={ambush:ambFine, haste:()=>`Nothing else counts until ${P.he} picks. If it burns, its damage is lost for the day.`, fog:()=>`Finishing it shows the next one. ${P.He} can swap once.`,
+    riddle:()=>`Three wrong guesses, or giving up, and ${P.he} still has to do it, but it hits half as hard. You’ll see every guess.`, ransom:()=>`${P.He} loses the boon too. The quest stays on ${P.his} list until it’s done.`, wind:()=>`The first time it’s nearly beaten, the mob heals ${WIND_HEAL} HP. ${P.He} isn’t told.`}[sp.k]();
+  const rest=spellRest(sp.k), stamp=castT(sp.k)?'<span class="stamp cast">Cast today</span>':rest?`<span class="stamp not">${rest} day${rest>1?'s':''}</span>`:why?'<span class="stamp not">Not now</span>':'<span class="stamp">Ready</span>';
   // the whole screen is the book: one spell a page, bookmarks down the side, a green dot on the ones that are ready
   m.classList.add('split');
-  m.innerHTML=`<div class="bk" style="--c:${sp.c}"><div class="bkpage ${turn}">
-      ${stamp}<div class="sigil${blank?' blank':''}">${blank?'<b aria-hidden="true">?</b>':`<img alt="" src="${url(icon(sp.ic),70)}">`}</div>
+  m.innerHTML=`<div class="bk" style="--c:${sp.c}"><div class="bkpage ${turn}${sp.k==='ambush'||sp.k==='ransom'?' long':''}">
+      ${stamp}<div class="sigil"><img alt="" src="${url(icon(sp.ic),70)}"></div>
       <h2>${esc(sp.n)}</h2><p class="bktag">${esc(sp.tag())}</p>
-      ${blank?`<p class="inc">${esc(sp.d())}</p>`:why?`<p class="inc">${sp.k==='fog'||sp.k==='blessing'?words[sp.k]():''}</p><p class="bkwhy">${why}</p>`:`<div class="inc">${words[sp.k]()}</div>${fine?`<p class="bkfine">${fine}</p>`:''}
+      ${why?`<p class="inc">${sp.k==='fog'||sp.k==='wind'?words[sp.k]():''}</p><p class="bkwhy">${why}</p>${castT(sp.k)&&spellTale()?`<p class="bkfine sptale">${esc(spellTale())}</p>`:''}`:`<div class="inc">${words[sp.k]()}</div><p class="bkfine" id="sp-fine">${fine}</p>
         ${sp.k==='ambush'?`<details class="more bkmore" ${ad.taunt?'open':''}><summary>Add a taunt</summary><textarea class="inp" id="sp-taunt" aria-label="Taunt" maxlength="${LIM.taunt}" placeholder="e.g. Surprise! Did you miss me?">${esc(ad.taunt)}</textarea></details>`:''}`}
-      <i class="bksp"></i>${blank?'':`<button class="btn hex block" id="sp-cast" ${why?'disabled':''}>Cast ${esc(sp.n)}</button>`}</div>
-    <div class="marks" role="tablist" aria-label="Spellbook pages">${PAGES.map((x,j)=>{ const bl=!SPELLS.includes(x), w=bl?'x':spellWhy(x.k);
-      return `<button role="tab" style="--c:${x.c}" data-k="${x.k}" class="${w?'off':'rdy'}" aria-selected="${j===i}" aria-label="${esc(x.n)}${bl?'':castT(x.k)?', cast today':w?', not ready':', ready'}">${bl?'<b>?</b>':`<img alt="" src="${url(icon(x.ic),34)}">`}</button>`; }).join('')}</div></div>`;
+      <i class="bksp"></i><button class="btn hex block" id="sp-cast" ${why?'disabled':''}>Cast ${esc(sp.n)}</button></div>
+    <div class="marks" role="tablist" aria-label="Spellbook pages">${SPELLS.map((x,j)=>{ const w=spellWhy(x.k);
+      return `<button role="tab" style="--c:${x.c}" data-k="${x.k}" class="${w?'off':'rdy'}" aria-selected="${j===i}" aria-label="${esc(x.n)}${castT(x.k)?', cast today':w?', not ready':', ready'}"><img alt="" src="${url(icon(x.ic),34)}"></button>`; }).join('')}</div></div>`;
   // turning pages: the bookmarks, or a swipe across the page
-  const go=j=>{ if(j<0||j>=PAGES.length||j===i) return; ui.spellSel=PAGES[j].k; ui.turn=j>i?'turn-n':'turn-p'; rerender(); };
+  const go=j=>{ if(j<0||j>=SPELLS.length||j===i) return; ui.spellSel=SPELLS[j].k; ui.turn=j>i?'turn-n':'turn-p'; rerender(); };
   m.querySelectorAll('.marks button').forEach((b,j)=>b.onclick=()=>go(j));
   const page=m.querySelector('.bkpage'); let p0=null;
   page.onpointerdown=e=>{ p0=e.target.closest('input,textarea,select,button,summary')?null:[e.clientX,e.clientY]; };
   page.onpointerup=e=>{ if(!p0) return; const dx=e.clientX-p0[0], dy=e.clientY-p0[1]; p0=null; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5) go(dx<0?i+1:i-1); };
   if ($('#sp-rid')) $('#sp-rid').oninput=e=>{ ui.ridDraft=e.target.value; };
-  if (blank) return;
-  const sync=()=>{ if(!$('#sp-name')) return; ad.name=$('#sp-name').value; ad.gold=$('#sp-gold').value; ad.taunt=$('#sp-taunt').value; };
-  ['#sp-name','#sp-gold','#sp-taunt'].forEach(q=>{ const e=$(q); if(e) e.oninput=sync; });
+  const sync=()=>{ if($('#sp-ran')){ rd.name=$('#sp-ran').value; rd.k=$('#sp-gear').value; } if(!$('#sp-name')) return; ad.dmg=+$('#sp-size').value; ad.name=$('#sp-name').value; ad.gold=$('#sp-gold').value; ad.taunt=$('#sp-taunt').value; };
+  ['#sp-name','#sp-gold','#sp-taunt','#sp-ran','#sp-gear'].forEach(q=>{ const e=$(q); if(e) e.oninput=sync; });
+  if ($('#sp-size')) $('#sp-size').onchange=()=>{ sync(); $('#sp-fine').textContent=ambFine(); };
   const mb=S.mob, spells={
     ambush:()=>{ const name=ad.name.replace(/\s+/g,' ').trim(); if(!name){ toast('Write the ambusher’s quest first.'); return false; }
-      const gold=clampN(parseInt(ad.gold,10)||1,1,LIM.coins), taunt=clip(ad.taunt.trim(),LIM.taunt), art=rmob();
-      S.amb={...art, gold, state:'alive'}; S.tasks.unshift({id:nid(), name, dmg:0, amb:true, taunt, done:false, hit:false});
-      tellHero({ic:'sword', h:'Ambush!', t:(taunt?taunt+' ':'')+`A ${mobName(art)} jumped you! Finish “${name}” to drive it off.`});
-      ui.ambDraft={name:'', gold:ad.gold, taunt:''}; return `A ${mobName(art)} lies in wait behind ${P.him}.`; },
-    haste:()=>{ const t=S.tasks.find(x=>x.id===$('#sp-q').value), n=+$('#sp-min').value; if(!t||!n) return false;
-      t.haste=clock()+n*60000; tellHero({ic:'potion', h:'Haste!', t:`“${t.name}” must be done by ${clockHm(t.haste)}, or it burns up.`});
-      return `“${t.name}” is due by ${clockHm(t.haste)}. Tick tock.`; },
-    fog:()=>{ mb.fog=true; tellHero({ic:'orb', h:'Fog!', t:'A thick fog rolls in. Something is out there… finish a quest to find out what.'}); return 'The fog rolls in.'; },
-    riddle:()=>{ const t=S.tasks.find(x=>x.id===$('#sp-q').value), q=$('#sp-rid').value.trim(); if(!t) return false; if(!q){ toast('Write the riddle first.'); return false; } t.riddle={q:clip(q,LIM.riddle)}; ui.ridDraft=''; tellHero({ic:'scroll',h:'A riddle!',t:'One of your quests is hiding. Tap it in your Quest Log and guess.'}); return 'Hidden. This should be good.'; },
-    blessing:()=>{ mb.bless=true; soft(); tellHero({ic:'star', h:'Blessing!', t:'Today’s mob drops double gold when it falls. Don’t get used to it.'}); return 'Blessed. Double gold today. How soft of you.'; }};
+      const gold=clampN(parseInt(ad.gold,10)||1,1,LIM.coins), taunt=clip(ad.taunt.trim(),LIM.taunt), art=rmob(), dmg=SIZES.some(z=>z[0]===+ad.dmg)?+ad.dmg:5, hp=ambAdds(dmg);
+      S.amb={...art, gold, hp, state:'alive'}; mb.hp+=hp; S.tasks.unshift({id:nid(), name, dmg, amb:true, join:1, taunt, done:false, hit:false});
+      tellHero({ic:'sword', h:'Ambush!', t:(taunt?taunt+' ':'')+`A ${mobName(art)} joined the fight! Finish “${name}” to drive it off and land a hit.`});
+      ui.ambDraft={name:'', gold:ad.gold, dmg, taunt:''}; return `A ${mobName(art)} lies in wait behind ${P.him}.`; },
+    haste:()=>{ const n=+$('#sp-min').value; if(!n) return false; mb.haste={min:n};
+      tellHero({ic:'potion', h:'Haste!', t:`You get ${minWord(n)} for one quest, and you pick which. Nothing else counts until you do.`}); return `The hourglass is ready. ${P.He} picks, then it runs.`; },
+    fog:()=>{ mb.fog={seq:shuffle(plainOpen().map(t=>t.id))}; tellHero({ic:'orb', h:'Fog!', t:'A thick fog rolls over your list. One quest at a time, hero.'}); return `${P.His} list is gone. Almost.`; },
+    riddle:()=>{ const t=S.tasks.find(x=>x.id===$('#sp-q').value), q=$('#sp-rid').value.trim(); if(!t) return false; if(!q){ toast('Write the riddle first.'); return false; } t.riddle={q:clip(q,LIM.riddle)}; ui.ridDraft=''; tellHero({ic:'scroll',h:'A riddle!',t:'One of your quests is hiding. Tap it in your Quest Log. You get three guesses.'}); return 'Hidden. This should be good.'; },
+    ransom:()=>{ const k=rd.k, name=rd.name.replace(/\s+/g,' ').trim(); if(!name){ toast('Write what it costs first.'); return false; } if(!ransomable().includes(k)) return false;
+      const id=nid(), n=gName(k); delete S.equip[GEAR[k].slot]; S.ransom={k,id}; S.tasks.unshift({id, name, dmg:0, ran:true, taunt:'', done:false, hit:false}); ui.ranDraft=null;
+      tellHero({ic:'key', h:'Ransom!', t:`I have your ${n}. Want it back? “${name}”`}); return `Yours, for now: ${n}.`; },
+    wind:()=>{ mb.wind=1; return 'Not a word to anyone.'; }};
   $('#sp-cast').onclick=()=>{ if (spellWhy(sp.k)) return; sync(); const msg=spells[sp.k](); if(!msg) return;
     mb.cast={...(mb.cast||{}), [sp.k]:1}; S.spellDay[sp.k]=S.date; sfx('spell'); save(); renderTabs(); rerender(); toast(msg); };
 }
@@ -4696,8 +4735,42 @@ const SPELL_REST=3;
 const spellRest=k=>{ const d=(S.spellDay||{})[k]; return d?Math.max(0,SPELL_REST-daysApart(d,S.date)):0; };
 const spellToday=()=>Object.keys(S.mob.cast||{})[0]||null;
 // Riddle: a guess counts if it shares a real word with the quest
-const riddleWords=s=>s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!['your','with','from','that','this','into','some','then','them','minutes'].includes(w));
-const riddleHit=(g,name)=>{ const n=riddleWords(name); return riddleWords(g).some(w=>n.some(x=>x===w||x.startsWith(w)||w.startsWith(x))); };
+const wordsIn=s=>s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(w=>w.length>1);
+const riddleWords=s=>wordsIn(s).filter(w=>w.length>3&&!['your','with','from','that','this','into','some','then','them','minutes'].includes(w));
+// a quest made of short words only ("Run 5 km") counts those too, or nobody could ever solve it
+const riddleHit=(g,name)=>{ const long=riddleWords(name), n=long.length?long:wordsIn(name).filter(w=>!['the','and','for','you','to','of','in','it','on','at','my','do','go'].includes(w)); return wordsIn(g).some(w=>n.some(x=>x===w||(w.length>3&&x.length>3&&(x.startsWith(w)||w.startsWith(x))))); };
+const RIDDLE_TRIES=3, RIDDLE_GOLD=10, triesLeft=r=>Math.max(0,RIDDLE_TRIES-(r.tries||[]).length);
+/* Fog: only the first quest of a shuffled line shows; the rest wait in the mist. It lifts when the mob falls or the day turns into a rest day */
+const fogList=()=>{ const f=S.mob.fog; if(!f||!f.seq||!['alive','coming'].includes(S.mob.state)) return []; const at=t=>{ const i=f.seq.indexOf(t.id); return i<0?1e6:i; }; return plainOpen().sort((a,b)=>at(a)-at(b)); };
+/* Haste: she turned the hourglass, he hasn't picked a quest yet. Until he does, nothing counts */
+const hasteWaits=()=>{ const h=S.mob.haste; return !!h&&!h.id&&['alive','coming'].includes(S.mob.state)&&hasteable().length>0; };
+function pickRace(){
+  if (!hasteWaits()) return; const min=S.mob.haste.min, l=hasteable(); let pick=null;
+  const o=sheet(`<div class="hd">Haste!</div><div class="sub">Pick one quest. You get ${minWord(min)}. Too slow, and it burns up for today.</div><div class="hpick">${l.map(t=>`<button type="button" data-hp="${t.id}" aria-pressed="false">${esc(t.name)}</button>`).join('')}</div><button class="btn block" id="hp-go" disabled>Start the clock</button><button class="btn ghost block" id="hp-x">Not yet</button>`,'Haste: pick a quest'); if(!o) return;
+  o.querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{ pick=b.dataset.hp; o.querySelectorAll('[data-hp]').forEach(x=>x.setAttribute('aria-pressed',x===b)); $('#hp-go').disabled=false; });
+  $('#hp-x').onclick=o.shut;
+  $('#hp-go').onclick=()=>{ const t=S.tasks.find(x=>x.id===pick); if(!t||!openQ(t)||!hasteWaits()) return o.shut(); t.haste=Math.min(clock()+min*60000,dayEndAt(S.date)); S.mob.haste={min,id:t.id};
+    tellVill(`Haste: ${P.he} picked “${t.name}”. It’s due by ${clockHm(t.haste)}.`,'hp'+t.id+S.date); sfx('spell'); save(); o.shut(); renderQuestLog(); toast(`Go! “${t.name}” is due by ${clockHm(t.haste)}.`); };
+}
+/* Ransom: she holds one piece of his gear (S.ransom = {k: the piece, id: the quest that buys it back}). He still owns it, but can't wear it */
+const taken=k=>!!S.ransom&&S.ransom.k===k;
+function giveBack(){ const k=S.ransom&&S.ransom.k; S.ransom=null; if(k&&GEAR[k]&&S.gear.includes(k)&&!S.equip[GEAR[k].slot]) S.equip[GEAR[k].slot]=k; return k; }
+function payRansom(t){ t.done=t.hit=true; t.at=clock(); S.tally.quests++; ui.freshQuest=t.id; const k=S.ransom&&S.ransom.id===t.id?giveBack():null; curseStep('quest');
+  if (k&&GEAR[k]){ tellVill(`${S.heroName||'The Hero'} paid the ransom. ${P.His} ${gName(k)} is back where it was.`,'rn'+t.id); toast(S.equip[GEAR[k].slot]===k?`Your ${gName(k)} is back, and back on.`:`Your ${gName(k)} is back on your rack.`); }
+  sfx('win'); save(); renderTabs(); renderHud(); renderQuestLog(); }
+// nothing may stay taken without a way to get it back
+function checkRansom(){ const r=S.ransom; if(!r) return false; if(GEAR[r.k]&&S.gear.includes(r.k)&&S.tasks.some(t=>t.id===r.id&&!t.hit)){ const s=GEAR[r.k].slot; if(S.equip[s]===r.k){ delete S.equip[s]; return true; } return false; } giveBack(); return true; }
+// how today's spell went, in one line for her: the book, her Lair and the raven's report
+function spellTale(){
+  const m=S.mob, k=Object.keys(m.cast||{})[0], q=f=>S.tasks.find(f); if(!k) return '';
+  if (k==='ambush'){ const t=q(t=>t.amb&&!t.mim); return !t?'You called the ambush off.':t.hit||t.mid?`${P.He} drove the ambusher off: “${t.name}”.`:`The ambusher is still standing: “${t.name}”.`; }
+  if (k==='haste'){ const t=m.haste&&m.haste.id?q(t=>t.id===m.haste.id):null; return !t?m.haste&&m.haste.id?'':`${P.He} hasn’t picked a quest to race.`:t.burnt?`${P.He} raced “${t.name}” and lost. It burned up.`:t.done?`${P.He} raced “${t.name}” and made it.`:`${P.He} is racing “${t.name}”.`; }
+  if (k==='fog'&&m.fog){ const n=m.fog.seq.length, d=m.fog.seq.filter(id=>q(t=>t.id===id&&t.done)).length; return `${P.He} got through ${d} of ${n} quests in the fog${m.fog.sh?', and used the swap':''}.`; }
+  if (k==='riddle'){ const t=q(t=>t.riddle), r=t&&t.riddle; if(!r) return ''; const g=(r.tries||[]).map(x=>`“${x}”`).join(', '); return (r.won?`${P.He} solved your riddle.`:r.open?`${P.He} couldn’t solve your riddle.`:`${P.He} hasn’t solved your riddle.`)+(g?` Wrong guesses: ${g}.`:''); }
+  if (k==='ransom') return S.ransom&&GEAR[S.ransom.k]?`You’re holding ${P.his} ${gName(S.ransom.k)}.`:`${P.He} has ${P.his} gear back.`;
+  if (k==='wind') return m.wind===2?'The mob got back up, just when it was nearly beaten.':m.state==='alive'?'Your secret is still waiting.':'Your secret never got its moment.';
+  return '';
+}
 
 /* ---- Sick days. The day freezes, the streak is safe (never grows), no Inn token, no bounty ---- */
 const SICK_ASK=7;
@@ -4794,13 +4867,22 @@ function showBreak(){
 function askSick(){ if(!S.sick||S.date<S.sick.ask||ui.role!=='hero') return false;
   const o=sheet(`<div class="hd">Still under the weather?</div><div class="sub">It’s been a week. No hurry.</div><button class="btn block" id="as-y">Not yet, keep resting</button><button class="btn ghost block" id="as-n">I’m better</button>`,'Still ill?','plain'); if(!o) return false;
   $('#as-y').onclick=()=>{ S.sick.ask=addDays(S.date,SICK_ASK); save(); o.remove(); }; $('#as-n').onclick=()=>{ endSick(); save(); o.remove(); render(); }; return true; }
+// three guesses. Solving it pays a little gold; running out or giving up leaves the quest weaker (never so weak that the day can't be won)
 function openRiddle(t){
-  const r=t.riddle, o=sheet(`<div class="hd">A riddle</div><p class="riddle">${esc(r.q)}</p><label class="f">Your guess<input class="inp" id="rd-g" maxlength="60" autocomplete="off"></label><button class="btn block" id="rd-go">Guess</button><button class="btn ghost block" id="rd-x">Just show me</button>`,'A riddle'); if(!o) return;
+  const r=t.riddle, left=()=>{ const n=triesLeft(r); return `${n} guess${n===1?'':'es'} left`; };
+  const o=sheet(`<div class="hd">A riddle</div><p class="riddle">${esc(r.q)}</p><p class="rtries" id="rd-t"></p><label class="f">Your guess<input class="inp" id="rd-g" maxlength="${LIM.guess}" autocomplete="off"></label><button class="btn block" id="rd-go">Guess</button><button class="btn ghost block" id="rd-x">I give up</button><p class="small" style="text-align:center">Solve it for ${RIDDLE_GOLD} gold. Fail, and the quest hits half as hard. She reads every guess.</p>`,'A riddle'); if(!o) return;
+  const paint=()=>{ $('#rd-t').innerHTML=`<b>${left()}</b>${(r.tries||[]).map(g=>`<s>${esc(g)}</s>`).join('')}`; }; paint();
   // the answer is spelled out here; closing any way leaves the quest readable in the log
-
-  const show=msg=>{ r.open=1; save(); renderQuestLog(); o.querySelector('.paper').innerHTML=`<div class="hd">${msg}</div><p class="riddle">${esc(r.q)}</p><div class="answer"><span>The answer</span><b>${esc(t.name)}</b></div><p class="small" style="text-align:center">That’s your quest. It’s in your Quest Log under its real name now.</p><button class="btn block" id="rd-ok">On it</button>`; $('#rd-ok').onclick=o.shut; $('#rd-ok').focus(); };
-  $('#rd-go').onclick=()=>{ const g=$('#rd-g').value.trim(); if(!g) return; if(riddleHit(g,t.name)){ r.won=1; sfx('win'); show('Clever! She’s furious.'); } else { toast('Not quite.'); sfx('nope'); } };
-  $('#rd-x').onclick=()=>show('So that’s what it was.');
+  const show=(msg,sub)=>{ r.open=1; save(); renderHud(); renderQuestLog(); o.querySelector('.paper').innerHTML=`<div class="hd">${msg}</div><p class="riddle">${esc(r.q)}</p><div class="answer"><span>The answer</span><b>${esc(t.name)}</b></div><p class="small" style="text-align:center">${sub}</p><button class="btn block" id="rd-ok">On it</button>`; $('#rd-ok').onclick=o.shut; $('#rd-ok').focus(); };
+  const said=()=>(r.tries||[]).map(g=>`“${g}”`).join(', ');
+  const lose=msg=>{ const room=S.mob.state==='alive'?Math.max(0,slack()):t.dmg; t.half=t.dmg-Math.min(t.dmg/2,room); const weak=t.half<t.dmg; sfx('nope');
+    tellVill(clip(`${P.He} couldn’t solve your riddle.${said()?` Guesses: ${said()}.`:' '+P.He+' didn’t even guess.'}`,LIM.chat),'rd'+t.id+S.date); show(msg,`You still have to do it${weak?', and it won’t hit as hard now':''}. It’s in your Quest Log under its real name.`); };
+  const guess=()=>{ const g=$('#rd-g').value.trim(); if(!g) return;
+    if (riddleHit(g,t.name)){ r.won=1; S.gold+=RIDDLE_GOLD; S.mob.eg=(S.mob.eg||0)+RIDDLE_GOLD; sfx('win'); tellVill(clip(`${P.He} solved your riddle${said()?`, after ${said()}`:' on the first guess'}.`,LIM.chat),'rd'+t.id+S.date); return show('Clever! She’s furious.',`+${RIDDLE_GOLD} gold. It’s in your Quest Log under its real name now.`); }
+    if ((r.tries||[]).some(x=>x.toLowerCase()===g.toLowerCase())) return toast('You tried that one.');
+    r.tries=(r.tries||[]).concat(clip(g,LIM.guess)); save(); if(!triesLeft(r)) return lose('Out of guesses.'); sfx('nope'); $('#rd-g').value=''; paint(); renderQuestLog(); toast(`Not quite. ${left()}.`); };
+  $('#rd-go').onclick=guess; $('#rd-g').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); guess(); } };
+  $('#rd-x').onclick=()=>lose('So that’s what it was.');
 }
 function openLetter(l){
   const o=sheet(`<div class="hd">${l.days} days</div><p class="hand">${esc(l.text)}</p><p class="hand sig">${esc(S.villName)}</p><button class="btn block" id="lt-x">Keep it</button>`,'A letter','letter',()=>render()); if(!o) return;
@@ -4910,7 +4992,7 @@ function cleanRound(o){
   list('pactLog',e=>PACT[e.k]&&Number.isFinite(e.at)); list('vnews',e=>str(e.t)); list('myReact',e=>str(e.t)); o.myReact=o.myReact.slice(0,REACT_MAX); list('prizes',e=>str(e.name)); o.prizes=o.prizes.slice(0,PRIZE_MAX); list('owed',e=>str(e.name)); list('custom',okItem);
   { const z=o.sold; o.sold={}; if(z&&typeof z==='object'&&!Array.isArray(z)) Object.keys(z).forEach(k=>{ if(Number.isFinite(z[k])&&z[k]>0) o.sold[k]=Math.floor(z[k]); }); }
   ['gotC','unlNew'].forEach(k=>{ o[k]=(Array.isArray(o[k])?o[k]:[]).filter(str); }); o.unlNew=o.unlNew.filter(k=>UNL[k]);
-  const c=o.curse; if(c&&!(str(c.k)&&MK_FX[c.fx]&&MK_OFF[c.off]&&day(c.d)&&day(c.from)&&num(c.n)<=10&&num(c.amt)<=60)) o.curse=null; if(o.beg&&!str(o.beg.t)) o.beg=null; if(o.claim&&!str(o.claim.id)) o.claim=null;
+  const c=o.curse; if(c&&!(str(c.k)&&MK_FX[c.fx]&&MK_OFF[c.off]&&day(c.d)&&day(c.from)&&num(c.n)<=10&&num(c.amt)<=60)) o.curse=null; if(o.ransom&&!(str(o.ransom.k)&&str(o.ransom.id))) o.ransom=null; if(o.mob&&o.mob.fog&&!Array.isArray(o.mob.fog.seq)) delete o.mob.fog; if(o.mob&&o.mob.haste&&!(num(o.mob.haste.min)>0)) delete o.mob.haste; (o.tasks||[]).forEach(t=>{ if(t.riddle&&!Array.isArray(t.riddle.tries||[])) delete t.riddle.tries; }); if(o.beg&&!str(o.beg.t)) o.beg=null; if(o.claim&&!str(o.claim.id)) o.claim=null;
   const t=o.tale||{}; o.tale={w:Math.max(0,num(t.w)),n:Math.max(0,Math.min(STORY.length,Math.floor(num(t.n)))),last:str(t.last)?t.last:'',fresh:t.fresh?1:0}; if(o.verdict&&!day(o.verdict.w)) o.verdict=null; delete o.demo;
 }
 
@@ -5059,7 +5141,7 @@ function renderLair(m){
       ${/* just for fun, below what needs an answer */ S.softNew&&SOFT[S.softNew-1]?`<div class="px vpanel gossip"><h3 style="margin:0">The goblins are talking</h3><p>“${esc(SOFT[S.softNew-1][1])}”</p><button class="btn ghost block" data-rq="deny">Deny everything</button></div>`:''}
       ${more('lmore','More about today',`<div class="px vpanel">${ln(esc(dailyName(mb)),{alive:Math.round(hpFrac()*100)+'% HP left',coming:'arrives '+spawnHm(),rest:'rest day',dead:'Defeated'}[mb.state])}${ln('Streak',S.streak+(S.streak===1?' day':' days'))}${ln('Day ends in',dur(dayEndAt(S.date)-clock()))}${ln('Inn tokens left',innLeft())}${ln('Best streak',S.best)}
         ${ln(`${P.His} purse`,`${S.gold} gold · ${S.vcoins} V.coins`)}${ln('Unused rewards',unused.length?unused.map(b=>esc(b.name)).join(', '):'none')}
-        ${mb.cast&&Object.keys(mb.cast).length?ln('Spells cast',Object.keys(mb.cast).map(k=>SPELLS.find(x=>x.k===k).n).join(', ')):''}</div>`)}
+        ${mb.cast&&Object.keys(mb.cast).length?ln('Spells cast',Object.keys(mb.cast).map(spellName).join(', ')):''}${spellTale()?`<p class="sptale">${esc(spellTale())}</p>`:''}</div>`)}
       ${more('lbld','Your castle',`<div class="dirgrid">${BLD.map(b=>`<button class="px" data-b="${b.k}"><b>${b.n}</b><span>${b.d}</span></button>`).join('')}</div>`)}</div></div></div>`;
   const f=$('#lstage'); f.classList.add('drag'); setLair(!!ui.lUp); void f.offsetHeight; requestAnimationFrame(()=>f.classList.remove('drag'));
   pullUp({stage:f, rod:$('#vgrip'), par:$('#vpar'), fit:lairFit, set:setLair, up:()=>ui.lUp});
@@ -5472,6 +5554,7 @@ function mergeSaves(base,a,b,role){
     let c=[H.curse,V.curse].find(c=>c&&!(over&&c.k===k0))||null; out.gear=out.gear||[]; out.equip=out.equip||{};
     if (over){ out.gear=out.gear.filter(k=>k!==k0); Object.keys(out.equip).forEach(s=>{ if(out.equip[s]===k0){ delete out.equip[s]; if(B.was&&out.gear.includes(B.was)) out.equip[s]=B.was; } }); }
     if (c&&!slotOf(c.k)) c=null; if (c){ if(!out.gear.includes(c.k)) out.gear.push(c.k); out.equip[slotOf(c.k)]=c.k; } out.curse=c; }
+  if (out.ransom&&out.equip) Object.keys(out.equip).forEach(s=>{ if(out.equip[s]===out.ransom.k) delete out.equip[s]; });   // what she holds is never also worn
   out.pending=(out.pending||[]).filter(id=>(out.tasks||[]).some(t=>t.id===id&&!t.hit));
   return copy(out);   // never share objects with the agreed copy: a change made later would look already sent
 }
