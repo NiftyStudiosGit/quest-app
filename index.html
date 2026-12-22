@@ -219,7 +219,7 @@ main.has-orb .below{padding-bottom:56px}
 @keyframes hover{50%{transform:translateY(-3px)}}
 .stamp{font-family:var(--f-display);font-size:13px;padding:5px 6px 4px;border:2px solid currentColor;transform:rotate(-8deg);color:#3f7a2a;opacity:.85;white-space:nowrap}
 .stamp.cast{color:#a2302a}.stamp.not{color:#7a6a5a}
-.inv .tag.done{left:auto;right:0;background:var(--ok);color:var(--line)}
+
 /* scouting report: each quest and what became of it */
 .overlay.tall{align-content:safe center;overflow-y:auto;padding-block:24px}
 .paper.report .ln span:first-child{flex:none}
@@ -255,16 +255,16 @@ main.has-orb .below{padding-bottom:56px}
 .plate{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(20,12,6,.72);box-shadow:0 0 0 3px var(--line);padding:6px 10px;text-align:center;display:flex;flex-direction:column;gap:5px;white-space:nowrap}
 .plate b{font-family:var(--f-display);font-size:13px;color:var(--gold);text-shadow:1px 1px 0 var(--line)}
 .plate span{font-size:14px}
-.selbar{display:flex;gap:12px;align-items:center;padding:10px 12px}
-.selbar img{width:48px;height:48px;flex:none}
-.selbar .t{flex:1;min-width:0}
-.selbar .t b{display:block;font-weight:600}
+
+
+
+
 .boon{color:var(--ok)}
 /* gear rarity: colored frames, a small label, a pip on forge crates */
 .rtag{font-style:normal;font-family:var(--f-display);font-size:11px;background:var(--line);padding:3px 5px;display:inline-block;vertical-align:middle;line-height:1.2}
-.selbar .rtag{margin:4px 0}
-.selbar.gear{flex-wrap:wrap}
-.selbar.gear .btn{width:100%}
+
+
+
 /* her forge: this week's stock and the catalog */
 .vrow.wrap2{flex-wrap:wrap}
 .vrow.wrap2 .t{flex-basis:calc(100% - 42px)}
@@ -301,11 +301,11 @@ details.cat .vlist{margin-top:6px}
 .show .btn{align-self:flex-start}
 
 /* inventory grid (Hero gear, Bag items) */
-.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:12px}
-.inv button{aspect-ratio:1;background:#1e140d;border:0;cursor:pointer;position:relative;display:grid;place-items:center;margin:5px;box-shadow:inset 0 3px 0 rgba(0,0,0,.45),0 0 0 3px var(--line),0 0 0 6px var(--rc,var(--wood-hi))}
-.inv button img{width:72%;}
-.inv button[aria-pressed="true"]{background:#4a3420;box-shadow:inset 0 3px 0 rgba(0,0,0,.45),0 0 0 3px var(--line),0 0 0 6px var(--rc,var(--wood-hi)),0 0 0 9px var(--line),0 0 0 11px rgba(255,255,255,.55)}
-.inv .tag{position:absolute;top:0;left:0;background:var(--line);padding:3px 4px 2px;font-family:var(--f-display);font-size:13px;color:#fff}
+
+
+
+
+
 
 /* talent tree */
 .show .boon{color:#7fd36a}
@@ -668,7 +668,7 @@ h2{font-size:22px;text-shadow:none;letter-spacing:0;line-height:1.2}h3{font-size
 .menurow b{font-size:18px;line-height:1.2}.menurow span span,.small{font-size:15px}
 details.more summary{font-size:17px}.dirgrid b{font-size:16px}.backrow{font-size:21px}.link{font-size:14px}.rateval{font-size:18px}
 .slot{border-radius:12px;box-shadow:0 0 0 3px var(--line),inset 0 0 0 3px var(--rc,var(--wood-hi))}.slot span{font-size:11px;line-height:1.1}
-.inv button{border-radius:12px;box-shadow:0 0 0 3px var(--line),0 0 0 6px var(--rc,var(--wood-hi))}.inv .tag{font-size:12px;border-radius:0 0 7px 0}
+
 .rtag{font-size:13px;border-radius:7px;padding:2px 7px}.chip{border-radius:13px;font-weight:600}.detail h3,.paper .hd{font-size:23px;line-height:1.2}.paper .ln span:last-child{font-size:16px}
 .stage .hpb,.plate .hpb{border-radius:6px;overflow:hidden}.vtip{border-radius:16px}.vtip i{font-size:15px}
 .btn.big{font-size:20px;padding:13px 16px 17px}.vrow .x{font-family:var(--f-body);font-weight:800}
@@ -711,14 +711,14 @@ main .px,main .banner{background:var(--wood);box-shadow:0 0 0 2.5px var(--edge)}
 main .btn.ghost{background:var(--wood);color:var(--ink);box-shadow:0 0 0 2.5px var(--edge),inset 0 -4px 0 rgba(0,0,0,.08)}main .btn.ghost:active{box-shadow:0 0 0 2.5px var(--edge)}
 main .btn[disabled]{background:#e2d3ba;color:#75614a;opacity:1;box-shadow:0 0 0 2.5px var(--edge)}.hers main .btn[disabled]{background:#ecd3df;color:#7d5a6e}
 
-main .inv button,main .inp,main .cal button,main .pick button,main .dexg button,main .sizes button,main .csgrid button,main .decgrid button{background:#fff;color:var(--ink);border-color:transparent;box-shadow:0 0 0 2.5px var(--edge)}
+main .inp,main .cal button,main .pick button,main .dexg button,main .sizes button,main .csgrid button,main .decgrid button{background:#fff;color:var(--ink);border-color:transparent;box-shadow:0 0 0 2.5px var(--edge)}
 main .inp{border-width:1px}main .inp::placeholder{color:#8d7560;opacity:1}.hers main .inp::placeholder{color:#94708a}
-main .inv button{box-shadow:0 0 0 2.5px var(--edge),0 0 0 6px var(--rc,transparent)}main .inv button[aria-pressed="true"]{background:var(--sel);box-shadow:0 0 0 2.5px var(--edge),0 0 0 6px var(--rc,var(--edge)),0 0 0 9px var(--ink)}
+
 main .cal button[aria-pressed="true"],main .pick button[aria-pressed="true"],main .dexg button[aria-pressed="true"],main .sizes button[aria-pressed="true"],main .csgrid button[aria-pressed="true"],main .decgrid button[aria-pressed="true"]{background:var(--sel);border-color:#ee4f8b;box-shadow:none}
 main .chip[aria-pressed="true"]{background:var(--sel);box-shadow:0 0 0 3px #ee4f8b}
 main .vrow{background:rgba(90,50,20,.07)}.hers main .vrow{background:rgba(120,30,80,.07)}main .vrow .x{border-color:var(--edge)}
 main .idea{background:var(--wood);border-color:var(--edge)}main .vtip{background:var(--sel);box-shadow:0 0 0 2.5px #ee4f8b}
-main .rtag,main .inv .tag{color:#fff}main .selbar .t b{color:var(--ink)!important}
+main .rtag{color:#fff}
 main h2,main h3,main .title-card h1,main .speech .who2{text-shadow:none}
 main .vdots i,main .dots i{background:var(--edge)}main .vdots i.on,main .dots i.on{background:#ee4f8b}main .slot .pip{background:#ffc83d}main .vpick i{border-color:var(--edge)}
 main .vpick[aria-pressed="false"],main .vrow.off{opacity:.75}
@@ -817,7 +817,7 @@ main h3,.paper h3,.paper h4,.cls b,.clsbtn b,.pactrow b,.menurow b{color:var(--i
 .vrow .t b,.chip,.qi .txt,.csgrid b,.decgrid b,.decspot b{font-weight:700}.decspot b{font-size:var(--t2)}
 .detail p,.paper p{font-size:17px}.paper p.small,.paper p.slain{font-size:15px}.detail p.hand,.paper .hand{font-size:25px}.paper .riddle{font-size:21px}
 .link,.vtip i,main .stack>.link{font-size:15px;color:var(--gold)}.hers main .link,.hers .paper .link,.vtip i{color:var(--hex)}
-.rtag,.qtag,.ptag,.stamp,.show .st,.inv .tag{font-size:var(--t4)}
+.rtag,.qtag,.ptag,.stamp,.show .st{font-size:var(--t4)}
 main .below .hint,main .stack>.hint{text-align:left}
 
 /* start screen */
@@ -905,7 +905,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .tal.pop{animation:starpop .5s ease-out}@keyframes starpop{40%{transform:translate(-50%,-50%) scale(1.35) rotate(8deg)}}
 .tm .tbot{position:sticky;bottom:0;z-index:3}.tbot{padding:0 14px 14px;background:linear-gradient(transparent 20px,var(--hill) 20px)}.thill{position:absolute;left:0;right:0;top:-24px;width:100%;height:60px}.thill path{fill:var(--hill);stroke:var(--ol);stroke-width:3;vector-effect:non-scaling-stroke}.thero{position:absolute;left:18px;bottom:calc(100% - 8px);height:76px;width:auto}
 .tcard{position:relative;min-height:126px;background:var(--wood);border-radius:18px;box-shadow:0 0 0 3px var(--ol);padding:11px 14px;display:flex;gap:12px;align-items:center;color:var(--ink)}.tcard .t{flex:1;min-width:0}main .tcard h2{margin:0 0 2px;font-size:var(--t2)}.tcard p{margin:0;font:600 15px/1.32 var(--f-body);color:var(--muted)}.tcard p b{color:#2f7a2a;font-weight:800}.tcard .tst{color:var(--ink);font-weight:700}.tcard .btn{flex:none}
-@media (max-height:700px){.tcard .t p:nth-of-type(1):not(:only-of-type){display:none}.tcard{min-height:92px;padding:8px 13px}.thero{height:54px}.tm .tbox{flex-basis:270px}.tal{width:20.5%}.tbot{padding-bottom:9px}.ttop{padding-top:8px}.trow{margin-top:6px}}
+@media (max-height:700px){.tm .tcard .t p:nth-of-type(1):not(:only-of-type){display:none}.tcard{min-height:92px;padding:8px 13px}.thero{height:54px}.tm .tbox{flex-basis:270px}.tal{width:20.5%}.tbot{padding-bottom:9px}.ttop{padding-top:8px}.trow{margin-top:6px}}
 @media (prefers-reduced-motion:reduce){.tal.pop{animation:none}}
 /* the shop and the forge: the room's wall carries on down, and the real goods are on it */
 .shopv{--ol:#2b1024;flex:1;min-height:0;display:flex;flex-direction:column}.shopsc{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column}
@@ -927,6 +927,36 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .sbuy{display:grid;justify-items:center;gap:2px}.sbuy small{display:flex;align-items:center;gap:4px;font:inherit;font-size:15px}.sbuy small img{width:15px;height:15px}
 @media (prefers-reduced-motion:reduce){.sgood.hop .sit img{animation:none}.sit img{transition:none}}
 .stag small{display:block;font:700 14px/1.2 var(--f-body);color:#77573a}.vrow .t .outt{display:inline;color:#b3264f}.vrow [data-qty]{flex:none;font-size:15px;padding:7px 11px 9px}
+/* Me: his gear on a rack under the picture (the shop's wall), sorted and filtered by slot */
+.rackw{padding:12px 12px 14px}.rackw .seg{margin:0 4px}.rbar{display:flex;flex-wrap:wrap;gap:9px 11px;align-items:center;margin:13px 4px 0}
+.rbtn{border:0;border-radius:12px;background:#fffaf0;color:#3a2010;font:400 16px/1.1 var(--f-display);box-shadow:0 0 0 3px var(--ol),inset 0 -4px 0 #e2cfa8;padding:9px 12px 12px;min-height:40px;cursor:pointer}
+.rsort{margin-left:auto;display:flex;align-items:center;gap:7px;font:400 16px/1 var(--f-display);color:#fff3dc;background:#7a4526;border-radius:12px;box-shadow:0 0 0 3px var(--ol);padding:4px 4px 4px 11px}main .rsort .inp{width:auto;min-height:34px;padding:5px 8px;box-shadow:none;border-radius:9px;font:700 16px/1.2 var(--f-body);background-color:#fffaf0;color:#3a2010}
+.rfil{display:flex;justify-content:space-between;align-items:center;margin:13px 4px 0;background:#fffaf0;color:#3a2010;border-radius:12px;box-shadow:0 0 0 3px var(--ol);padding:6px 7px 6px 13px;font:600 16px/1.2 var(--f-body)}.rfil .rbtn{background:#ffc83d;box-shadow:0 0 0 2.5px var(--ol),inset 0 -3px 0 #d98a16;padding:6px 11px 9px;min-height:36px}
+.pegs{position:relative;display:flex;margin:22px 0 0;min-height:104px}.pegs::before{content:"";position:absolute;left:-4px;right:-4px;top:0;height:13px;border-radius:5px;background:#7a4526;box-shadow:0 0 0 3px var(--ol),inset 0 4px 0 #a5653a,0 7px 0 4px rgba(43,16,36,.18)}
+main .rackw .plab{display:table;margin:17px 0 -7px 4px;position:relative;z-index:2;font:400 16px/1.1 var(--f-display);color:#ffe9b0;background:#7a4526;border-radius:9px 9px 0 0;box-shadow:0 0 0 3px var(--ol);padding:5px 12px 6px}.plab+.pegs{margin-top:0}
+.peg{position:relative;width:25%;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}.peg::before{content:"";position:absolute;left:50%;top:-3px;width:9px;height:20px;margin-left:-4.5px;border-radius:5px;background:#e0a068;box-shadow:0 0 0 2.5px var(--ol)}
+.peg img{width:62px;height:62px;object-fit:contain;margin-top:17px;position:relative;transition:transform .16s ease-out}.peg s{display:block;height:9px;width:48px;margin-top:6px;border-radius:5px;background:var(--rc);box-shadow:0 0 0 2.5px var(--ol)}
+.peg.on img{filter:brightness(0);opacity:.24}.peg em{position:absolute;left:50%;top:39px;transform:translateX(-50%) rotate(-6deg);white-space:nowrap;font:400 14px/1.2 var(--f-display);background:#35782a;color:#fff;border-radius:9px;box-shadow:0 0 0 2.5px var(--ol);padding:2px 8px}
+.peg[aria-pressed="true"] s{box-shadow:0 0 0 2.5px var(--ol),0 0 0 6px #ffc83d}.peg[aria-pressed="true"]:not(.on) img{transform:translateY(-3px) scale(1.12);filter:drop-shadow(0 0 6px #fff3b0) drop-shadow(0 0 6px #ffe27a)}
+.scount .tcard .gd{font-size:15px}@media (max-height:760px){.scount .tcard .gd{display:none}}
+/* the Journal: her spellbook's book in brown leather */
+.bk.jr::before{background:linear-gradient(90deg,#4c2a18 13px,var(--line) 13px 16px,#8a5230 16px)}.jpage{align-items:stretch}.jpage .jsub{margin:0 0 12px;font:600 16px/1.35 var(--f-body);color:#77573a;text-align:center;text-wrap:balance}.jpage h2{overflow-wrap:anywhere}.jpage .menurow{margin-bottom:16px}
+.tale.jr{max-height:none;overflow:visible;padding:0;margin-bottom:16px}.tale.jr p{margin:0}.jpage .btnrow{margin:0 0 14px}
+.jpage .dexg{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}main .jpage .dexg button{padding:5px;background:#fffaf0}main .jpage .dexg .unmet{background:#eddcb6}.jpage .dexg button img{width:66px;height:66px;max-width:100%}
+.jlore{position:sticky;bottom:-18px;z-index:2;margin:14px -16px -18px;padding:12px 16px 14px;background:#fffaf0;box-shadow:0 -3px 0 var(--line)}.jlore b{font:400 19px/1.2 var(--f-display)}.jlore p{margin:3px 0 5px;font:600 16px/1.35 var(--f-body)}.jlore span{font:700 15px/1.3 var(--f-body);color:#77573a}.jlore+.bksp{flex-basis:34px}
+.jln{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 2px;border-bottom:2px dashed #dcc290;font:600 17px/1.25 var(--f-body)}.jln b{font:400 19px/1.2 var(--f-display);text-align:right}
+.jboon{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:2px dashed #dcc290}.jboon img{width:40px;height:40px;object-fit:contain;flex:none}.jboon b{display:block;font:400 18px/1.2 var(--f-display)}.jboon span{font:600 15px/1.3 var(--f-body);color:#77573a}
+/* the Bag: tickets in a leather bag */
+.lea{--ol:#2b1024;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;background:#8a5230;padding:12px 10px 0;display:flex;flex-direction:column}.lea .seg{margin:0 6px;flex:none}.lin{flex:1 0 auto;margin-top:13px;border:3px dashed #c98a55;border-bottom:0;border-radius:22px 22px 0 0;background:#6f3f24;padding:16px 12px 20px}
+.tkw{position:relative;margin-bottom:15px;filter:drop-shadow(2.5px 0 0 var(--ol)) drop-shadow(-2.5px 0 0 var(--ol)) drop-shadow(0 2.5px 0 var(--ol)) drop-shadow(0 -2.5px 0 var(--ol))}.tkw.many{margin-bottom:31px}.tkw.many::before,.tkw.many::after{content:"";position:absolute;left:7px;right:7px;bottom:-8px;height:22px;border-radius:0 0 12px 12px;background:#f3e4c2;border-bottom:2.5px solid var(--ol);--m:radial-gradient(circle 9px at var(--mx) var(--my),#0000 97%,#000);-webkit-mask:var(--m);mask:var(--m);--mx:71px;--my:14px;box-sizing:border-box}.tkw.many::before{--mx:63px;--my:7px;left:15px;right:15px;bottom:-15px;background:#dcc89e;border:0}.tkw.many .tk::after{content:"";position:absolute;left:10px;right:10px;bottom:-2.5px;height:2.5px;background:linear-gradient(90deg,var(--ol) 58px,#0000 58px 78px,var(--ol) 78px)}
+.tk{position:relative;z-index:1;display:flex;color:#3a2010}.tst0,.tbd{background:#fffaf0;min-height:88px;--n:radial-gradient(circle 9px at var(--e) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at var(--e) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;-webkit-mask:var(--n);mask:var(--n)}
+.tst0{--e:100%;position:relative;width:78px;flex:none;display:grid;place-items:center;border-radius:12px 0 0 12px}.tst0 img{width:54px;height:54px;object-fit:contain}.tn{position:absolute;left:6px;top:6px;font:400 17px/1.1 var(--f-display);background:#c92f62;color:#fff;border-radius:9px;padding:2px 7px 3px}
+.tbd{--e:0%;flex:1;min-width:0;border-radius:0 12px 12px 0;border-left:3px dashed #d3b782;padding:10px 12px;display:flex;align-items:center;gap:10px}.tbd .t{flex:1;min-width:0}.tbd small{display:block;font:700 14px/1.2 var(--f-body);color:#85602f}.tbd .t>b{display:block;font:400 20px/1.15 var(--f-display);overflow-wrap:anywhere}.tbd p{margin:2px 0 0;font:600 15px/1.28 var(--f-body);color:#6d4f34;overflow-wrap:anywhere}.tbd .btn{flex:none}
+.tk.dim .tst0,.tk.dim .tbd{background:#e6d7bb}.tk.dim .tst0 img{filter:grayscale(1);opacity:.5}.tk.dim small{color:#6d4f2a}.tk.dim p{color:#5d432b}.tstamp{flex:none;font:400 17px/1.1 var(--f-display);color:var(--s);border:3px solid var(--s);border-radius:9px;padding:6px 8px;transform:rotate(-8deg)}
+main .lea h3{color:#ffe9b0;margin:22px 2px 11px}.envs{display:grid;grid-template-columns:1fr 1fr;gap:13px}.env{position:relative;height:108px;border:0;padding:0 6px 8px;border-radius:9px;background:#f6e3bd;box-shadow:0 0 0 3px var(--ol);color:#3a2010;cursor:pointer;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;font:700 15px/1.2 var(--f-body)}.env::before{content:"";position:absolute;left:0;right:0;top:0;height:52px;background:#e3c58b;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env i{position:absolute;left:50%;top:31px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#d8315b;box-shadow:0 0 0 3px var(--ol),inset 0 3px 0 #f0688a}.env span{position:relative;text-align:center}.env.ready{background:#fff3c9;box-shadow:0 0 0 3px var(--ol),0 0 0 7px #ffc83d}.env.read{background:#ecdcc0}.env.read i{display:none}.env.read::before{height:12px;clip-path:none}.env[disabled]{cursor:default;opacity:1}
+@media (max-width:384px){.rackw .rbar{gap:8px;margin-inline:2px}.rackw .rbtn{padding-inline:10px}.rsort{padding-left:4px}.rsort span{display:none}}
+@media (prefers-reduced-motion:reduce){.peg img{transition:none}}
 
 </style>
 
@@ -2230,7 +2260,7 @@ function tick(){
 }
 
 let ui={gy:0, dec:null, role:'hero', heroTab:'idle', villTab:'lair', spellSel:'ambush', resetArm:false, justCleared:false, freshQuest:null,
-  shopRoom:'shop', arrive:false, gearSel:null, slotSel:null, eqFx:0, talSel:'bounty', bagSel:null,
+  shopRoom:'shop', arrive:false, gearSel:null, slotSel:null, eqFx:0, talSel:'bounty',
   planDate:null, pdraft:{name:'',dmg:10,taunt:'',repeat:'once'},
   draft:{name:'',dmg:10,repeat:'once',days:[],taunt:''}, shopDraft:{name:'',price:40,qty:0,icon:'heart',desc:''}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2281,7 +2311,7 @@ function renderTabs(){
   const cur=hero?(ui.heroTab==='inn'?'idle':ME_TABS.some(([k])=>k===ui.heroTab)?'me':ui.heroTab):ui.villTab, unused=bagNew()+talPoints(), deliver=S.bag.filter(b=>b.used&&!b.delivered).length+(S.req&&!S.req.no?1:0)+(S.rev&&!S.rev.no?1:0)+(endBy()==='hero'&&!S.endProp.no?1:0)+proofsWaiting().length+(S.sick&&!S.sick.note?1:0)+(claimNow()?1:0)+(S.beg&&S.curse?1:0);
   n.innerHTML=tabs.map(([id,label,src])=>{ const c=id==='me'?unused:id==='lair'?deliver:id==='shop'&&cur!=='shop'?newTreats().length:0;
     return `<button role="tab" data-t="${id}" aria-selected="${cur===id}"><img alt="" src="${src}">${label}${c?`<span class="badge">${c}</span>`:''}</button>`; }).join('');
-  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const t=b.dataset.t; if(t==='shop'||t==='vshop'){ ui.shopRoom='shop'; leaveShop(); ui.shopNote=null; } if(t==='mobs') ui.mobRoom='field'; if(t==='lair') ui.lairRoom='lair'; if(!hero) ui.vsec={}; ui.qUp=ui.lUp=false; ui.pq=null; if(hero) ui.heroTab=t==='me'?(ME_TABS.some(([k])=>k===ui.meTab)?ui.meTab:'hero'):t; else ui.villTab=t; render(); $('#main').scrollTop=0; });
+  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const t=b.dataset.t; if(t==='shop'||t==='vshop'){ ui.shopRoom='shop'; leaveShop(); ui.shopNote=null; } if(t==='mobs') ui.mobRoom='field'; if(t==='lair') ui.lairRoom='lair'; if(!hero) ui.vsec={}; ui.qUp=ui.lUp=false; ui.pq=null; ui.journal=ui.jrWeek=null; ui.slotSel=ui.gearSel=null; if(hero) ui.heroTab=t==='me'?(ME_TABS.some(([k])=>k===ui.meTab)?ui.meTab:'hero'):t; else ui.villTab=t; render(); $('#main').scrollTop=0; });
 }
 // "Me": his gear, Bag and talents share one button in the bar and swap with these
 const ME_TABS=[['hero','Gear'],['bag','Bag'],['talents','Talents']];
@@ -2292,7 +2322,7 @@ function renderMain(){
   const m=$('#main'); stopScene();
   m.className='wrap'; // tabs add 'split' (pinned main screen)
   if (ui.pq&&S.mode==='duo'&&!ui.title&&(ui.role==='hero'?setupDone():S.vset)) return renderPactQ(m);
-  if (ui.role==='hero'){ if(!setupDone()) return renderSetup(m); ({idle:renderIdle,inn:renderInn,shop:renderShop,bag:renderBag,hero:renderHero,talents:renderTalents})[ui.heroTab](m); m.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{ ui.meTab=ui.heroTab=b.dataset.me; render(); $(`#menav [data-me="${ui.heroTab}"]`).focus(); }); }
+  if (ui.role==='hero'){ if(!setupDone()) return renderSetup(m); ({idle:renderIdle,inn:renderInn,shop:renderShop,bag:renderBag,hero:renderHero,talents:renderTalents})[ui.heroTab](m); m.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{ ui.meTab=ui.heroTab=b.dataset.me; ui.slotSel=ui.gearSel=null; render(); $(`#menav [data-me="${ui.heroTab}"]`).focus(); }); }
   else if (S.mode==='duo'&&!S.vset) renderVillStart(m);
   else ({mobs:renderVMobs,vshop:renderVShop,lair:renderLair,spells:renderSpells,rules:renderVRules})[ui.villTab](m);
 }
@@ -2431,7 +2461,7 @@ function renderTitle(m){
     if (S.mode!==mode){ pauseSolo(); save(); const saved=current(mode);   // leave the other save as it is
       // a save without a mode yet (older versions, or a brand-new game) becomes this mode's; otherwise this mode starts fresh
       if (saved) S=upgrade(saved); else { if(S.mode) { S=freshState(); tick(); } S.mode=mode; if(mode==='duo'&&!S.shop.length) S.shop=DUO_SHOP.map(r=>({...r, id:nid()})); }
-      hit=null; ui.newHero=null; ui.bagSel=null; ui.heroTab='idle'; ui.villTab='lair'; unpause(); tick(); }
+      hit=null; ui.newHero=null; ui.heroTab='idle'; ui.villTab='lair'; unpause(); tick(); }
     ui.title=false; ui.setup=null; ui.role='hero'; save(); render();
     try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} };   // ask the browser not to clear the saves when space runs low
   $('#tm-look').onclick=openDemo; $('#tm-bk').onclick=showBackup; if ($('#tm-link')) $('#tm-link').onclick=()=>showLink();
@@ -3543,47 +3573,71 @@ const slotName=s=>GEAR_SLOTS.find(x=>x[0]===s)[1];
 // the round stone platform the hero stands on (owner's sketch)
 const DAIS=()=>frame('a_dais');
 let heroRaf=0;
+// His gear hangs on a rack under his picture (owner, Dec 22). Tapping a slot shows only the gear for that slot; the sort choice is remembered on this phone
+const GEAR_SORT={rarity:['Rarity',byRarity], type:['Type',bySlot], new:['Newest',(a,b)=>S.gear.indexOf(b)-S.gear.indexOf(a)], name:['Name',(a,b)=>gName(a).localeCompare(gName(b))]};
 function renderHero(m){
-  const met=ALL_MOBS.filter(z=>S.dex[mobId(z)]?.met), dsel=met.some(z=>mobId(z)===ui.dexSel)?ui.dexSel:null, dz=dsel&&met.find(z=>mobId(z)===dsel);
-  const C=CLASSES[S.cls], b=heroBoons(), T=S.tally, fs=ui.slotSel, sel=S.gear.includes(ui.gearSel)&&GEAR[ui.gearSel]?ui.gearSel:null;
-  const on=k=>S.equip[GEAR[k].slot]===k;
+  if (ui.journal) return renderJournal(m);
+  const C=CLASSES[S.cls], fs=ui.slotSel, sort=GEAR_SORT[prefs.gearSort]?prefs.gearSort:'rarity';
+  const rack=S.gear.filter(k=>GEAR[k]&&(!fs||GEAR[k].slot===fs)).sort(GEAR_SORT[sort][1]);
+  if (!rack.includes(ui.gearSel)) ui.gearSel=null;
+  const sel=ui.gearSel, on=k=>S.equip[GEAR[k].slot]===k, finer=GEAR_SLOTS.some(([s])=>canFiner(s));
   const slotBtn=s=>{ const g=S.equip[s], l=slotName(s); return `<button class="slot${curseSlot(s)?' cursed':''}" data-slot="${s}" ${g?`style="--rc:${rarOf(g).c}"`:''} aria-pressed="${s===fs}" aria-label="${l}: ${g?esc(gName(g)):'empty'}">${g?`<img alt="" src="${url(gearIcon(g))}">`:`<span>${l.replace(' ','<br>')}</span>`}${canFiner(s)?'<i class="pip" aria-hidden="true"></i>':''}</button>`; };
-  const rack=S.gear.filter(k=>GEAR[k]&&(!fs||GEAR[k].slot===fs)).sort(bySlot);
-  const swap=sel&&!on(sel)&&S.equip[GEAR[sel].slot];   // what equipping it would replace
-  const ln=(a,v)=>`<div class="switch"><span>${a}</span><b>${v}</b></div>`;
+  const peg=k=>`<button type="button" class="peg${on(k)?' on':''}" data-g="${k}" style="--rc:${rarOf(k).c}" aria-pressed="${k===sel}" aria-label="${esc(gName(k))}, ${rarOf(k).n} ${slotName(GEAR[k].slot)}${on(k)?' (wearing it)':''}"><img alt="" src="${url(gearIcon(k),62)}">${on(k)?'<em>Worn</em>':''}<s></s></button>`;
+  const rows=l=>{ let h=''; for(let i=0;i<l.length;i+=4) h+=`<div class="pegs">${l.slice(i,i+4).map(peg).join('')}</div>`; return h; };
+  const wall=sort==='type'&&!fs?SLOT_ORDER.map(s=>{ const l=rack.filter(k=>GEAR[k].slot===s); return l.length?`<h3 class="plab">${slotName(s)}</h3>${rows(l)}`:''; }).join(''):rows(rack);
   m.classList.add('split');
-  m.innerHTML=`<div class="stage"><canvas id="herocv" width="480" height="300" aria-label="${esc(S.heroName)}, level ${S.level} ${C.name}"></canvas>
+  m.innerHTML=`<div class="shopv"><div class="shopsc"><div class="stage"><canvas id="herocv" width="480" height="300" aria-label="${esc(S.heroName)}, level ${S.level} ${C.name}"></canvas>
       <div class="doll-l">${DOLL_L.map(slotBtn).join('')}</div><div class="doll-r">${DOLL_R.map(slotBtn).join('')}</div>
       <div class="shopsign namesign"><span>${esc(S.heroName)} · Lv ${S.level} ${C.name}</span></div></div>
-    <div class="below wrap"><div class="stack">${meNav()}
-      ${sel?`<div class="px selbar gear"><img alt="" src="${url(gearIcon(sel))}"><div class="t"><b style="color:${rarOf(sel).c}">${esc(gName(sel))}</b>${rtag(sel)} <span class="small muted">${slotName(GEAR[sel].slot)}</span><br><span class="small boon">${curseSlot(GEAR[sel].slot)&&on(sel)?`Cursed. ${curseWhat(S.curse)}`:boonText(GEAR[sel].boon).split(' · ').join('<br>')}</span><br><span class="small muted">${esc(gDesc(sel))}</span>${swap?`<div class="gdiff"><small>Instead of your ${esc(gName(swap))}</small>${diffHTML(sel)}</div>`:''}</div><button class="btn${on(sel)?' ghost':''}" id="eq">${on(sel)?curseSlot(GEAR[sel].slot)?'Break the curse':'Unequip':'Equip'}</button></div>`
-        :`<p class="hint">${S.gear.length?'Tap a slot or a piece of gear. A gold dot means you own something finer for that slot.':has('forge')?'No gear yet. Visit the forge through the shop.':'No gear yet. A blacksmith will turn up once you have some gold.'}</p>`}
-      <div><div class="hrow"><h3>Equipment${fs?' · '+slotName(fs):''}</h3>${fs?'<button class="link" id="all">Show all</button>':GEAR_SLOTS.some(([s])=>canFiner(s))?'<button class="link" id="finest">Wear my finest</button>':''}</div>
-        ${rack.length?`<div class="inv">${rack.map(k=>`<button data-g="${k}" style="--rc:${rarOf(k).c}" aria-pressed="${k===sel}" aria-label="${esc(gName(k))}, ${rarOf(k).n}${on(k)?' (equipped)':''}"><img alt="" src="${url(gearIcon(k))}">${on(k)?'<span class="tag">E</span>':''}</button>`).join('')}</div>`
-        :`<div class="px empty">${fs?`Nothing for your ${slotName(fs).toLowerCase()} slot yet. The forge has some.`:'Your gear rack is empty.'}</div>`}</div>
-      <div class="row2"><button class="btn ghost" id="hr-ch">Chronicle</button><button class="btn ghost" id="hr-st">Settings</button></div>${taleBtn()}
-      <div><h3>Boons</h3><div class="vlist">${BOONS.some(([k])=>b[k])?'':'<div class="px empty">None yet. Gear and talents add small ones.</div>'}${BOONS.filter(([k])=>b[k]).map(([k,t,ic])=>{ const from=Object.values(S.equip).filter(g=>GEAR[g]&&GEAR[g].boon[k]&&!(S.curse&&S.curse.k===g)).map(g=>`${esc(gName(g))} +${GEAR[g].boon[k]}`)
-          .concat(Object.keys(S.tal).filter(x=>TAL[x]?.boon[k]&&S.tal[x]).map(x=>`${esc(TAL[x].n)} +${TAL[x].boon[k]*S.tal[x]}`));
-        return `<div class="vrow px${b[k]?'':' off'}"><img alt="" src="${url(icon(ic))}"><div class="t"><b>+${b[k]} ${t}</b><span class="small muted">${from.length?from.join(', '):'No gear or talent gives this yet'}</span></div></div>`; }).join('')}</div>
-        <p class="small muted" style="margin:8px 0 0">Boons are small treats. They never add damage, and she still makes the rules.</p></div>
-      <div><h3>Stats</h3><div class="px vpanel stats">
-        ${ln('Level',`${S.level} · ${S.exp}/${expNeed(S.level)} EXP`)}${ln('Streak',`${S.streak} (best ${S.best})`)}
-        ${ln('Mobs defeated',T.slain)}${ln('Mobs that fled',T.fled)}${ln('Quests done',T.quests)}${ln('Bonus kicks',T.kicks)}${ln('Rest days',T.rests)}
-        ${ln('Gear owned',`${S.gear.filter(k=>!GEAR[k]?.mine).length} of ${Object.keys(GEAR).length}${S.gear.some(k=>GEAR[k]?.mine)?' · plus her own':''}`)}</div></div>
-      <div><h3>Bestiary</h3><p class="small muted" style="margin:0 0 8px">Met ${met.length} of ${ALL_MOBS.length}. Every mob you face gets a page.</p>
-        <div class="dexg">${ALL_MOBS.map(z=>{ const id=mobId(z), r=S.dex[id];
-          return r?.met?`<button type="button" data-dex="${id}" aria-pressed="${id===dsel}" aria-label="${esc(mobName(z))}"><img alt="" src="${url(mobThumb(z))}"><span>${esc(mobName(z))}</span></button>`
-            :`<button type="button" class="unmet" disabled aria-label="Not met yet"><img alt="" src="${url(mobShade(z))}"><span>???</span></button>`; }).join('')}</div>
-        ${dz?`<div class="px vpanel" style="margin-top:10px"><b>${esc(mobName(dz))}</b><p style="margin:0">${esc(mobLore(dz))}</p><span class="small muted">Slain ${S.dex[dsel].slain} · fled ${S.dex[dsel].fled} · met ${S.dex[dsel].met}</span></div>`:''}</div></div></div>`;
-  const keep=fn=>()=>{ const sc=m.querySelector('.below').scrollTop; fn(); renderMain(); $('#main .below').scrollTop=sc; };
-  m.querySelectorAll('[data-g]').forEach(el=>el.onclick=keep(()=>{ ui.gearSel=el.dataset.g; }));
-  m.querySelectorAll('[data-slot]').forEach(el=>el.onclick=keep(()=>{ const s=el.dataset.slot; ui.slotSel=fs===s?null:s; if(ui.slotSel) ui.gearSel=S.equip[s]||S.gear.filter(k=>GEAR[k]?.slot===s).sort(bySlot)[0]||null; }));
-  $('#hr-ch').onclick=()=>showChronicle(); $('#hr-st').onclick=showSettings; if($('#tale-go')) $('#tale-go').onclick=()=>S.tale.fresh?showTale(S.tale.n-1):showTales();
-  if ($('#all')) $('#all').onclick=keep(()=>{ ui.slotSel=null; });
+    <div class="swall rackw">${meNav()}
+      <div class="rbar"><button type="button" class="rbtn" id="hr-jr">Journal</button><button type="button" class="rbtn" id="hr-st">Settings</button>${S.gear.length>1?`<label class="rsort"><span>Sort</span><select class="inp slim" id="gsort" aria-label="Sort gear by">${Object.entries(GEAR_SORT).map(([k,x])=>`<option value="${k}" ${k===sort?'selected':''}>${x[0]}</option>`).join('')}</select></label>`:''}</div>
+      ${fs?`<div class="rfil"><span>Showing: <b>${slotName(fs)}</b></span><button type="button" class="rbtn" id="all">Show all</button></div>`:''}
+      ${wall||`<div class="pegs"></div><p class="snone">${fs?`Nothing for this slot yet. ${has('forge')?'The forge may have something.':''}`:has('forge')?'No gear yet. Visit the forge through the shop.':'No gear yet. A blacksmith will turn up once you have some gold.'}</p>`}</div></div>
+    <div class="scount"><div class="tcard">${sel?gearCard(sel,on(sel)):`<div class="t"><p class="tst">${finer?'You own something finer than what you’re wearing.':S.gear.length?'Tap a slot or a piece of gear.':'Your gear will hang here.'}</p>${finer?'<p class="gd">A gold dot marks the slot.</p>':''}</div>${finer?'<button class="btn" id="finest">Wear my best</button>':''}`}</div></div></div>`;
+  const keep=fn=>()=>{ const sc=m.querySelector('.shopsc').scrollTop; fn(); renderMain(); const n=$('#main .shopsc'); if(n) n.scrollTop=sc; };
+  m.querySelectorAll('[data-g]').forEach(el=>el.onclick=keep(()=>{ ui.gearSel=ui.gearSel===el.dataset.g?null:el.dataset.g; }));
+  m.querySelectorAll('[data-slot]').forEach(el=>el.onclick=()=>{ keep(()=>{ const s=el.dataset.slot; ui.slotSel=fs===s?null:s; ui.gearSel=ui.slotSel?S.equip[s]||finerOwned(s)||null:null; })(); showRack(); });
+  $('#hr-jr').onclick=()=>{ ui.journal=ui.jrLast||'story'; renderMain(); }; $('#hr-st').onclick=showSettings;
+  if ($('#gsort')) $('#gsort').onchange=e=>{ prefs.gearSort=e.target.value; savePrefs(); keep(()=>{})(); showRack(); };
+  if ($('#all')) $('#all').onclick=keep(()=>{ ui.slotSel=null; ui.gearSel=null; });
   if ($('#finest')) $('#finest').onclick=keep(()=>{ let n=0; GEAR_SLOTS.forEach(([s])=>{ if(canFiner(s)&&wear(finerOwned(s))) n++; }); ui.gearSel=null; sfx('pop'); save(); toast(n===1?'One finer piece on.':`${n} finer pieces on.`); });
-  m.querySelectorAll('[data-dex]').forEach(el=>el.onclick=keep(()=>{ ui.dexSel=ui.dexSel===el.dataset.dex?null:el.dataset.dex; }));
-  if (sel) $('#eq').onclick=keep(()=>{ const g=GEAR[sel]; if(on(sel)){ if(curseSlot(g.slot)) return showCurse(); delete S.equip[g.slot]; toast(`Unequipped: ${gName(sel)}.`); } else putOn(sel); save(); });
+  if (sel) $('#eq').onclick=keep(()=>{ const g=GEAR[sel]; if(on(sel)){ if(curseSlot(g.slot)) return showCurse(); delete S.equip[g.slot]; toast(`Took off: ${gName(sel)}.`); } else putOn(sel); save(); });
   stageLoop($('#herocv'), drawHeroStage);
+}
+// on a short phone the first pegs can sit below the fold: bring them up after filtering or sorting, no further than needed
+function showRack(){ const w=$('#main .shopsc'), p=w&&(w.querySelector('.plab')||w.querySelector('.pegs')); if(!p) return; const need=p.getBoundingClientRect().top+Math.min(118,w.clientHeight*.5)-w.getBoundingClientRect().bottom; if(need>0) w.scrollTop+=need; }
+function gearCard(k,worn){
+  const g=GEAR[k], cur=wornIn(k), cursed=worn&&curseSlot(g.slot);
+  return `<div class="t"><h2>${esc(gName(k))}</h2><p>${rarOf(k).n} · ${slotName(g.slot)} · <b>${cursed?`Cursed. ${curseWhat(S.curse)}`:boonShort(g.boon)}</b></p><p class="gd">${esc(gDesc(k))}</p>${!worn&&cur?`<div class="gdiff"><small>Instead of your ${esc(gName(cur))}</small>${diffHTML(k)}</div>`:''}</div><button class="btn${worn?' ghost':''}" id="eq">${worn?cursed?'Break the curse':'Take off':'Wear it'}</button>`;
+}
+/* The Journal: everything about his past in one book, bookmarks like her spellbook. ui.journal = the open page, null = closed */
+const JPAGES=[['story','Story','scroll','#b9771f'],['beasts','Bestiary','sword','#c92f62'],['records','Records','trophy','#3f8a35'],['boons','Boons','potion','#5a4fb4']];
+const dayHTML=e=>`<div class="day"><img alt="" src="${url(e.o==='slain'?mobThumb(e):mobShade(e))}"><div><p>${esc(taleOf(e))}</p>${e.taunt?`<small>${esc(S.villName)}: “${esc(e.taunt)}”</small>`:''}${e.note?`<small class="hand">${esc(e.note)}</small>`:''}</div></div>`;
+function renderJournal(m){
+  const i=Math.max(0,JPAGES.findIndex(p=>p[0]===ui.journal)), P0=JPAGES[i], turn=ui.turn; ui.turn=''; ui.jrLast=P0[0];
+  const ln=(a,v)=>`<div class="jln"><span>${a}</span><b>${v}</b></div>`, T=S.tally, b=heroBoons();
+  const met=ALL_MOBS.filter(z=>S.dex[mobId(z)]?.met), dz=met.find(z=>mobId(z)===ui.dexSel)||null;
+  const W=chronicleWeeks(), n=ui.jrWeek==null?W.length-1:Math.max(0,Math.min(W.length-1,ui.jrWeek)), w=W[n];
+  const body={
+    story:()=>`${taleBtn()}${w?`<p class="jsub">Chapter ${n+1}</p><h2>${esc(chapterOf(w))}</h2><p class="jsub">${esc(dayLabel(w.l[0].date))} to ${esc(dayLabel(w.l[w.l.length-1].date))} · ${w.l.filter(e=>e.o==='slain').length} won</p>
+      <div class="tale jr">${w.l.map(dayHTML).join('')}</div><div class="btnrow"><button class="btn ghost" id="ch-p" ${n?'':'disabled'} aria-label="Previous chapter">&lsaquo;</button><button class="btn" id="ch-s">Share</button><button class="btn ghost" id="ch-n" ${n<W.length-1?'':'disabled'} aria-label="Next chapter">&rsaquo;</button></div>`:`<h2>${taleBtn()?'Your story':'Story'}</h2><p class="jsub">The first page writes itself when today ends.</p>`}`,
+    beasts:()=>`<h2>Bestiary</h2><p class="jsub">Met ${met.length} of ${ALL_MOBS.length}. Every mob you face gets a page.</p><div class="dexg">${ALL_MOBS.map(z=>{ const id=mobId(z);
+        return S.dex[id]?.met?`<button type="button" data-dex="${id}" aria-pressed="${z===dz}" aria-label="${esc(mobName(z))}"><img alt="" src="${url(mobThumb(z),66)}"></button>`:`<button type="button" class="unmet" disabled aria-label="Not met yet"><img alt="" src="${url(mobShade(z),66)}"></button>`; }).join('')}</div>
+      ${dz?`<div class="jlore"><b>${esc(mobName(dz))}</b><p>${esc(mobLore(dz))}</p><span>Slain ${S.dex[mobId(dz)].slain} · fled ${S.dex[mobId(dz)].fled} · met ${S.dex[mobId(dz)].met}</span></div>`:''}`,
+    records:()=>`<h2>Records</h2><p class="jsub">${esc(S.heroName)}, level ${S.level} ${CLASSES[S.cls].name}</p>${ln('EXP',`${S.exp} of ${expNeed(S.level)}`)}${ln('Streak',`${S.streak} (best ${S.best})`)}${ln('Mobs defeated',T.slain)}${ln('Mobs that fled',T.fled)}${ln('Quests done',T.quests)}${ln('Bonus kicks',T.kicks)}${ln('Rest days',T.rests)}${ln('Gear owned',`${S.gear.filter(k=>!GEAR[k]?.mine).length} of ${Object.values(GEAR).filter(g=>!g.mine).length}`)}${S.gear.some(k=>GEAR[k]?.mine)?ln('Made by her',S.gear.filter(k=>GEAR[k]?.mine).length):''}`,
+    boons:()=>`<h2>Boons</h2><p class="jsub">Small treats from gear and talents. They never add damage.</p>${BOONS.filter(([k])=>b[k]).map(([k,t,ic])=>{ const from=Object.values(S.equip).filter(g=>GEAR[g]&&GEAR[g].boon[k]&&!(S.curse&&S.curse.k===g)).map(g=>`${esc(gName(g))} +${GEAR[g].boon[k]}`).concat(Object.keys(S.tal).filter(x=>TAL[x]?.boon[k]&&S.tal[x]).map(x=>`${esc(TAL[x].n)} +${TAL[x].boon[k]*S.tal[x]}`));
+        return `<div class="jboon"><img alt="" src="${url(icon(ic),40)}"><div><b>+${b[k]} ${t}</b><span>${from.join(', ')}</span></div></div>`; }).join('')||'<p class="jsub">None yet.</p>'}`}[P0[0]]();
+  m.classList.add('split');
+  m.innerHTML=`<div class="bk jr"><div class="bkpage jpage ${turn||''}">${body}<span class="bksp"></span><button type="button" class="btn ghost block" id="jr-x">Close the book</button></div>
+    <div class="marks" role="tablist" aria-label="Journal pages">${JPAGES.map(([k,t,ic,c],q)=>`<button type="button" role="tab" data-j="${k}" style="--c:${c}" aria-selected="${q===i}" aria-label="${t}"><img alt="" src="${url(icon(ic),28)}"></button>`).join('')}</div></div>`;
+  const go=q=>{ if(q<0||q>=JPAGES.length||q===i) return; ui.journal=JPAGES[q][0]; ui.turn=q>i?'turn-n':'turn-p'; sfx('page'); renderMain(); };
+  const page=m.querySelector('.bkpage'), keep=fn=>()=>{ const sc=page.scrollTop; fn(); renderMain(); $('#main .bkpage').scrollTop=sc; };
+  m.querySelectorAll('[data-j]').forEach((e,q)=>e.onclick=()=>go(q));
+  let p0=null; page.onpointerdown=e=>{ p0=[e.clientX,e.clientY]; }; page.onpointerup=e=>{ if(!p0) return; const dx=e.clientX-p0[0], dy=e.clientY-p0[1]; p0=null; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5) go(i+(dx<0?1:-1)); };
+  $('#jr-x').onclick=()=>{ ui.journal=null; ui.jrWeek=null; renderMain(); };
+  if ($('#ch-p')) { $('#ch-p').onclick=()=>{ ui.jrWeek=n-1; ui.turn='turn-p'; sfx('page'); renderMain(); }; $('#ch-n').onclick=()=>{ ui.jrWeek=n+1; ui.turn='turn-n'; sfx('page'); renderMain(); }; $('#ch-s').onclick=()=>shareChapter(w,n); }
+  if ($('#tale-go')) $('#tale-go').onclick=()=>S.tale.fresh?showTale(S.tale.n-1):showTales();
+  m.querySelectorAll('[data-dex]').forEach(el=>el.onclick=keep(()=>{ ui.dexSel=ui.dexSel===el.dataset.dex?null:el.dataset.dex; }));
 }
 function drawHeroStage(x,now){
   const tod=getTod(), sk=SKIES[tod], e=now-(ui.eqFx||-1e9);
@@ -3797,22 +3851,37 @@ function openChest(c){
         card.querySelector('button').onclick=()=>{ end(); if(c.gear) showGot(c.gear); }; }
       setTimeout(()=>{ card.hidden=false; },800); },650); };
 }
+// The Bag: every treat is a ticket, "Good for one Movie" (owner, Dec 22). Several of the same are one stacked ticket with a count; using one takes it off the stack.
+// The same treat can be in several states at once (2 to use, 1 waiting for her, 1 confiscated): each state is its own ticket
+const TICKET_C=['#ffd98a','#d9c8f5','#cfe6b8','#f9c6d4','#bfe0f2'];
+function bagStacks(){
+  const G=new Map(); S.bag.filter(b=>!b.delivered).forEach(b=>{ const st=b.held?'held':b.used?'used':'ok', k=JSON.stringify([st,b.name,b.icon,b.desc||'',b.held||'']); G.has(k)?G.get(k).push(b):G.set(k,[b]); });
+  const o={ok:0,used:1,held:2}; return [...G.values()].map(l=>({l,b:l[0],n:l.length,st:l[0].held?'held':l[0].used?'used':'ok'})).sort((a,b)=>o[a.st]-o[b.st]);
+}
 function renderBag(m){
-  const boxes=S.chests, box=boxes.find(c=>c.id===ui.bagSel)||(!ui.bagSel&&boxes[0])||null;
-  const lts=(S.letters||[]).filter(l=>!l.open||l.keep!==0).slice().sort((a,b)=>!!a.open-!!b.open), items=S.bag.filter(b=>!b.delivered), sel=items.find(b=>b.id===ui.bagSel)||items[0];
+  const boxes=S.chests, St=bagStacks(), lts=(S.letters||[]).filter(l=>!l.open||l.keep!==0).slice().sort((a,b)=>!!a.open-!!b.open||!!b.ready-!!a.ready);
+  const tint=ic=>TICKET_C[Math.max(0,ICON_KEYS.indexOf(ic))%TICKET_C.length];
+  const tk=(cls,c,img,top,name,text,end,n)=>`<div class="tkw${n>1?' many':''}"><div class="tk ${cls}"><div class="tst0" style="${c?`background:${c}`:''}"><img alt="" src="${img}">${n>1?`<b class="tn">×${n}</b>`:''}</div><div class="tbd"><div class="t"><small>${top}</small><b>${name}</b>${text?`<p>${text}</p>`:''}</div>${end}</div></div></div>`;
   m.classList.add('split');
-  m.innerHTML=(box
-      ? showcase(url(boxPic('shut'),88), 'A sealed chest', `${esc(S.villName)} left it for you. No peeking.`, '<button class="btn" id="bag-open">Open it</button>')
-      : sel
-      ? showcase(url(icon(sel.icon)), sel.name, sel.desc||'Bought on day '+sel.day, sel.held?`<span class="st">Confiscated</span><span class="small">${esc(sel.held==='1'?'She’ll give it back. Eventually.':sel.held)}</span>`:sel.used?'<span class="st">Used · waiting for her to deliver</span>':'<button class="btn" id="bag-use">Use</button>')
-      : showcase(url(icon('bag')), 'Your bag is empty', 'Defeat the daily mob, earn V.coins, then visit the shop.'))
-    +`<div class="below wrap"><div class="stack">${meNav()}<p class="hint">${solo()?'Use a reward when you treat yourself to it.':`Use a reward to tell ${esc(S.villName)} you’re cashing it in.`}</p>
-      <div><h3>Items</h3>${items.length||boxes.length?`<div class="inv">${boxes.map(c=>`<button data-id="${c.id}" aria-pressed="${c===box}" aria-label="A sealed chest"><img alt="" src="${url(boxPic('shut'),50)}"></button>`).join('')}${items.map(b=>`<button data-id="${b.id}" aria-pressed="${!box&&b===sel}" aria-label="${esc(b.name)}"><img alt="" src="${url(icon(b.icon))}">${b.held?'<span class="tag">Held</span>':b.used?'<span class="tag">Used</span>':''}</button>`).join('')}</div>`:'<div class="px empty">Nothing here yet.</div>'}</div>
-      ${lts.length?`<div><h3>Letters</h3><div class="menu">${lts.map(l=>`<button class="menurow px" data-lt="${l.id}" ${l.ready||l.open?'':'disabled'}><img alt="" src="${url(icon('scroll'))}"><span><b>${l.open?`The ${l.days}-day letter`:l.ready?'The seal is broken!':'A sealed letter'}</b><span>${l.open?'Read it again':l.ready?'Tap to open it':`Opens at a ${l.days}-day streak. You’re at ${S.streak}.`}</span></span></button>`).join('')}</div></div>`:''}</div></div>`;
+  m.innerHTML=`<div class="lea">${meNav()}<div class="lin">
+      ${boxes.length?tk('','#ffd98a',url(boxPic('shut'),56),`From ${esc(S.villName)}`,boxes.length>1?`${boxes.length} sealed chests`:'A sealed chest','No peeking.','<button class="btn" id="bag-open">Open</button>',boxes.length):''}
+      ${St.map((g,i)=>{ const b=g.b, img=url(icon(b.icon),56), nm=esc(b.name);
+        return g.st==='ok'?tk('',tint(b.icon),img,g.n>1?'Good for one each':'Good for one',nm,esc(b.desc||''),`<button class="btn" data-use="${i}" aria-label="Use ${nm}">Use</button>`,g.n)
+          :g.st==='used'?tk('dim','',img,'Good for one',nm,`Waiting for ${esc(S.villName)} to hand ${g.n>1?'them':'it'} over.`,'<i class="tstamp" style="--s:#33691e">Used</i>',g.n)
+          :tk('dim','',img,'Confiscated',nm,b.held==='1'?'She’ll give it back. Eventually.':`“${esc(b.held)}”`,'<i class="tstamp" style="--s:#a3204a">Taken</i>',g.n); }).join('')}
+      ${St.length||boxes.length?'':`<p class="snone">No tickets yet. Beat the daily mob, earn V.coins, then visit the shop.</p>`}
+      ${lts.length?`<h3>Letters</h3><div class="envs">${lts.map(l=>`<button type="button" class="env${l.open?' read':l.ready?' ready':''}" data-lt="${l.id}" ${l.ready||l.open?'':'disabled'} aria-label="${l.open?`The ${l.days}-day letter, read it again`:l.ready?'A letter, ready to open':`A sealed letter. Opens at a ${l.days}-day streak, you’re at ${S.streak}`}"><i></i><span>${l.open?`${l.days} days<br>Read again`:l.ready?'Ready to open!':`Opens at streak ${l.days}<br>You’re at ${S.streak}`}</span></button>`).join('')}</div>`:''}</div></div>`;
   m.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>openLetter(S.letters.find(l=>l.id===b.dataset.lt)));
-  m.querySelectorAll('.inv button').forEach(b=>b.onclick=()=>{ ui.bagSel=b.dataset.id; renderMain(); });
-  if (box) $('#bag-open').onclick=()=>openChest(box);
-  if (!box && sel && !sel.used && !sel.held) $('#bag-use').onclick=()=>{ sel.used=true; if(solo()) sel.delivered=true; save(); ui.bagSel=null; render(); toast(solo()?`Enjoy your ${sel.name}. You earned it. Barely.`:'Request sent. She has been notified (in spirit).'); };
+  if ($('#bag-open')) $('#bag-open').onclick=()=>{ const c=S.chests[0]; c?openChest(c):render(); };
+  m.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useTicket(St[+b.dataset.use]));
+}
+// one tap must never spend a ticket: ask first, and check again that she hasn't confiscated it meanwhile
+function useTicket(g){
+  const b=g.b, left=g.n-1, o=document.createElement('div'); o.className='overlay';
+  o.innerHTML=`<div class="paper detail" role="dialog" aria-label="Use ${esc(b.name)}"><img alt="" src="${url(icon(b.icon))}"><h3>${esc(b.name)}</h3><p>${solo()?'Treat yourself to it now?':`Cash it in? ${esc(S.villName)} will hear about it.`}${left?` You’ll have ${left} left.`:''}</p><div class="btnrow"><button class="btn ghost" id="tk-x">Not yet</button><button class="btn" id="tk-go">Use it</button></div></div>`;
+  $('#app').appendChild(o); o.addEventListener('click',e=>{ if(e.target===o) o.remove(); }); $('#tk-x').onclick=()=>o.remove();
+  $('#tk-go').onclick=()=>{ o.remove(); const ids=g.l.map(x=>x.id), it=S.bag.find(x=>ids.includes(x.id)&&!x.used&&!x.held); if(!it){ render(); toast('That ticket isn’t yours to use any more.'); return; }
+    it.used=true; if(solo()) it.delivered=true; save(); sfx('pop'); render(); toast(solo()?`Enjoy your ${it.name}. You earned it. Barely.`:'Request sent. She has been notified (in spirit).'); };
 }
 
 /* =========================================================
@@ -4632,7 +4701,7 @@ function showChronicle(i){
   const w=chronicleWeeks(); if(!w.length){ toast('The first page writes itself when today ends.'); return; }
   const n=i==null?w.length-1:Math.max(0,Math.min(w.length-1,i)), p=w[n], won=p.l.filter(e=>e.o==='slain').length;
   const o=sheet(`<div class="sub top">Chapter ${n+1}</div><div class="hd">${esc(chapterOf(p))}</div><div class="sub">${esc(dayLabel(p.l[0].date))} to ${esc(dayLabel(p.l[p.l.length-1].date))} · ${won} won</div>
-    <div class="tale">${p.l.map(e=>`<div class="day"><img alt="" src="${url(e.o==='slain'?mobThumb(e):mobShade(e))}"><div><p>${esc(taleOf(e))}</p>${e.taunt?`<small>${esc(S.villName)}: “${esc(e.taunt)}”</small>`:''}${e.note?`<small class="hand">${esc(e.note)}</small>`:''}</div></div>`).join('')}</div>
+    <div class="tale">${p.l.map(dayHTML).join('')}</div>
     <div class="btnrow"><button class="btn ghost" id="ch-p" ${n?'':'disabled'} aria-label="Previous chapter">&lsaquo;</button><button class="btn" id="ch-s">Share</button><button class="btn ghost" id="ch-n" ${n<w.length-1?'':'disabled'} aria-label="Next chapter">&rsaquo;</button></div><button class="btn ghost block" id="ch-x">Close the book</button>`,'The Chronicle','chron');
   if (!o) return; sfx('page');
   $('#ch-x').onclick=o.shut; $('#ch-p').onclick=()=>{ o.remove(); showChronicle(n-1); }; $('#ch-n').onclick=()=>{ o.remove(); showChronicle(n+1); };
@@ -5122,9 +5191,9 @@ function openDemo(){
   S.plans[S.date]={...newPlan(),taunt:'Even my laziest goblin is up already.',quests:nm.map((n,i)=>({name:n,dmg:dmg[i],taunt:''}))}; if(S.mob.state==='coming') spawnMob();
   Object.assign(S,{fled:null,lost:null,loot:null,claim:null,mileNew:null,news:[],vnews:[],csQ:[],reportNew:null,level:12,exp:40,gold:95,vcoins:60,infamy:80,unl:{forge:1,inn:1,bag:1,talents:1},unlNew:[],gear:['cap','vest','trousers','boots','sword','moon'],equip:{head:'cap',chest:'vest',pants:'trousers',weapon:'sword'}});
   S.chests=[{id:nid(),name:'Movie night',desc:'You pick the film.',icon:'star',gold:10,mimic:false,quest:'',taunt:''}]; S.letters=[{id:nid(),days:30,text:'You really looked at everything, didn’t you? Good. Now go and make your own.'}]; S.bag=[{id:nid(),name:'Bubble tea',icon:'cocoa',desc:'One bubble tea of your choice.',used:false,delivered:false,day:20}];
-  rollForge(); ui.title=false; ui.setup=null; ui.role='hero'; ui.heroTab='idle'; ui.villTab='lair'; ui.lairRoom='lair'; ui.vsec={}; ui.bagSel=null; render(); toast('Look around as much as you like. Nothing here counts.');
+  rollForge(); ui.title=false; ui.setup=null; ui.role='hero'; ui.heroTab='idle'; ui.villTab='lair'; ui.lairRoom='lair'; ui.vsec={}; render(); toast('Look around as much as you like. Nothing here counts.');
 }
-function leaveDemo(){ if(!S.demo) return; const l=localStorage.getItem(LAST); S=upgrade(readSave(slotKey(l))||readSave(KEY)||freshState()); tidyText(); hit=null; ui.bagSel=null; ui.heroTab='idle'; ui.villTab='lair'; ui.gearSel=ui.slotSel=null; ui.mk=ui.chestDraft=ui.letDraft=ui.pq=null; ui.vsec={}; tick(); }
+function leaveDemo(){ if(!S.demo) return; const l=localStorage.getItem(LAST); S=upgrade(readSave(slotKey(l))||readSave(KEY)||freshState()); tidyText(); hit=null; ui.heroTab='idle'; ui.villTab='lair'; ui.gearSel=ui.slotSel=null; ui.mk=ui.chestDraft=ui.letDraft=ui.pq=null; ui.vsec={}; tick(); }
 function toTitle(){ if(S.demo) leaveDemo(); else save(); ui.title=true; ui.setup=null; ui.role='hero'; render(); }
 function demoBar(){ let b=$('#demobar'); if(!S.demo||ui.title){ if(b) b.remove(); return; } if(b) return; b=document.createElement('button'); b.id='demobar'; b.innerHTML='<span>Just looking around</span><b>Start my own game</b>'; b.onclick=()=>{ document.querySelectorAll('.overlay').forEach(o=>o.remove()); toTitle(); }; $('#hud').after(b); }
 
