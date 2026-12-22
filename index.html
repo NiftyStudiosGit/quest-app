@@ -979,6 +979,13 @@ main .lea h3{color:#ffe9b0;margin:22px 2px 11px}.envs{display:grid;grid-template
 .slip{margin:8px 0 0;background:#ffe9b8;border-radius:10px;box-shadow:0 0 0 2.5px var(--ol);padding:7px 6px 7px 12px;font:600 15px/1.35 var(--f-body);display:flex;gap:2px;align-items:center}.slip span{flex:1;min-width:0;overflow-wrap:anywhere}.slip button{flex:none;border:0;background:none;cursor:pointer;min-height:42px;padding:0 7px;font:400 16px/1.1 var(--f-display);color:#a01f55}
 .ordft{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}.ordft>.btn.big{margin:0}.ids{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}.ids::-webkit-scrollbar{display:none}.ids .idea{flex:none;white-space:nowrap;margin:0}.sendrow{display:flex;gap:11px;align-items:stretch}.sendrow .inp{flex:1;min-width:0}.sendrow .btn{flex:none;padding-inline:20px}.ordft .sizes{margin:0}.ordft .sizes button{padding-block:6px 7px}.ordft .sizes button span{display:none}.lcard details.more{margin:0}
 @media (max-height:900px){.ordv.add .ord{display:none}.ordv.add .ordft{flex:1 1 auto;z-index:0}.ordv.add .dys button{padding-bottom:9px}.ordv.add .sendrow{position:sticky;bottom:-12px;z-index:2;background:#fffaf5;margin:-4px -4px;padding:4px 4px 6px}}@media (max-height:800px) and (min-width:460px){.ordv.add .sizes button{flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-block:4px 6px}.ordv.add .sizes .swd{margin:0}}@media (max-height:700px){.ordv.open .dys{display:none}.ordv.open .ord{margin-top:12px;padding-top:9px}}.bigtext .q .t b{font-size:20px}.bigtext .q small,.bigtext .ord .sb{font-size:18px}
+/* her shop: his shelves with a + at the end, and her counter below */
+.hersv .scount.lawft{background:#6b2560;box-shadow:0 -3px 0 var(--ol),inset 0 5px 0 #96428a;max-height:78%;color:#3a1230}.hersv .scount .btnrow{margin:0}.hersv .vtip{width:calc(100% - 8px);margin:0 4px 16px}
+.plus .sit i{width:58px;height:58px;box-sizing:border-box;border-radius:16px;border:3px dashed #fff0d8;display:grid;place-items:center;font:400 34px/1 var(--f-display);color:#fff0d8;background:rgba(43,16,36,.3);margin-bottom:5px}.sgood.plus .stag{background:#c92f62;color:#fff;border-top:0}
+.its{display:flex}.its button{position:relative;flex:1;min-width:0;border:0;background:none;cursor:pointer;padding:3px 0 1px;color:#ffe3f0;font:400 15px/1.1 var(--f-display)}.its img{display:block;width:46px;height:46px;object-fit:contain;margin:0 auto 5px}.its em{position:absolute;left:calc(50% + 9px);top:-3px;min-width:23px;box-sizing:border-box;background:#ffc83d;color:#2b1024;border-radius:20px;box-shadow:0 0 0 2.5px #2b1024;font:400 14px/1 var(--f-display);padding:4px 6px}
+.ln{display:flex;align-items:center;gap:10px;font:700 16px/1.25 var(--f-body)}.ln>span:first-child{flex:1;min-width:0}.ln small{display:block;font:600 14px/1.3 var(--f-body);color:#7a4a66}.ln>select.inp{flex:none;width:auto}.lcard h3{margin:4px 0 -2px}
+.nst{flex:none;display:flex;gap:8px}.nst button{width:42px;border:0;cursor:pointer;border-radius:12px;background:#fff;color:#a01f55;font:400 22px/1 var(--f-display);box-shadow:0 0 0 2.5px #d9628f}main .nst .inp{width:82px;box-sizing:border-box;min-height:42px;text-align:center;padding-inline:3px;font:400 18px/1.2 var(--f-display);appearance:textfield;-moz-appearance:textfield}.nst .inp::placeholder{font-size:16px;color:#3a1230;opacity:1}.nst .inp::-webkit-inner-spin-button,.nst .inp::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.bigtext .ln{font-size:18px}.bigtext .ln small{font-size:16px}@media (max-width:374px){.nst{gap:6px}.nst button{width:38px}main .nst .inp{width:74px}.its{font-size:14px}}
 
 </style>
 
@@ -2284,7 +2291,7 @@ function tick(){
 let ui={gy:0, dec:null, role:'hero', heroTab:'idle', villTab:'lair', spellSel:'ambush', resetArm:false, justCleared:false, freshQuest:null,
   shopRoom:'shop', arrive:false, gearSel:null, slotSel:null, eqFx:0, talSel:'bounty',
   planDate:null,
-  draft:{name:'',dmg:10,repeat:'once',days:[],taunt:''}, shopDraft:{name:'',price:40,qty:0,icon:'heart',desc:''}};
+  draft:{name:'',dmg:10,repeat:'once',days:[],taunt:''}, shopDraft:{name:'',price:40,qty:'',icon:'heart',desc:''}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 function getTod(){ if(S.tod&&S.tod!=='auto') return S.tod; const h=new Date(clock()).getHours(); return h>=5&&h<11?'morning':h>=11&&h<17?'day':h>=17&&h<21?'evening':'night'; }
@@ -2349,7 +2356,7 @@ function renderMain(){
   else ({mobs:renderVMobs,vshop:renderVShop,lair:renderLair,spells:renderSpells,rules:renderVRules})[ui.villTab](m);
 }
 // re-render the current tab but keep the scroll position of the part below the main screen
-function rerender(){ const b=$('#main .below,#main .lawsc,#main .ord'), sc=b?b.scrollTop:$('#main').scrollTop; renderMain(); const nb=$('#main .below,#main .lawsc,#main .ord'); if(nb) nb.scrollTop=sc; else $('#main').scrollTop=sc; }
+function rerender(){ const q='#main .below,#main .lawsc,#main .ord,#main .shopsc', b=$(q), f=$('#main .ordft'), sc=b?b.scrollTop:$('#main').scrollTop, fs=f?f.scrollTop:0; renderMain(); const nb=$(q), nf=$('#main .ordft'); if(nb) nb.scrollTop=sc; else $('#main').scrollTop=sc; if(nf) nf.scrollTop=fs; }
 // a simple animated main screen (hero sheet, her views): one canvas, one draw function
 function stageLoop(cv, fn){
   if (!atlasReady) return; const x=hiCanvas(cv); x.imageSmoothingEnabled=true;
@@ -3842,15 +3849,6 @@ function buyTreat(id){
   const it=S.shop.find(x=>x.id===id); if(!it||soldOut(it)){ render(); return; } if(S.vcoins<it.price) return;
   S.vcoins-=it.price; if(it.qty>0) S.sold[id]=(S.sold[id]||0)+1; S.bag.push({id:nid(),name:it.name,icon:it.icon,desc:it.desc||'',used:false,delivered:false,day:S.day}); ui.shopPick=null; ui.shopNote=`${it.name} is in your Bag.`; ui.boughtId=id; save(); sfx('buy'); render();
 }
-// she changes how many of a treat are left (also restocks one that sold out)
-function showQty(id){
-  const it=S.shop.find(r=>r.id===id); if(!it) return; const o=document.createElement('div'); o.className='overlay';
-  o.innerHTML=`<div class="paper detail" role="dialog" aria-label="How many: ${esc(it.name)}"><img alt="" src="${url(icon(it.icon))}"><h3>${esc(it.name)}</h3>
-    <label class="f" style="width:100%">How many more can ${P.he} buy?<input class="inp" id="qt-n" type="number" min="0" max="${LIM.qty}" value="${it.qty>0?leftOf(it)||1:0}"><span class="small">0 means no limit.</span></label>
-    <div class="btnrow"><button class="btn ghost" id="qt-x">Back</button><button class="btn hex" id="qt-go">Save</button></div></div>`;
-  $('#app').appendChild(o); o.addEventListener('click',e=>{ if(e.target===o) o.remove(); }); $('#qt-x').onclick=()=>o.remove();
-  $('#qt-go').onclick=()=>{ const n=clampN(parseInt($('#qt-n').value,10)||0,0,LIM.qty), r=S.shop.find(x=>x.id===id); o.remove(); if(!r) return; r.qty=n?n+(S.sold[id]||0):0; save(); rerender(); toast(n?`${it.name}: ${n} left.`:`${it.name}: no limit.`); };
-}
 // he opens a sealed chest: tap, shake, then the loot rises out... or it has teeth
 function openChest(c){
   const no=canOpen(); if (no){ toast(no); return; } if (document.querySelector('.overlay')) return;
@@ -3911,7 +3909,6 @@ function useTicket(g){
 const secOpen=t=>(ui.vsec||{})[t]||'';
 const vrowBtn=(id,ic,title,now)=>`<button type="button" class="menurow px" data-open="${id}"><img alt="" src="${ic}"><span><b>${title}</b><span>${now}</span></span><i aria-hidden="true">&rsaquo;</i></button>`;
 const vsec=(t,id,title,html)=>`<section class="vsec" ${secOpen(t)===id?'':'hidden'}><button type="button" class="backrow" data-open=""><i aria-hidden="true">&lsaquo;</i>${title}</button>${html}</section>`;
-const vhome=(t,html)=>`<div class="vsec" ${secOpen(t)?'hidden':''}>${html}</div>`;
 const more=(id,label,html)=>`<details class="more" data-o="${id}" ${(ui.open||{})[id]?'open':''}><summary>${label}</summary><div class="stack">${html}</div></details>`;
 function bindSecs(m,t,sync){
   m.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ sync&&sync(); (ui.vsec??={})[t]=b.dataset.open; renderMain(); const w=$('#main .below'); if(w) w.scrollTop=0; });
@@ -4209,98 +4206,128 @@ function renderBestiary(m){
 
 const gearRow=k=>`<button type="button" class="vrow grow" data-gr="${k}"><img alt="" src="${url(gearIcon(k))}"><div class="t"><b>${esc(gName(k))}</b><span class="small muted">${boonShort(GEAR[k].boon)}${S.gear.includes(k)?` · ${P.he} owns it`:''}</span></div>${rtag(k)}<b class="gp">${forgeOf(k).price}</b></button>`;
 // her side of the shop: the same scene (without the hero), with the arrow to her forge
+// Her shop, from behind the counter (owner, Dec 22): the same shelves and hooks he sees, with a "+" at the end. ui.vsec.vshop says what's open:
+//  cards under the shelves: 'add', 't:id' (a treat), 'chest', 'letter'; pages of their own: 'maker', 'prize', 'bag'. At the forge (ui.vsec.forge): 'g:key', 'gold', 'swap', and the page 'add'
+const VS_PAGES={vshop:['maker','prize','bag'],forge:['add']};
+const nStep=(id,v,by,{ph='',max=9999,label=''}={})=>`<span class="nst"><button type="button" data-ns="${id}" data-by="${-by}" aria-label="Less: ${label}">&minus;</button><input class="inp" id="${id}" type="number" inputmode="numeric" min="0" max="${max}" value="${v}" placeholder="${ph}" aria-label="${label}"><button type="button" data-ns="${id}" data-by="${by}" aria-label="More: ${label}">+</button></span>`;
+const bindSteps=m=>m.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{ const e=$('#'+b.dataset.ns), by=+b.dataset.by, was=parseInt(e.value,10)||0; const v=Math.max(0,Math.min(+e.max,by>0?(Math.floor(was/by)+1)*by:(Math.ceil(was/-by)-1)*-by)); e.value=v||!e.placeholder?v:''; e.dispatchEvent(new Event('change')); });   // always lands on a round number
+const daysFor=p=>{ const n=Math.max(1,Math.ceil((+p||1)/DEF.bounty)); return `About ${n} normal day${n>1?'s':''}`; };
+const iconPick=(id,v)=>`<div class="f"><span>Picture</span><div class="pick" id="${id}">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${v===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div></div>`;
+const vPlus=t=>`<button type="button" class="sgood plus" data-open="add"><span class="sit"><i aria-hidden="true">+</i></span><span class="stag">${t}</span></button>`;
+function vWall(forge,k){
+  const sel=k.includes(':')?k.slice(2):'', good=(key,id,n,img,price,o={})=>`<button type="button" class="sgood${o.own?' own':''}" data-open="${key}:${esc(id)}" data-${key==='g'?'g':'id'}="${esc(id)}" ${o.rc?`style="--rc:${o.rc}"`:''} aria-pressed="${sel===id}"><span class="sit"><img alt="" src="${img}"></span><span class="stag"><span class="sn">${esc(n)}</span><b>${o.own||`<img alt="" src="${url(forge?COIN():VCOIN())}">${price}`}</b>${o.left?`<small>${o.left} left</small>`:''}</span></button>`;
+  const all=forge?[...new Set(madeForge().concat(S.stock.keys))].filter(x=>GEAR[x]).sort((a,b)=>forgeOf(a).price-forgeOf(b).price||(a<b?-1:1)).map(x=>good('g',x,gName(x),url(gearIcon(x),66),forgeOf(x).price,{rc:rarOf(x).c,own:S.gear.includes(x)?`${P.He} has it`:''}))
+    :S.shop.map(it=>good('t',it.id,it.name,url(icon(it.icon),66),it.price,{own:soldOut(it)?'Sold out':'',left:soldOut(it)||leftOf(it)===Infinity?0:leftOf(it)}));
+  all.push(vPlus(forge?'Add gear':'Add a treat')); const rows=[]; all.forEach((h,i)=>{ if(i%3===0) rows.push(''); rows[rows.length-1]+=h; });
+  return rows.map(x=>`<div class="sshelf">${x}</div>`).join('');
+}
 function renderVShop(m){
   if (!atlasReady){ m.innerHTML='<p class="hint">Loading…</p>'; readyCbs.push(()=>{ if(ui.role==='vill') renderMain(); }); return; }
-  const cd=ui.chestDraft||(ui.chestDraft={name:'',desc:'',icon:'heart',gold:20,mimic:false,quest:'',taunt:''});
-  const forge=ui.shopRoom==='forge', d=ui.shopDraft, inBag=S.bag.filter(b=>!b.used), sealed=S.letters.filter(l=>!l.open), ld=ui.letDraft||(ui.letDraft={text:'',days:7});
+  const forge=ui.shopRoom==='forge', t=forge?'forge':'vshop', cd=ui.chestDraft||(ui.chestDraft={name:'',desc:'',icon:'heart',gold:20,mimic:false,quest:'',taunt:''}), ld=ui.letDraft||(ui.letDraft={text:'',days:7}), d=ui.shopDraft;
+  let k=secOpen(t); if(k.startsWith('t:')&&!S.shop.some(x=>x.id===k.slice(2))||k.startsWith('g:')&&!GEAR[k.slice(2)]||k==='prize'&&solo()) k=''; (ui.vsec??={})[t]=k;
+  const page=VS_PAGES[t].includes(k), stage=`<div class="stage"><canvas id="shopcv" width="480" height="300" aria-label="${forge?'Your forge':'Your shop'}"></canvas><div class="shopsign"><span>${forge?'The Forge':'Ye Olde Shoppe'}</span></div>
+      <button class="go${forge?' back':''}" id="go-room" aria-label="${forge?'Back to the shop':'Go to the forge'}"><i></i>${forge?'Shop':'Forge'}</button></div>`;
   m.classList.add('split');
-  m.innerHTML=`<div class="stage"><canvas id="shopcv" width="480" height="300" aria-label="${forge?'Your forge':'Your shop'}"></canvas>
-      <div class="shopsign"><span>${forge?'The Forge':'Ye Olde Shoppe'}</span></div>
-      <button class="go${forge?' back':''}" id="go-room" aria-label="${forge?'Back to the shop':'Go to the forge'}"><i></i>${forge?'Shop':'Forge'}</button></div>
-    <div class="below wrap"><div class="stack">${forge?`
-      ${tip('forge')}
-      <div><h3>Give ${P.him} gold</h3><div class="px vpanel"><div class="row2"><input class="inp" id="gift" type="number" min="1" max="999" value="20" aria-label="Gold to give"><button class="btn hex" id="gift-go">Give</button></div><p class="small muted">${P.He} has ${S.gold} gold to spend on gear here.</p></div></div>
-      ${more('fstock',`This week’s gear · ${S.stock.keys.length}`,`<div class="vlist">${S.stock.keys.filter(k=>GEAR[k]).sort(byRarity).map(gearRow).join('')||'<div class="px empty">The racks are bare.</div>'}</div>
-        <button class="btn ghost block" id="reroll">Roll a new stock now</button><p class="small muted">A new stock rolls in by itself every Monday.</p>`)}
-      ${more('fcat','Add gear from the catalog',RARITY.map((R,r)=>{ const ks=Object.keys(GEAR).filter(k=>GEAR[k].r===r&&!inStock(k)).sort(byRarity);
-        return ks.length?`<details class="cat"><summary><i class="rdot" style="background:${R.c}"></i>${R.n} <span class="muted small">(${ks.length})</span></summary><div class="vlist">${ks.map(gearRow).join('')}</div></details>`:''; }).reverse().join(''))}`
-    :`
-      ${tip('vshop')}
-      ${vhome('vshop',`
-        <button type="button" class="btn hex block big" data-open="add">+ Add a treat</button>
-        <div><h3>In your shop</h3><div class="vlist">${S.shop.map(it=>`<div class="vrow"><img alt="" src="${url(icon(it.icon))}"><div class="t"><b>${esc(it.name)}</b><span class="small muted">${it.price} V.coins${soldOut(it)?' · <b class="outt">Sold out</b>':it.qty>0?` · ${leftOf(it)} left`:''}</span></div><button type="button" class="btn ghost" data-qty="${it.id}" aria-label="${soldOut(it)?'Restock':'How many'}: ${esc(it.name)}">${soldOut(it)?'Restock':'Amount'}</button><button class="x" data-del="${it.id}" aria-label="Remove ${esc(it.name)}">X</button></div>`).join('')||'<div class="empty">Empty shelves. Add a treat worth fighting for.</div>'}</div></div>
-        <div class="menu">${vrowBtn('chest',url(boxPic('shut'),40),'Send a treasure chest',S.chests.length?`${S.chests.length} waiting in ${P.his} Bag`:'A surprise. Maybe with teeth.')}
-          ${vrowBtn('letter',url(icon('scroll')),'Seal a letter',sealed.length?`${sealed.length} waiting for ${P.his} streak`:`${P.He} can only open it at a streak you pick`)}
-          ${vrowBtn('maker',url(icon('ring')),'Make an item',curseOut()?`“${esc(curseOut().name)}” is out there`:solo()?'Something nice, made by hand':'Something nice. Or something cursed.')}
-          ${solo()?'':vrowBtn('prize',url(icon('heart')),'Your own prizes',owing().length?`${P.He} owes you ${owing().length}`:S.prizes.length?`${S.prizes.length} on your list`:'What you win when a monster gets away')}
-          ${inBag.length?vrowBtn('bag',url(icon('bag')),`${P.His} Bag`,`${inBag.length} not used yet${inBag.some(b=>b.held)?` · ${inBag.filter(b=>b.held).length} confiscated`:''}`):''}</div>`)}
-      ${vsec('vshop','add','Add a treat',`
-        <form class="px vpanel" id="sf" autocomplete="off">
-          <label class="f">What’s the treat?<input class="inp" id="sf-name" maxlength="${LIM.reward}" placeholder="e.g. Movie night" value="${esc(d.name)}"></label>
-          <label class="f">What does ${P.he} get?<textarea class="inp" id="sf-desc" maxlength="${LIM.desc}" placeholder="e.g. You pick the movie tonight, 2 hours or shorter.">${esc(d.desc)}</textarea></label>
-          <label class="f">Price in V.coins<input class="inp" id="sf-price" type="number" min="1" max="9999" value="${d.price}"><span class="small muted">A normal day earns ${DEF.bounty}, so this takes about ${Math.max(1,Math.ceil((+d.price||1)/DEF.bounty))} day${Math.ceil((+d.price||1)/DEF.bounty)>1?'s':''}.</span></label>
-          <label class="f">How many can ${P.he} buy?<input class="inp" id="sf-qty" type="number" min="0" max="${LIM.qty}" value="${d.qty||0}"><span class="small muted">0 means no limit.</span></label>
-          ${more('sficon',`Icon <img alt="" src="${url(icon(d.icon))}">`,`<div class="pick" id="sf-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${d.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div>`)}
-          <button class="btn hex block" type="submit">Put it in the shop</button></form>`)}
-      ${vsec('vshop','letter','Seal a letter',`
-        <div class="px vpanel"><label class="f">Your letter<textarea class="inp tallbox" id="lt-t" maxlength="${LIM.letter}" placeholder="Something ${P.he}’ll want to reach.">${esc(ld.text)}</textarea></label>
-          <label class="f">Opens at a streak of<select class="inp" id="lt-d">${LETTER_DAYS.map(v=>`<option value="${v}" ${v===+ld.days?'selected':''}>${v} days</option>`).join('')}</select><span class="small muted">${P.He}’s at ${S.streak} now. ${P.He} sees the envelope and the number, never the words.</span></label>
-          <button type="button" class="btn hex block" id="lt-go" ${sealed.length>=LETTER_MAX?'disabled':''}>${sealed.length>=LETTER_MAX?`${LETTER_MAX} sealed letters is plenty`:'Seal it'}</button></div>
-        ${sealed.length?`<div class="vlist">${sealed.map(l=>`<div class="vrow"><div class="t"><b>${l.days} days${l.ready?' · ready to open':''}</b><span class="small muted">${esc(l.text.slice(0,70))}${l.text.length>70?'…':''}</span></div><button class="x" data-lx="${l.id}" aria-label="Take back this letter">X</button></div>`).join('')}</div>`:''}`)}
-      ${vsec('vshop','maker','Make an item',makerSec())}${solo()?'':prizeSec()}
-      ${vsec('vshop','bag',`${P.His} Bag`,`<p class="small muted">Confiscate something and it’s locked until you give it back.${pactOn('bin')?` Destroy it and it’s gone for good, V.coins and all.`:''}</p>
-        <label class="f">Reason (optional)<input class="inp" id="hb-why" maxlength="${LIM.taunt}" placeholder="e.g. Not until the dishes are done"></label>
-        <div class="vlist">${inBag.map(b=>`<div class="vrow${pactOn('bin')?' wrap2':''}"><img alt="" src="${url(icon(b.icon))}"><div class="t"><b>${esc(b.name)}</b>${b.held?`<span class="small muted">Confiscated${b.held!=='1'?`: ${esc(b.held)}`:''}</span>`:''}</div><button class="btn ${b.held?'hex':'ghost'}" data-hold="${b.id}">${b.held?'Give back':'Confiscate'}</button>${pactOn('bin')?`<button class="btn" style="background:var(--bad);color:#fff;box-shadow:none" data-bin="${b.id}">Destroy</button>`:''}</div>`).join('')||'<div class="empty">Nothing in there.</div>'}</div>`)}
-      ${vsec('vshop','chest','Send a treasure chest',`
-        <form class="px vpanel" id="cf" autocomplete="off">
-          <label class="f">Treat inside<input class="inp" id="cf-name" maxlength="${LIM.reward}" placeholder="Leave empty for gold only" value="${esc(cd.name)}"></label>
-          <label class="f">Gold inside<input class="inp" id="cf-gold" type="number" min="0" max="${LIM.coins}" value="${cd.gold}"></label>
-          <label class="switch"><span>Make it a mimic<br><span class="small muted">It bites. ${P.He} has to beat it first</span></span><input type="checkbox" id="cf-mim" ${cd.mimic?'checked':''}></label>
-          ${cd.mimic?`<label class="f">Its surprise quest<input class="inp" id="cf-quest" maxlength="${LIM.quest}" placeholder="e.g. 20 push-ups, right now" value="${esc(cd.quest)}"></label>`:''}
-          ${more('cfx','More options',`<label class="f">What the treat is<textarea class="inp" id="cf-desc" maxlength="${LIM.desc}" placeholder="e.g. One bubble tea, any size.">${esc(cd.desc)}</textarea></label>
-            ${cd.mimic?`<label class="f">What it says when it bites<textarea class="inp" id="cf-taunt" maxlength="${LIM.taunt}" placeholder="You really thought it would be that easy?">${esc(cd.taunt)}</textarea></label>`:''}
-            <div class="f"><span>Icon</span><div class="pick" id="cf-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${cd.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div></div>`)}
-          <button class="btn hex block" type="submit" ${S.chests.length>=CHEST_MAX?'disabled':''}>${S.chests.length>=CHEST_MAX?`${CHEST_MAX} chests is plenty`:'Seal it and send it'}</button></form>
-        ${S.chests.length?`<div><h3>Waiting for ${P.him}</h3><div class="vlist">${S.chests.map(c=>`<div class="vrow"><img alt="" src="${url(boxPic(c.mimic?'mimic':'shut'),40)}"><div class="t"><b>${esc(chestLoot(c))}</b><span class="small muted">${c.mimic?'Mimic: '+esc(c.quest):'No teeth'}</span></div><button class="x" data-cx="${c.id}" aria-label="Take back the chest with ${esc(chestLoot(c))}">X</button></div>`).join('')}</div></div>`:''}`)}`}</div></div>`;
+  m.innerHTML=page?`${stage}<div class="below wrap"><div class="stack">${forge?gearPage():k==='maker'?vsec('vshop','maker','Make an item',makerSec()):k==='prize'?prizeSec():bagPage()}</div></div>`
+    :`<div class="shopv hersv${forge?' forge':''}"><div class="shopsc">${stage}<div class="swall">${tip(t)}<div id="vwall">${vWall(forge,k)}</div></div></div>
+      <div class="scount lawft ordft">${!k?forge?`<div class="btnrow"><button type="button" class="btn ghost" data-open="swap">Swap the stock</button><button type="button" class="btn hex" data-open="gold">Give ${P.him} gold</button></div>`:counterRow()
+        :forge?forgeCard(k):k==='add'?treatCard(null):k==='chest'?chestCard(cd):k==='letter'?letterCard(ld):treatCard(S.shop.find(x=>x.id===k.slice(2)))}</div></div>`;
   const cv=$('#shopcv'); shopCtx=hiCanvas(cv); shopCtx.imageSmoothingEnabled=true; shopT0=performance.now();
   const lp=now=>{ if(!shopCtx) return; drawShop(now); shopRaf=requestAnimationFrame(lp); }; shopRaf=requestAnimationFrame(lp);
-  $('#go-room').onclick=()=>{ if(!forge) sync(); ui.shopRoom=forge?'shop':'forge'; renderMain(); };
-  bindTip(m); if (forge) bindSecs(m,'forge');
-  if (forge){
-    const restock=(msg,fn)=>()=>{ const open=[...m.querySelectorAll('details.cat')].map(d=>d.open);   // catalog sections stay open across the re-render
-      fn(); save(); const sc=m.querySelector('.below').scrollTop; rerender(); $('#main .below').scrollTop=sc; $('#main').querySelectorAll('details.cat').forEach((d,i)=>d.open=open[i]||false); toast(msg); };
-    m.querySelectorAll('[data-gr]').forEach(el=>el.onclick=()=>{ const k=el.dataset.gr, on=inStock(k), n=gName(k), def=GEAR[k].price;
-      const o=sheet(`<img alt="" src="${url(gearIcon(k))}"><h3>${esc(n)}</h3><span>${rtag(k)} <span class="small">${slotName(GEAR[k].slot)}</span></span><p class="small" style="color:#3f7a2a">${boonText(GEAR[k].boon).split(' · ').join('<br>')}</p>${S.gear.includes(k)?`<p class="small">${P.He} already owns it.</p>`:''}
-        <label class="f">Price in gold<input class="inp" id="gr-p" type="number" min="0" max="9999" value="${forgeOf(k).price}"><span class="small">Normally ${def}. ${P.He} has ${S.gold}.</span></label>
-        <div class="btnrow"><button class="btn ghost" id="gr-t">${on?'Take it off the rack':'Put it on the rack'}</button><button class="btn" id="gr-x">Done</button></div>`,n,'detail'); if(!o) return;
-      const price=()=>{ const v=Math.max(0,Math.min(9999,parseInt($('#gr-p').value,10)||0)); if(v!==forgeOf(k).price){ S.forge[k]={price:v}; save(); return true; } return false; };
-      $('#gr-x').onclick=()=>{ const ch=price(); o.remove(); if(ch) restock(`${n}: ${forgeOf(k).price} gold.`,()=>{})(); };
-      $('#gr-t').onclick=()=>{ price(); o.remove(); restock(on?`${n} is off the rack.`:`${n} is on the rack.`,()=>{ S.stock.keys=on?S.stock.keys.filter(x=>x!==k):S.stock.keys.concat(k); })(); }; });
-    $('#reroll').onclick=restock('A fresh stock rolled in.',rollForge);
-    $('#gift-go').onclick=()=>{ const n=Math.max(1,Math.min(999,parseInt($('#gift').value,10)||0)); S.gold+=n; save(); renderHud(); rerender(); toast(`You gave ${P.him} ${n} gold. How generous.`); };
-    return;
+  // everything typed so far survives a redraw
+  const val=(q,o,key)=>{ const e=$(q); if(e) o[key]=e.type==='checkbox'?e.checked:e.value; };
+  const sync=()=>{ mkSync(); val('#lt-t',ld,'text'); val('#lt-d',ld,'days'); if($('#sf')) ['name','price','qty','desc'].forEach(x=>val('#sf-'+x,d,x)); ['name','gold','desc','quest','taunt'].forEach(x=>val('#cf-'+x,cd,x)); val('#cf-mim',cd,'mimic'); };
+  const open=v=>{ sync(); const was=secOpen(t); ui.vsec[t]=v; rerender(); if(VS_PAGES[t].includes(v)||VS_PAGES[t].includes(was)){ const b=$('#main .below,#main .shopsc'); if(b) b.scrollTop=0; } const ft=$('#main .ordft'); if(ft) ft.scrollTop=0; showPicked(); };
+  const showPicked=()=>{ const e=$('.sgood[aria-pressed="true"]'); if(e) e.scrollIntoView({block:'nearest'}); }, wall=()=>{ const w=$('#vwall'); if(w) w.innerHTML=vWall(forge,secOpen(t)); };
+  bindTip(m); bindSecs(m,t,sync); bindSteps(m); if ($('#vwall')) $('#vwall').onclick=e=>{ const b=e.target.closest('[data-open]'); if(b) open(b.dataset.open===k?'':b.dataset.open); };
+  m.querySelectorAll('[data-open]').forEach(b=>{ b.onclick=b.closest('#vwall')?null:()=>open(b.dataset.open); });
+  $('#go-room').onclick=()=>{ sync(); ui.vsec={}; ui.shopRoom=forge?'shop':'forge'; renderMain(); };
+  if (forge) return bindForge(m,k,open,wall);
+  if (k==='add'){
+    $('#sf-price').onchange=()=>{ $('#sf-days').textContent=daysFor($('#sf-price').value); };
+    $('#sf-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ sync(); d.icon=b.dataset.k; rerender(); });
+    $('#sf').onsubmit=e=>{ e.preventDefault(); sync(); const name=d.name.trim(); if(!name){ toast('Name the treat first.'); return; }
+      S.shop.push({id:nid(),name,desc:d.desc.trim(),price:clampN(parseInt(d.price,10)||1,1,LIM.price),qty:clampN(parseInt(d.qty,10)||0,0,LIM.qty),icon:d.icon}); save(); ui.shopDraft={name:'',price:40,qty:'',icon:'heart',desc:''}; ui.vsec={}; rerender(); toast('Added to the shop.');
+      const p=$('.sgood.plus'); if(p) p.scrollIntoView({block:'nearest'}); };
+  } else if (k.startsWith('t:')){
+    const id=k.slice(2), get=()=>S.shop.find(x=>x.id===id), set=(q,fn)=>{ $(q).onchange=e=>{ const it=get(); if(!it) return rerender(); fn(it,e.target); save(); wall(); }; };   // his copy may have changed it meanwhile
+    set('#te-price',(it,e)=>{ it.price=clampN(parseInt(e.value,10)||1,1,LIM.price); e.value=it.price; $('#te-days').textContent=daysFor(it.price); });
+    set('#te-qty',(it,e)=>{ const n=clampN(parseInt(e.value,10)||0,0,LIM.qty); it.qty=n?n+(S.sold[id]||0):0; e.value=n||''; $('#te-left').textContent=qtyNote(it); });
+    set('#te-name',(it,e)=>{ const v=clip(e.value.trim(),LIM.reward); if(v) it.name=v; e.value=it.name; $('#te-h').textContent=it.name; }); set('#te-desc',(it,e)=>{ it.desc=clip(e.value.trim(),LIM.desc); $('#te-d').textContent=it.desc||NO_DESC(); });
+    $('#te-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const it=get(); if(!it) return rerender(); it.icon=b.dataset.k; save(); wall(); $('#te-pick').querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b)); });
+    $('#te-del').onclick=()=>{ const it=get(); S.shop=S.shop.filter(x=>x.id!==id); ui.vsec={}; save(); rerender(); toast(it?`“${it.name}” is off the shelf.`:'Gone.'); };
+  } else if (k==='chest'){
+    $('#cf-mim').onchange=()=>{ sync(); rerender(); $('#cf-mim').focus({preventScroll:true}); };
+    $('#cf-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ sync(); cd.icon=b.dataset.k; rerender(); });
+    $('#cf').onsubmit=e=>{ e.preventDefault(); sync(); if(S.chests.length>=CHEST_MAX) return; const name=cd.name.trim(), gold=clampN(parseInt(cd.gold,10)||0,0,LIM.coins), quest=cd.quest.trim();
+      if (!name&&!gold){ toast('Put something in it first. You’re cruel, not cheap.'); return; } if (cd.mimic&&!quest){ toast('Give the mimic a quest first.'); return; }
+      S.chests.push({id:nid(), name, desc:cd.desc.trim(), icon:cd.icon, gold, mimic:cd.mimic, quest:cd.mimic?quest:'', taunt:cd.mimic?cd.taunt.trim():''});
+      tellHero({ic:'chest', h:'A chest!', t:'Something is waiting in your Bag. Go on. Open it.'});
+      if(!cd.mimic) soft(); ui.chestDraft=null; ui.vsec={}; save(); rerender(); toast(`Sent. It’s in ${P.his} Bag.`); };
+    m.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{ sync(); S.chests=S.chests.filter(c=>c.id!==b.dataset.cx); save(); rerender(); toast('Taken back.'); });
+  } else if (k==='letter'){
+    $('#lt-go').onclick=()=>{ sync(); const x=ld.text.trim(); if(!x){ toast('An empty letter? Cruel, even for you.'); return; } if(+ld.days<=S.streak){ toast(`${P.He}’s already past that. Pick a longer streak.`); return; }
+      S.letters.push({id:nid(),days:+ld.days,text:clip(x,LIM.letter)}); S.letters=S.letters.filter(l=>!l.open).concat(S.letters.filter(l=>l.open).slice(-12)); tellHero({ic:'scroll',h:'A sealed letter',t:`It’s in your Bag. It opens at a ${ld.days}-day streak, and not one day sooner.`}); soft(); sfx('seal'); ui.letDraft=null; ui.vsec={}; save(); rerender(); toast('Sealed.'); };
+    m.querySelectorAll('[data-lx]').forEach(b=>b.onclick=()=>{ sync(); S.letters=S.letters.filter(l=>l.id!==b.dataset.lx); save(); rerender(); toast('Burned. The letter, not the bridge.'); });
+  } else if (k==='maker') bindMaker(m,sync); else if (k==='prize') bindPrize(m,sync);
+  else if (k==='bag'){
+    m.querySelectorAll('[data-hold]').forEach(b=>b.onclick=()=>{ const it=S.bag.find(x=>x.id===b.dataset.hold), w=$('#hb-why').value.trim(); if(!it) return; if(it.held){ delete it.held; tellHero({t:`You can have “${it.name}” back. For now.`}); } else { it.held=clip(w,LIM.taunt)||'1'; tellHero({t:`“${it.name}” is mine until further notice.${w?' '+w:''}`}); } save(); rerender(); toast(it.held?'Confiscated.':'Given back.'); });
+    m.querySelectorAll('[data-bin]').forEach(b=>b.onclick=()=>{ const it=S.bag.find(x=>x.id===b.dataset.bin); if(!it||!pactOn('bin')||it.used) return; if(!confirm(`Destroy “${it.name}” for good? ${P.He} won’t get the V.coins back.`)) return;
+      S.bag=S.bag.filter(x=>x!==it); tellHero({t:`“${it.name}”? What “${it.name}”? I see only ash.`}); save(); renderTabs(); rerender(); toast('Destroyed.'); });
   }
-  $('#lt-go').onclick=()=>{ sync(); const t=ld.text.trim(); if(!t){ toast('An empty letter? Cruel, even for you.'); return; } if(+ld.days<=S.streak){ toast(`${P.He}’s already past that. Pick a longer streak.`); return; }
-    S.letters.push({id:nid(),days:+ld.days,text:clip(t,LIM.letter)}); S.letters=S.letters.filter(l=>!l.open).concat(S.letters.filter(l=>l.open).slice(-12)); tellHero({ic:'scroll',h:'A sealed letter',t:`It’s in your Bag. It opens at a ${ld.days}-day streak, and not one day sooner.`}); soft(); sfx('seal'); ui.letDraft=null; ui.vsec={}; save(); rerender(); toast('Sealed.'); };
-  m.querySelectorAll('[data-lx]').forEach(b=>b.onclick=()=>{ sync(); S.letters=S.letters.filter(l=>l.id!==b.dataset.lx); save(); rerender(); toast('Burned. The letter, not the bridge.'); });
-  m.querySelectorAll('[data-hold]').forEach(b=>b.onclick=()=>{ const it=S.bag.find(x=>x.id===b.dataset.hold), w=$('#hb-why').value.trim(); if(!it) return; if(it.held){ delete it.held; tellHero({t:`You can have “${it.name}” back. For now.`}); } else { it.held=clip(w,LIM.taunt)||'1'; tellHero({t:`“${it.name}” is mine until further notice.${w?' '+w:''}`}); } save(); rerender(); toast(it.held?'Confiscated.':'Given back.'); });
-  m.querySelectorAll('[data-bin]').forEach(b=>b.onclick=()=>{ const it=S.bag.find(x=>x.id===b.dataset.bin); if(!it||!pactOn('bin')||it.used) return; if(!confirm(`Destroy “${it.name}” for good? ${P.He} won’t get the V.coins back.`)) return;
-    S.bag=S.bag.filter(x=>x!==it); tellHero({t:`“${it.name}”? What “${it.name}”? I see only ash.`}); save(); renderTabs(); rerender(); toast('Destroyed.'); });
-  function sync(){ mkSync(); ld.text=$('#lt-t').value; ld.days=$('#lt-d').value; d.name=$('#sf-name').value; d.price=$('#sf-price').value; d.qty=$('#sf-qty').value; d.desc=$('#sf-desc').value;
-    cd.name=$('#cf-name').value; cd.gold=$('#cf-gold').value; cd.desc=$('#cf-desc').value; cd.mimic=$('#cf-mim').checked; if($('#cf-quest')) cd.quest=$('#cf-quest').value; if($('#cf-taunt')) cd.taunt=$('#cf-taunt').value; }
-  $('#cf-mim').onchange=()=>{ sync(); rerender(); };
-  $('#cf-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ sync(); cd.icon=b.dataset.k; rerender(); });
-  $('#cf').onsubmit=e=>{ e.preventDefault(); sync(); const name=cd.name.trim(), gold=clampN(parseInt(cd.gold,10)||0,0,LIM.coins), quest=cd.quest.trim();
-    if (!name&&!gold){ toast('Put something in it first. You’re cruel, not cheap.'); return; } if (cd.mimic&&!quest){ toast('Give the mimic a quest first.'); return; }
-    S.chests.push({id:nid(), name, desc:cd.desc.trim(), icon:cd.icon, gold, mimic:cd.mimic, quest:cd.mimic?quest:'', taunt:cd.mimic?cd.taunt.trim():''});
-    tellHero({ic:'chest', h:'A chest!', t:'Something is waiting in your Bag. Go on. Open it.'});
-    if(!cd.mimic) soft(); ui.chestDraft=null; ui.vsec={}; save(); rerender(); toast(`Sent. It’s in ${P.his} Bag.`); };
-  m.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{ sync(); S.chests=S.chests.filter(c=>c.id!==b.dataset.cx); save(); rerender(); toast('Taken back.'); });
-  bindSecs(m,'vshop',sync); bindMaker(m,sync); bindPrize(m,sync); $('#sf-price').onchange=()=>{ sync(); rerender(); };
-  $('#sf-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ sync(); d.icon=b.dataset.k; rerender(); });
-  $('#sf').onsubmit=e=>{ e.preventDefault(); sync(); const name=d.name.trim(); if(!name){ toast('Name the reward first.'); return; } S.shop.push({id:nid(),name,desc:d.desc.trim(),price:clampN(parseInt(d.price,10)||1,1,LIM.price),qty:clampN(parseInt(d.qty,10)||0,0,LIM.qty),icon:d.icon}); save(); ui.shopDraft={name:'',price:40,qty:0,icon:'heart',desc:''}; ui.vsec={}; rerender(); toast('Added to the shop.'); };
-  m.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>showQty(b.dataset.qty));
-  m.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ S.shop=S.shop.filter(x=>x.id!==b.dataset.del); save(); rerender(); });
+}
+// what sits on her counter: the things that aren't for sale. A number = something is still waiting
+function counterRow(){
+  const it=(id,pic,l,n,what)=>`<button type="button" data-open="${id}" aria-label="${l}${n?`, ${n} ${what}`:''}"><img alt="" src="${pic}">${l}${n?`<em>${n}</em>`:''}</button>`;
+  return `<div class="its">${it('chest',url(boxPic('shut'),46),'Chest',S.chests.length,'not opened yet')}${it('letter',url(icon('scroll'),46),'Letter',0)}${it('maker',url(icon('ring'),46),'Make',0)}${solo()?'':it('prize',url(icon('heart'),46),'Prizes',owing().length,'owed to you')}${it('bag',url(icon('bag'),46),`${P.His} Bag`,0)}</div>`;
+}
+const NO_DESC=()=>`No description yet. ${P.He} only sees the name.`, qtyNote=it=>soldOut(it)?'Sold out. Add some to restock.':it.qty>0?'Left on the shelf':'As often as '+P.he+' likes';
+// one treat: a new one (it=null, a form with a draft) or one on the shelf (every change counts at once)
+function treatCard(it){
+  const d=ui.shopDraft, n=!it, id=x=>(n?'sf-':'te-')+x, v=it||d, words=`<label class="f">What does ${P.he} get?<textarea class="inp" id="${id('desc')}" maxlength="${LIM.desc}" placeholder="e.g. You pick the movie tonight, 2 hours or shorter.">${esc(v.desc||'')}</textarea></label>${iconPick(id('pick'),v.icon)}`;
+  const name=`<input class="inp" id="${id('name')}" maxlength="${LIM.reward}" placeholder="e.g. Movie night" value="${esc(v.name)}" aria-label="What’s the treat?">`;
+  const rows=`<div class="ln"><span>Price in V.coins<small id="${id('days')}">${daysFor(v.price)}</small></span>${nStep(id('price'),v.price,5,{max:LIM.price,label:'price in V.coins'})}</div>
+    <div class="ln"><span>How many ${P.he} can buy${n?'':`<small id="te-left">${qtyNote(it)}</small>`}</span>${nStep(id('qty'),n?+d.qty||'':it.qty>0?leftOf(it):'',1,{ph:'No limit',max:LIM.qty,label:'how many'})}</div>`;
+  return n?`<form class="lcard" id="sf" autocomplete="off">${ordX}<h2>A new treat</h2>${name}${rows}${more('sfmore','Description and picture',words)}<button class="btn hex block" type="submit">Put it in the shop</button></form>`
+    :`<div class="lcard">${ordX}<h2 id="te-h">${esc(it.name)}</h2><p id="te-d">${esc(it.desc||NO_DESC())}</p>${rows}${more('sfmore','Name, description and picture',`<label class="f">Name${name}</label>${words}`)}<div class="btnrow"><button type="button" class="btn ghost" id="te-del">Take it down</button><button type="button" class="btn" data-open="">Done</button></div></div>`;
+}
+function chestCard(cd){
+  const full=S.chests.length>=CHEST_MAX;
+  return `<form class="lcard" id="cf" autocomplete="off">${ordX}<h2>A chest for ${P.him}</h2><input class="inp" id="cf-name" maxlength="${LIM.reward}" placeholder="A treat inside, or leave it empty" value="${esc(cd.name)}" aria-label="Treat inside">
+    <div class="ln"><span>Gold inside</span>${nStep('cf-gold',cd.gold,5,{max:LIM.coins,label:'gold inside'})}</div>
+    <label class="switch"><span>It’s a mimic<br><span class="small muted">It bites. ${P.He} has to beat it first.</span></span><input type="checkbox" id="cf-mim" ${cd.mimic?'checked':''}></label>
+    ${cd.mimic?`<input class="inp" id="cf-quest" maxlength="${LIM.quest}" placeholder="Its quest, e.g. 20 push-ups, right now" value="${esc(cd.quest)}" aria-label="Its surprise quest">`:''}
+    ${more('cfx','More options',`<label class="f">What the treat is<textarea class="inp" id="cf-desc" maxlength="${LIM.desc}" placeholder="e.g. One bubble tea, any size.">${esc(cd.desc)}</textarea></label>${cd.mimic?`<label class="f">What it says when it bites<textarea class="inp" id="cf-taunt" maxlength="${LIM.taunt}" placeholder="You really thought it would be that easy?">${esc(cd.taunt)}</textarea></label>`:''}${iconPick('cf-pick',cd.icon)}`)}
+    <button class="btn hex block" type="submit" ${full?'disabled':''}>${full?`${CHEST_MAX} chests is plenty`:'Seal it and send it'}</button>
+    ${S.chests.length?`<h3>Waiting for ${P.him}</h3><div class="vlist">${S.chests.map(c=>`<div class="vrow"><img alt="" src="${url(boxPic(c.mimic?'mimic':'shut'),40)}"><div class="t"><b>${esc(chestLoot(c))}</b><span class="small muted">${c.mimic?'Mimic: '+esc(c.quest):'No teeth'}</span></div><button type="button" class="x" data-cx="${c.id}" aria-label="Take back the chest with ${esc(chestLoot(c))}">X</button></div>`).join('')}</div>`:''}</form>`;
+}
+function letterCard(ld){
+  const sealed=S.letters.filter(l=>!l.open), full=sealed.length>=LETTER_MAX;
+  return `<div class="lcard">${ordX}<h2>A sealed letter</h2><p>${P.He} sees the envelope, never the words, until ${P.he} gets there.</p><textarea class="inp tallbox" id="lt-t" maxlength="${LIM.letter}" placeholder="Something ${P.he}’ll want to reach." aria-label="Your letter">${esc(ld.text)}</textarea>
+    <div class="ln"><span>Opens at a streak of<small>${P.He}’s at ${S.streak} now</small></span><select class="inp" id="lt-d" aria-label="Opens at a streak of">${LETTER_DAYS.map(v=>`<option value="${v}" ${v===+ld.days?'selected':''}>${v} days</option>`).join('')}</select></div>
+    <button type="button" class="btn hex block" id="lt-go" ${full?'disabled':''}>${full?`${LETTER_MAX} sealed letters is plenty`:'Seal it'}</button>
+    ${sealed.length?`<h3>Waiting for ${P.his} streak</h3><div class="vlist">${sealed.map(l=>`<div class="vrow"><div class="t"><b>${l.days} days${l.ready?' · ready to open':''}</b><span class="small muted">${esc(l.text.slice(0,70))}${l.text.length>70?'…':''}</span></div><button type="button" class="x" data-lx="${l.id}" aria-label="Take back this letter">X</button></div>`).join('')}</div>`:''}</div>`;
+}
+const bagPage=()=>{ const inBag=S.bag.filter(b=>!b.used); return vsec('vshop','bag',`${P.His} Bag`,`<p class="small muted">Confiscate something and it’s locked until you give it back.${pactOn('bin')?` Destroy it and it’s gone for good, V.coins and all.`:''}</p>
+  ${inBag.length?`<label class="f">Reason (optional)<input class="inp" id="hb-why" maxlength="${LIM.taunt}" placeholder="e.g. Not until the dishes are done"></label>`:''}
+  <div class="vlist">${inBag.map(b=>`<div class="vrow${pactOn('bin')?' wrap2':''}"><img alt="" src="${url(icon(b.icon))}"><div class="t"><b>${esc(b.name)}</b>${b.held?`<span class="small muted">Confiscated${b.held!=='1'?`: ${esc(b.held)}`:''}</span>`:''}</div><button class="btn ${b.held?'hex':'ghost'}" data-hold="${b.id}">${b.held?'Give back':'Confiscate'}</button>${pactOn('bin')?`<button class="btn" style="background:var(--bad);color:#fff;box-shadow:none" data-bin="${b.id}">Destroy</button>`:''}</div>`).join('')||`<div class="empty">Nothing in there. Treats ${P.he} buys show up here.</div>`}</div>`); };
+const gearPage=()=>vsec('forge','add','Add gear',RARITY.map((R,r)=>{ const ks=Object.keys(GEAR).filter(k=>!itemOf(k)&&GEAR[k].r===r&&!inStock(k)).sort(byRarity);
+  return ks.length?`<details class="cat"><summary><i class="rdot" style="background:${R.c}"></i>${R.n} <span class="muted small">(${ks.length})</span></summary><div class="vlist">${ks.map(gearRow).join('')}</div></details>`:''; }).reverse().join(''));
+function forgeCard(k){
+  if (k==='gold') return `<div class="lcard">${ordX}<h2>Give ${P.him} gold</h2><p>${P.He} has ${S.gold} to spend on gear here.</p><div class="ln"><span>How much</span>${nStep('gift',20,5,{max:999,label:'gold to give'})}</div><button type="button" class="btn hex block" id="gift-go">Give it</button></div>`;
+  if (k==='swap') return `<div class="lcard">${ordX}<h2>Swap the whole stock?</h2><p>Everything on the hooks is replaced, also what you picked yourself. New gear comes by itself every Monday.</p><div class="btnrow"><button type="button" class="btn ghost" data-open="">Keep it</button><button type="button" class="btn hex" id="reroll">Swap it</button></div></div>`;
+  const g=k.slice(2), x=GEAR[g], own=S.gear.includes(g), made=itemOf(g);
+  return `<div class="lcard">${ordX}<h2>${esc(gName(g))}</h2><p>${rarOf(g).n} · ${slotName(x.slot)} · ${boonShort(x.boon)}${own?`. ${P.He} already owns it.`:''}</p>
+    <div class="ln"><span>Price in gold<small>Normally ${x.price}. ${P.He} has ${S.gold}.</small></span>${nStep('gr-p',forgeOf(g).price,5,{max:9999,label:'price in gold'})}</div>${made?'<p style="margin:0">You made this one. To take it back, open Make in your shop.</p>':''}
+    <div class="btnrow">${made?'':`<button type="button" class="btn ${inStock(g)?'ghost':'hex'}" id="gr-t">${inStock(g)?'Take it off':'Hang it up'}</button>`}<button type="button" class="btn${inStock(g)||made?'':' ghost'}" data-open="">Done</button></div></div>`;
+}
+function bindForge(m,k,open,wall){
+  m.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>open('g:'+b.dataset.gr));
+  if ($('#gift-go')) $('#gift-go').onclick=()=>{ const n=Math.max(1,Math.min(999,parseInt($('#gift').value,10)||0)); S.gold+=n; ui.vsec={}; save(); renderHud(); rerender(); toast(`You gave ${P.him} ${n} gold. How generous.`); };
+  if ($('#reroll')) $('#reroll').onclick=()=>{ rollForge(); ui.vsec={}; save(); rerender(); toast('A fresh stock rolled in.'); };
+  if (!$('#gr-p')) return; const g=k.slice(2);
+  $('#gr-p').onchange=e=>{ const v=clampN(parseInt(e.target.value,10)||0,0,9999); e.target.value=v; if(v!==forgeOf(g).price){ S.forge[g]={price:v}; save(); wall(); } };
+  if ($('#gr-t')) $('#gr-t').onclick=()=>{ $('#gr-p').onchange({target:$('#gr-p')}); const on=inStock(g); S.stock.keys=on?S.stock.keys.filter(x=>x!==g):S.stock.keys.concat(g); ui.vsec={}; save(); rerender(); toast(on?`${gName(g)} is off the hooks.`:`${gName(g)} is on the hooks.`); };
 }
 // her raven's scouting reports: one per finished day, newest first (S.reports keeps 30)
 const OUTCOME={slain:'Slain', fled:'It fled', rest:'Rest day'};
