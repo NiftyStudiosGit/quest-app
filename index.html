@@ -968,6 +968,17 @@ main .lea h3{color:#ffe9b0;margin:22px 2px 11px}.envs{display:grid;grid-template
 .lcard{position:relative;background:#fffaf5;color:#3a1230;border-radius:18px;box-shadow:0 0 0 3px var(--ol);padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}main .lcard h2{margin:0;padding-right:38px;font-size:var(--t2)}.lcard p{margin:-7px 0 0;padding-right:24px;font:600 15px/1.32 var(--f-body);color:#7a4a66}.lx{position:absolute;right:4px;top:3px;width:44px;height:44px;border:0;background:none;cursor:pointer;font:400 27px/1 var(--f-body);color:#80496a}.lcard .btnrow,.lcard .seg{margin:0}.lcard input[type=range]{width:100%}
 .stp{display:flex;gap:11px;align-items:stretch}.stp [data-st]{flex:none;width:44px;border:0;cursor:pointer;border-radius:12px;background:#fff;color:#3a1230;font:400 24px/1 var(--f-display);box-shadow:0 0 0 3px var(--ol),inset 0 -4px 0 #ecc6d2}.stp [data-st][disabled]{opacity:.4;cursor:default}.stp .inp{flex:1;min-width:0;text-align:center;text-align-last:center;font:400 17px/1.2 var(--f-display);padding-inline:6px 22px}.stp .btn{flex:none;padding-inline:13px}
 .bigtext .lw p{font-size:20px}.bigtext .bl{font-size:19px}.bigtext .lcard p{font-size:18px}@media (max-width:374px){.lawsc{padding-inline:14px}.stp{gap:8px}.stp [data-st]{width:38px}}
+/* her Mobs page: orders on a sheet, a tab for each day, one card below */
+.ordv{--ol:#2b1024;flex:1;min-height:0;display:flex;flex-direction:column;background:#4a1a45;overflow:hidden}
+.tapm{position:absolute;left:50%;top:calc(100% - 3px);transform:translateX(-50%);white-space:nowrap;pointer-events:auto;border:0;cursor:pointer;background:#fffaf5;color:#3a1230;border-radius:11px;box-shadow:0 0 0 3px #2b1024,inset 0 -3px 0 #ecc6d2;padding:6px 12px 8px;font:400 15px/1.1 var(--f-display)}.tapm::before{content:"";position:absolute;inset:-4px 0 -10px}
+.dys{flex:none;display:flex;gap:7px;padding:13px 14px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative;z-index:1;overscroll-behavior-x:contain}.dys::-webkit-scrollbar{display:none}
+.dys button{flex:none;width:57px;position:relative;border:0;cursor:pointer;text-align:center;background:#8d4a80;color:#ffe3f0;border-radius:11px 11px 0 0;box-shadow:0 0 0 3px var(--ol);padding:8px 0 13px;font:400 17px/1.15 var(--f-display)}.dys small{display:block;font:700 14px/1.15 var(--f-body)}.dys button[aria-selected="true"]{background:#fff4ec;color:#8f1c4d;margin-top:-4px;padding:10px 0 15px}.dys i{position:absolute;right:2px;top:2px;width:8px;height:8px;border-radius:50%;background:#ffc83d;box-shadow:0 0 0 2px var(--ol)}
+.ord{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:-7px 12px 0;background:#fff4ec;color:#3a1230;box-shadow:0 0 0 3px var(--ol);border-radius:5px 5px 0 0;padding:15px 16px 14px;position:relative;z-index:2}main .ord h1{margin:0;font:400 22px/1.15 var(--f-display);color:#8f1c4d}.ord .sb{margin:2px 0 8px;font:600 15px/1.35 var(--f-body);color:#80496a}.ord .sb.none{border-top:2px dashed #efc3cf;padding:14px 0;margin:0;text-align:center}.ord .vtip{width:100%;margin:0 0 12px}
+.q{display:flex;gap:11px;align-items:center;width:100%;min-height:54px;padding:9px 0;border:0;border-top:2px dashed #efc3cf;background:none;color:#3a1230;text-align:left;cursor:pointer}.q .t{flex:1;min-width:0}.q .t b{display:block;font:700 17px/1.3 var(--f-body);overflow-wrap:anywhere}.q small{display:block;font:600 15px/1.25 var(--f-body);color:#80496a}.q.dn .t b{text-decoration:line-through;color:#80607a}.q .tstamp{font-size:16px;padding:4px 7px;font-style:normal}.q[aria-pressed="true"]{background:#ffe7a8;box-shadow:-16px 0 0 #ffe7a8,16px 0 0 #ffe7a8}
+.swd{display:inline-flex;justify-content:center;flex:none}.swd img{width:25px;height:25px;object-fit:contain;margin:0 -5px}.q .swd{width:47px}.sizes .swd{display:flex;height:27px;margin-bottom:1px}
+.slip{margin:8px 0 0;background:#ffe9b8;border-radius:10px;box-shadow:0 0 0 2.5px var(--ol);padding:7px 6px 7px 12px;font:600 15px/1.35 var(--f-body);display:flex;gap:2px;align-items:center}.slip span{flex:1;min-width:0;overflow-wrap:anywhere}.slip button{flex:none;border:0;background:none;cursor:pointer;min-height:42px;padding:0 7px;font:400 16px/1.1 var(--f-display);color:#a01f55}
+.ordft{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}.ordft>.btn.big{margin:0}.ids{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}.ids::-webkit-scrollbar{display:none}.ids .idea{flex:none;white-space:nowrap;margin:0}.sendrow{display:flex;gap:11px;align-items:stretch}.sendrow .inp{flex:1;min-width:0}.sendrow .btn{flex:none;padding-inline:20px}.ordft .sizes{margin:0}.ordft .sizes button{padding-block:6px 7px}.ordft .sizes button span{display:none}.lcard details.more{margin:0}
+@media (max-height:900px){.ordv.add .ord{display:none}.ordv.add .ordft{flex:1 1 auto;z-index:0}.ordv.add .dys button{padding-bottom:9px}.ordv.add .sendrow{position:sticky;bottom:-12px;z-index:2;background:#fffaf5;margin:-4px -4px;padding:4px 4px 6px}}@media (max-height:800px) and (min-width:460px){.ordv.add .sizes button{flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-block:4px 6px}.ordv.add .sizes .swd{margin:0}}@media (max-height:700px){.ordv.open .dys{display:none}.ordv.open .ord{margin-top:12px;padding-top:9px}}.bigtext .q .t b{font-size:20px}.bigtext .q small,.bigtext .ord .sb{font-size:18px}
 
 </style>
 
@@ -2272,7 +2283,7 @@ function tick(){
 
 let ui={gy:0, dec:null, role:'hero', heroTab:'idle', villTab:'lair', spellSel:'ambush', resetArm:false, justCleared:false, freshQuest:null,
   shopRoom:'shop', arrive:false, gearSel:null, slotSel:null, eqFx:0, talSel:'bounty',
-  planDate:null, pdraft:{name:'',dmg:10,taunt:'',repeat:'once'},
+  planDate:null,
   draft:{name:'',dmg:10,repeat:'once',days:[],taunt:''}, shopDraft:{name:'',price:40,qty:0,icon:'heart',desc:''}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
@@ -2322,7 +2333,7 @@ function renderTabs(){
   const cur=hero?(ui.heroTab==='inn'?'idle':ME_TABS.some(([k])=>k===ui.heroTab)?'me':ui.heroTab):ui.villTab, unused=bagNew()+talPoints(), deliver=S.bag.filter(b=>b.used&&!b.delivered).length+(S.req&&!S.req.no?1:0)+(S.rev&&!S.rev.no?1:0)+(endBy()==='hero'&&!S.endProp.no?1:0)+proofsWaiting().length+(S.sick&&!S.sick.note?1:0)+(claimNow()?1:0)+(S.beg&&S.curse?1:0);
   n.innerHTML=tabs.map(([id,label,src])=>{ const c=id==='me'?unused:id==='lair'?deliver:id==='shop'&&cur!=='shop'?newTreats().length:0;
     return `<button role="tab" data-t="${id}" aria-selected="${cur===id}"><img alt="" src="${src}">${label}${c?`<span class="badge">${c}</span>`:''}</button>`; }).join('');
-  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const t=b.dataset.t; if(t==='shop'||t==='vshop'){ ui.shopRoom='shop'; leaveShop(); ui.shopNote=null; } if(t==='mobs') ui.mobRoom='field'; if(t==='lair') ui.lairRoom='lair'; if(!hero) ui.vsec={}; ui.qUp=ui.lUp=false; ui.pq=null; ui.journal=ui.jrWeek=null; ui.slotSel=ui.gearSel=null; if(hero) ui.heroTab=t==='me'?(ME_TABS.some(([k])=>k===ui.meTab)?ui.meTab:'hero'):t; else ui.villTab=t; render(); $('#main').scrollTop=0; });
+  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const t=b.dataset.t; if(t==='shop'||t==='vshop'){ ui.shopRoom='shop'; leaveShop(); ui.shopNote=null; } if(t==='mobs'){ ui.mobRoom='field'; ui.planDate=null; ui.dysX=0; } if(t==='lair') ui.lairRoom='lair'; if(!hero) ui.vsec={}; ui.qUp=ui.lUp=false; ui.pq=null; ui.journal=ui.jrWeek=null; ui.slotSel=ui.gearSel=null; if(hero) ui.heroTab=t==='me'?(ME_TABS.some(([k])=>k===ui.meTab)?ui.meTab:'hero'):t; else ui.villTab=t; render(); $('#main').scrollTop=0; });
 }
 // "Me": his gear, Bag and talents share one button in the bar and swap with these
 const ME_TABS=[['hero','Gear'],['bag','Bag'],['talents','Talents']];
@@ -2338,7 +2349,7 @@ function renderMain(){
   else ({mobs:renderVMobs,vshop:renderVShop,lair:renderLair,spells:renderSpells,rules:renderVRules})[ui.villTab](m);
 }
 // re-render the current tab but keep the scroll position of the part below the main screen
-function rerender(){ const b=$('#main .below,#main .lawsc'), sc=b?b.scrollTop:$('#main').scrollTop; renderMain(); const nb=$('#main .below,#main .lawsc'); if(nb) nb.scrollTop=sc; else $('#main').scrollTop=sc; }
+function rerender(){ const b=$('#main .below,#main .lawsc,#main .ord'), sc=b?b.scrollTop:$('#main').scrollTop; renderMain(); const nb=$('#main .below,#main .lawsc,#main .ord'); if(nb) nb.scrollTop=sc; else $('#main').scrollTop=sc; }
 // a simple animated main screen (hero sheet, her views): one canvas, one draw function
 function stageLoop(cv, fn){
   if (!atlasReady) return; const x=hiCanvas(cv); x.imageSmoothingEnabled=true;
@@ -3909,12 +3920,11 @@ function bindSecs(m,t,sync){
 // how big a quest is, in words; the number behind it stays editable under "More options"
 const SIZES=[[5,'Quick','about 10 min'],[10,'Medium','about half an hour'],[20,'Big','an hour or more']];
 const sizeName=n=>(SIZES.find(z=>z[0]===+n)||[0,n+' damage'])[1];
-const sizeBtns=(id,v)=>`<div class="row3 sizes" id="${id}" role="group" aria-label="How big is it?">${SIZES.map(([n,l,d])=>`<button type="button" data-n="${n}" aria-pressed="${+v===n}"><b>${l}</b><span>${d}</span></button>`).join('')}</div>`;
+const sizeBtns=(id,v)=>`<div class="row3 sizes" id="${id}" role="group" aria-label="How big is it?">${SIZES.map(([n,l,d])=>`<button type="button" data-n="${n}" aria-pressed="${+v===n}">${swords(n)}<b>${l}</b><span>${d}</span></button>`).join('')}</div>`;
 // quest ideas for a blank mind: a few from the NPC's list, not already on his log
 function questIdeas(n=4){ if(!ui.ideas||ui.ideas.some(e=>S.tasks.some(t=>t.name===e.name))) ui.ideas=shuffle(seasonPool().filter(e=>!S.tasks.some(t=>t.name===e.name))).slice(0,n); return ui.ideas; }
-const ideaChips=()=>`<div class="ideas">${questIdeas().map((e,i)=>`<button type="button" class="idea" data-idea="${i}">${esc(e.name)}</button>`).join('')}<button type="button" class="idea dice" id="idea-more" aria-label="Show other ideas">More ideas</button></div><select class="inp slim" id="idea-season" aria-label="What kind of ideas"><option value="">Ideas: a bit of everything</option>${Object.entries(SEASONS).filter(([k])=>k!=='duo'||!solo()).map(([k,x])=>`<option value="${k}" ${ui.season===k?'selected':''}>Ideas: ${x.n}</option>`).join('')}</select>`;
 // jump straight to one of her tabs, and to a section on it
-function openVill(tab,id=''){ ui.villTab=tab; ui.lawSel=null; ui.vsec={[tab]:id}; if(tab==='mobs') ui.mobRoom='field'; if(tab==='vshop') ui.shopRoom='shop'; render(); const w=$('#main .below'); if(w) w.scrollTop=0; }
+function openVill(tab,id=''){ ui.villTab=tab; ui.lawSel=null; ui.vsec={[tab]:id}; if(tab==='mobs'){ ui.mobRoom='field'; ui.planDate=null; ui.dysX=0; } if(tab==='vshop') ui.shopRoom='shop'; render(); const w=$('#main .below'); if(w) w.scrollTop=0; }
 // one short tip the first time she opens each tab, gone for good once she taps it (S.vtips)
 const TIPS={ mobs:()=>`Every quest ${P.he} finishes hits the mob. Enough hits before the day ends, and ${P.he} wins.`,
   vshop:()=>`${P.He} spends V.coins here on treats you hand over in real life.`,
@@ -3980,126 +3990,150 @@ function starter(){ if(S.mode!=='duo'||!S.vset||(S.vtips||{}).start) return ''; 
 function bindStarter(m){ if($('#st-x')) $('#st-x').onclick=()=>{ (S.vtips??={}).start=1; save(); rerender(); };
   m.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>STARTS.find(x=>x[0]===b.dataset.st)[3]()); }
 // her main screen on the Mobs tab: a peek at his field with today's mob
+// Her Mobs page (owner, Dec 22): she writes the orders he reads on his Quest Log. One sheet per day (tabs, ui.planDate; null = today), swords for how hard a quest hits,
+// one card below for writing or changing a quest (ui.vsec.mobs: 'add', 't:id' today's, 'p:n' planned, 'r:rid' repeating), and 'mob' for the mob's own page.
+const ordDay=()=>ui.planDate&&ui.planDate>S.date?ui.planDate:S.date, ordAhead=()=>ordDay()!==S.date||S.mob.state==='coming';   // ahead = that mob hasn't arrived, so everything about it can still change
+const swords=n=>`<i class="swd" aria-hidden="true">${`<img alt="" src="${url(icon('sword'),25)}">`.repeat(n<8?1:n<16?2:3)}</i>`;
 function drawField(x,now){
   const tod=getTod(), sk=SKIES[tod], mb=S.mob, k=2/3, gy=y=>(y+TOP)*k;
   x.setTransform(1,0,0,1,0,0); x.imageSmoothingEnabled=true;
   x.drawImage(background(tod),0,0,480,300);
   const sh=(cx,cy,w)=>{ x.fillStyle='rgba(30,40,20,.28)'; x.beginPath(); x.ellipse(cx,cy,w,w*.28,0,0,Math.PI*2); x.fill(); };
   if (S.cls){ sh(HERO_X*k,gy(G)+2,27); heroSpr(x,'idle',now,HERO_X*k,gy(G)); }
-  if (mb.state==='alive') mobSlots().forEach((s,i)=>{ const a=mobArt(mb,'idle'), sc=(a.scale||1)*s.sc; sh(s.x*k,gy(s.y)+2,(23*(a.scale>1?1:a.scale||1)+4)*s.sc);
+  const mobs=(who,spots)=>spots.forEach((s,i)=>{ const a=mobArt(who,'idle'), sc=(a.scale||1)*s.sc; sh(s.x*k,gy(s.y)+2,(23*(a.scale>1?1:a.scale||1)+4)*s.sc);
     spr(x,a.name,0,s.x*k,gy(s.y)+Math.round(Math.sin(now/400+i)*2),{flip:true,fx:a.fx,scale:sc}); });
+  if (ordAhead()){ const d=ordDay(), p=S.plans[d]||newPlan(), spots=p.boss?BOSS:p.horde===3?PACK:SOLO;
+    if (offWhy(d)); else if (p.mob) mobs(p.mob,spots);
+    else spots.forEach((s,i)=>{ const z=Math.round((spots.length>1?46:78)*(p.boss?1.35:1)), X=s.x*k, Y=gy(s.y)-z*.42+Math.sin(now/400+i)*2; sh(X,gy(s.y)+2,z*.3);
+      x.font=SF(z); x.textAlign='center'; x.textBaseline='middle'; x.lineJoin='round'; x.strokeStyle='#2b1024'; x.lineWidth=z*.17; x.strokeText('?',X,Y); x.fillStyle='#ffc83d'; x.fillText('?',X,Y); }); }
+  else if (mb.state==='alive') mobs(mb,mobSlots());
   if (sk.overlay){ x.fillStyle=sk.overlay; x.fillRect(0,0,480,300); }
 }
 function renderVMobs(m){
   if (!atlasReady){ m.innerHTML='<p class="hint">Loading…</p>'; readyCbs.push(()=>{ if(ui.role==='vill') renderMain(); }); return; }
   if (ui.mobRoom==='lib') return renderBestiary(m);
-  const d=ui.draft, mb=S.mob, st=mb.state, all=ALL_MOBS;
-  const alive=st==='alive', hpLeft=alive?Math.max(0,Math.ceil(mb.hp-mb.dmg)):0;
-  // the planner: two weeks, starting with the next mob that hasn't spawned yet
-  const first=st==='coming'?S.date:addDays(S.date,1), days=[...Array(14)].map((_,i)=>addDays(first,i));
-  if (!days.includes(ui.planDate)) ui.planDate=first;
-  const pd=ui.planDate, p=S.plans[pd]||newPlan(), pq=ui.pdraft, endAt=dayEndAt(S.date), long={weekday:'long',month:'long',day:'numeric'};
-  // the mob picker: her favorites pinned up top, every mob folded below (open if she has none or picked a non-favorite)
+  const mb=S.mob, st=mb.state, days=[...Array(15)].map((_,i)=>addDays(S.date,i)); if(!days.includes(ui.planDate)) ui.planDate=null;
+  const pd=ordDay(), now=pd===S.date, ahead=ordAhead(), p=S.plans[pd]||newPlan(), off=now?st==='rest':!!offWhy(pd), wd=now?'today':dayLabel(pd,{weekday:'long'}), canMob=!off&&(ahead||st==='alive');
+  let k=secOpen('mobs'); if(k==='today'||k==='plan') k='mob'; if(k==='mob'&&!canMob||k.includes(':')&&!ordFind(k)) k=''; (ui.vsec??={}).mobs=k;
+  const alive=now&&st==='alive', hpLeft=alive?Math.max(0,Math.ceil(mb.hp-mb.dmg)):0;
+  const name=ahead?p.name||(p.mob?(p.horde===3?hordeName:mobName)(p.mob):'A surprise'):dailyName(mb);
+  const plate=off?`<b>No mob ${now?'today':wd}</b><span>${P.He}’s ${now&&mb.why!=='sick'?'resting at the inn':'ill'}</span>`:`<b>${esc(name)}</b>${alive?`<span class="hpb"><i style="width:${hpFrac()*100}%"></i></span><span>${hpLeft} of ${Math.ceil(mb.hp)} HP left</span>`:`<span>${ahead?`Arrives ${wd} at ${hm(S.spawnMin)}`:'Defeated today'}</span>`}`;
+  const stage=`<div class="stage"><canvas id="fieldcv" width="480" height="300" aria-label="${P.His} field with ${now?'today':esc(wd)}’s mob"></canvas><div class="plate hex">${plate}${k==='mob'?'':canMob?`<button type="button" class="tapm" data-open="mob">${ahead?p.mob?'Change the mob':'Pick the mob':'Name and rewards'}</button>`:'<button type="button" class="tapm" id="go-lib">Bestiary</button>'}</div></div>`;
+  m.classList.add('split');
+  if (k==='mob'){ m.innerHTML=stage+mobPage(pd,ahead,wd); stageLoop($('#fieldcv'),drawField); bindMobPage(m,pd,ahead); return; }
+  const recOf=t=>t.rid&&S.recur.find(r=>r.rid===t.rid), left=S.tasks.filter(openQ).length;
+  const row=(key,q,sub,done)=>`<button type="button" class="q${done?' dn':''}" data-open="${key}" aria-pressed="${k===key}" aria-label="${esc(q.name)}, ${esc(sizeName(q.dmg))}${done?', '+done:''}">${swords(q.dmg)}<span class="t"><b>${esc(q.name)}</b>${sub?`<small>${sub}</small>`:''}</span>${done?`<i class="tstamp" style="--s:${done==='Done'?'#2f7a2a':'#a3204a'}">${done}</i>`:''}</button>`;
+  const tState=t=>t.pf==='wait'?'Proof waiting on your Lair':t.done&&!t.hit?'Done, about to land':t.burnt||t.hit?'':t.haste?'Due '+clockHm(t.haste):t.mim?'Mimic':t.amb?'Ambush':t.riddle&&!t.riddle.open?'Hidden in a riddle':'';
+  const cap=t=>t[0].toUpperCase()+t.slice(1), subs=(...a)=>a.filter(Boolean).join(' · ');
+  const rows=(now?S.tasks.map(t=>row('t:'+t.id,t,subs(tState(t),recOf(t)&&cap(daysText(recOf(t).days))),t.burnt?'Burned':t.hit?'Done':'')):S.recur.filter(r=>recurOn(r,pd)).map(r=>row('r:'+r.rid,r,cap(daysText(r.days)))))
+    .concat(ahead?p.quests.map((q,i)=>row('p:'+i,q,q.proof?'Photo proof':'')):[]).join('');
+  const sub=off?now?'Anything you add waits for him.'.replace('him',P.him):`No mob goes out. What you plan waits for ${P.him}.`:ahead?`${P.He} won’t see these until the mob arrives.`:st==='alive'?left?`${left} to go. The mob falls at ${mb.threshold}%.`:'All done.':`The mob is beaten. Extra quests earn ${P.him} a little gold.`;
+  m.innerHTML=stage+`<div class="ordv${k?' open':''}${k==='add'?' add':''}"><div class="dys" role="tablist" aria-label="Which day">${days.map((x,i)=>{ const on=x===pd, ill=i&&offWhy(x), dot=i&&planned(S.plans[x]); return `<button type="button" role="tab" data-d="${x}" aria-selected="${on}" aria-label="${i?esc(dayLabel(x,{weekday:'long',month:'long',day:'numeric'})):'Today'}${ill?', ill':dot?', planned':''}"><small>${i?esc(dayLabel(x,{weekday:'short'})):'Today'}</small>${ill?'ill':+x.slice(8)}${dot&&!ill?'<i></i>':''}</button>`; }).join('')}</div>
+    <div class="ord">${now?tip('mobs'):''}<h1>Orders for ${esc(wd)}</h1><p class="sb">${sub}</p>${rows||`<p class="sb none">${now&&(ahead||solo())?'Nothing yet. Leave it empty and I’ll pick some when the mob arrives.':'Nothing yet.'}</p>`}
+      ${now&&S.missed.length?`<div class="slip"><span>${S.missed.length===1?`“${esc(S.missed[0].name)}” never went out.`:`${S.missed.length} quests from ${P.his} days off never went out.`}</span><button type="button" id="ms-send">Send ${st==='coming'?'today':'tomorrow'}</button><button type="button" id="ms-drop">Forget</button></div>`:''}</div>
+    <div class="scount lawft ordft">${k==='add'?addCard(pd,now,wd):k?questCard(k,ahead):`<button type="button" class="btn hex block big" data-open="add">+ Give ${P.him} a quest</button>`}</div></div>`;
+  stageLoop($('#fieldcv'),drawField); bindOrders(m,k,pd,now,wd);
+}
+function ordFind(k){ const v=k.slice(2), p=S.plans[ordDay()]; return k[0]==='t'?S.tasks.find(t=>t.id===v):k[0]==='r'?S.recur.find(r=>r.rid===v):p&&p.quests[+v]; }
+const ordX='<button type="button" class="lx" data-open="" aria-label="Close">×</button>';
+function addCard(pd,now,wd){
+  const d=ui.draft, opts=[['once',now?'Just today':'Only '+wd],['daily','Every day'],['weekdays','Weekdays'],['weekends','Weekends'],['weekly','Every '+dayLabel(pd,{weekday:'long'})],['custom','Pick days']];
+  return `<form class="lcard" id="mf" autocomplete="off">${ordX}<h2>${P.He} shall…</h2><input class="inp" id="mf-name" maxlength="${LIM.quest}" placeholder="e.g. Fold the laundry" value="${esc(d.name)}" aria-label="What should ${P.he} do?">
+    <div class="ids">${questIdeas().map((e,i)=>`<button type="button" class="idea" data-idea="${i}">${esc(e.name)}</button>`).join('')}<button type="button" class="idea dice" id="idea-more" aria-label="Show other ideas">More ideas</button></div>
+    ${sizeBtns('mf-size',d.dmg)}
+    ${d.repeat==='custom'?`<div class="cal days" id="mf-days">${WD_ORDER.map(w=>`<button type="button" data-w="${w}" aria-pressed="${d.days.includes(w)}"><span>${WD[w]}</span></button>`).join('')}</div>`:''}
+    <div class="sendrow"><select class="inp" id="mf-rep" aria-label="How often?">${opts.map(([v,l])=>`<option value="${v}" ${d.repeat===v?'selected':''}>${esc(l)}</option>`).join('')}</select><button class="btn hex" type="submit">${now?'Send it':'Plan it'}</button></div>
+    ${more('add','More options',`<label class="f">Taunt<textarea class="inp" id="mf-taunt" maxlength="${LIM.taunt}" placeholder="Something wicked to say about it">${esc(d.taunt)}</textarea></label>
+      ${solo()?'':`<label class="switch"><span>Ask for a photo as proof</span><input type="checkbox" id="mf-proof" ${d.proof?'checked':''}></label>`}
+      <label class="f">Exact damage<input class="inp" id="mf-dmg" type="number" min="1" max="999" value="${d.dmg}"><span class="small muted">Bigger quests hit the mob harder. ${S.showDmg?`${P.He} can see this number.`:`${P.He} never sees this number.`}</span></label>
+      <label class="f">Kind of ideas<select class="inp" id="idea-season"><option value="">A bit of everything</option>${Object.entries(SEASONS).filter(([z])=>z!=='duo'||!solo()).map(([z,x])=>`<option value="${z}" ${ui.season===z?'selected':''}>${x.n}</option>`).join('')}</select></label>`)}</form>`;
+}
+// change or call off one quest. Its size is fixed once the mob is here: the mob's HP was set by it
+function questCard(k,ahead){
+  const q=ordFind(k), t=k[0]==='t', r=t?q.rid&&S.recur.find(z=>z.rid===q.rid):k[0]==='r'?q:null, over=t&&(q.done||q.hit||q.burnt), odd=q.amb||q.mim, size=!t||ahead&&!over;
+  const why=over?q.burnt?'It burned up.':`${P.He} has done this one.`:odd?'Part of your ambush. Remove it to call that off.':size?r?'Changes count every time it comes back.':'':`Its size is locked: the mob’s health is already set.${r?' A new name counts every time.':''}`;
+  return `<div class="lcard">${ordX}<h2>${over||odd?esc(q.name):'Change this quest'}</h2>${why?`<p>${why}</p>`:''}${over||odd?'':`<input class="inp" id="qe-name" maxlength="${LIM.quest}" value="${esc(q.name)}" aria-label="The quest">`}${size&&!odd?sizeBtns('qe-size',q.dmg):''}
+    <div class="btnrow">${r?`${t?'<button type="button" class="btn ghost" id="qe-del">Not today</button>':''}<button type="button" class="btn ghost" id="qe-stop">Stop repeating</button>`:`<button type="button" class="btn ghost" id="qe-del">Remove</button>`}${r&&t?'':`<button type="button" class="btn" data-open="">${over||odd?'Close':'Done'}</button>`}</div></div>`;
+}
+function bindOrders(m,k,pd,now,wd){
+  const d=ui.draft, sheet_=$('.ord'), dys=$('.dys'), reset=()=>{ ui.draft={name:'',dmg:10,repeat:'once',days:[wday(S.date)],taunt:''}; };
+  const sync=()=>{ if(!$('#mf')) return; d.name=$('#mf-name').value; d.dmg=$('#mf-dmg').value; d.repeat=$('#mf-rep').value; d.taunt=$('#mf-taunt').value; d.proof=!!$('#mf-proof')?.checked; };
+  const plan=()=>S.plans[pd]||(S.plans[pd]=newPlan()), tidy=()=>{ if(!planned(S.plans[pd])) delete S.plans[pd]; save(); }, open=v=>{ sync(); ui.vsec.mobs=v; rerender(); };
+  bindSecs(m,'mobs',sync); bindTip(m);
+  m.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ const v=b.dataset.open; open(v===k?'':v); const e=v.includes(':')&&$('.q[aria-pressed="true"]'), o=$('.ord'); if(e){ const x=e.getBoundingClientRect(), y=o.getBoundingClientRect(); if(x.bottom>y.bottom) o.scrollTop+=x.bottom-y.bottom+6; } });
+  // keep the row of days where she left it, with the open day in sight
+  dys.scrollLeft=ui.dysX||0; dys.onscroll=()=>{ ui.dysX=dys.scrollLeft; }; { const e=dys.querySelector('[aria-selected="true"]'), l=e.offsetLeft-14, x=e.offsetLeft+e.offsetWidth+50-dys.clientWidth; if(dys.scrollLeft>l) dys.scrollLeft=l; else if(dys.scrollLeft<x) dys.scrollLeft=x; }
+  dys.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ sync(); ui.planDate=b.dataset.d===S.date?null:b.dataset.d; if(ui.vsec.mobs!=='add') ui.vsec.mobs=''; rerender(); $('.ord').scrollTop=0; const e=$(`.dys [data-d="${b.dataset.d}"]`); if(e) e.focus({preventScroll:true}); });
+  if ($('#go-lib')) $('#go-lib').onclick=()=>{ sync(); ui.mobRoom='lib'; renderMain(); $('#main').scrollTop=0; };
+  if ($('#ms-send')) { const first=S.mob.state==='coming'?S.date:addDays(S.date,1);
+    $('#ms-send').onclick=()=>{ const p=S.plans[first]||(S.plans[first]=newPlan()); p.quests=p.quests.concat(S.missed).slice(0,30); S.missed=[]; save(); rerender(); toast(`Off they go, ${first===S.date?'today':'tomorrow'}.`); };
+    $('#ms-drop').onclick=()=>{ S.missed=[]; save(); rerender(); }; }
+  if (k==='add'){
+    $('#mf-size').querySelectorAll('button').forEach(b=>b.onclick=()=>{ d.dmg=+b.dataset.n; $('#mf-dmg').value=d.dmg; $('#mf-size').querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b)); });
+    m.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{ const e=ui.ideas[+b.dataset.idea]; sync(); d.name=e.name; d.dmg=SIZE_DMG[e.size]; if(!d.taunt||isIdeaTaunt(d.taunt)) d.taunt=e.taunt; rerender(); });
+    $('#idea-more').onclick=()=>{ sync(); ui.ideas=null; rerender(); }; $('#idea-season').onchange=e=>{ sync(); ui.season=e.target.value; ui.ideas=null; rerender(); };
+    $('#mf-rep').onchange=()=>{ sync(); if(d.repeat==='custom'&&!d.days.length) d.days=[wday(pd)]; rerender(); };
+    m.querySelectorAll('#mf-days button').forEach(b=>b.onclick=()=>{ sync(); const w=+b.dataset.w; d.days=d.days.includes(w)?d.days.filter(x=>x!==w):[...d.days,w]; rerender(); });
+    const nextOn=l=>{ let x=S.date; for(let i=0;i<7;i++){ x=addDays(x,1); if(l.includes(wday(x))) break; } return x; };
+    $('#mf').onsubmit=e=>{ e.preventDefault(); sync(); const name=d.name.trim(); if(!name){ toast('Give the quest a name first.'); return; }
+      const q={name, dmg:Math.max(1,Math.min(999,parseInt(d.dmg,10)||1)), taunt:d.taunt.trim(), ...(d.proof?{proof:true}:{})}, rep=d.repeat, l=rep==='weekly'?[wday(pd)]:REPEATS[rep]||d.days;
+      if (rep==='once'){ if(now) S.tasks.push({...q, id:nid(), done:false, hit:false}); else plan().quests.push(q); }
+      else { if(!l.length){ toast('Pick at least one day.'); return; } newRecur(q,l,pd); }
+      questInf(); renderHud(); reset(); ui.vsec.mobs=''; tidy(); rerender(); $('.ord').scrollTop=9999;
+      toast(rep==='once'?now?`Added to ${P.his} Quest Log.`:`Planned for ${dayLabel(pd)}.`:`Repeats ${rep==='weekly'?'every '+dayLabel(pd,{weekday:'long'}):daysText(l)}${now?l.includes(wday(S.date))?`. Today’s is in ${P.his} Quest Log.`:`. First one: ${dayLabel(nextOn(l))}.`:`, starting ${dayLabel(pd)}.`}`); };
+    return;
+  }
+  if (!k) return;
+  const q=ordFind(k), t=k[0]==='t', r=t?q.rid&&S.recur.find(z=>z.rid===q.rid):k[0]==='r'?q:null, copies=()=>r?S.tasks.filter(z=>z.rid===r.rid&&!z.done&&!z.hit&&!z.burnt):[];
+  if ($('#qe-name')) $('#qe-name').onchange=e=>{ const v=clip(e.target.value.trim(),LIM.quest); if(!v){ e.target.value=q.name; return; } q.name=v; if(r) r.name=v; copies().forEach(z=>{ z.name=v; }); save(); rerender(); };
+  if ($('#qe-size')) $('#qe-size').querySelectorAll('button').forEach(b=>b.onclick=()=>{ q.dmg=+b.dataset.n; if(r) r.dmg=q.dmg; if(S.mob.state==='coming') copies().forEach(z=>{ z.dmg=q.dmg; }); save(); rerender(); });
+  if ($('#qe-del')) $('#qe-del').onclick=()=>{ ui.vsec.mobs='';
+    if (!t){ plan().quests.splice(+k.slice(2),1); tidy(); rerender(); toast('Removed.'); return; }
+    if (q.amb&&!q.hit&&ambAlive()){ reseal(); S.amb=null; }   // calling off the ambush (a mimic goes back to being a chest)
+    dropProof(q.id); S.tasks=S.tasks.filter(x=>x.id!==q.id); S.pending=S.pending.filter(x=>x!==q.id); save(); renderTabs(); rerender(); toast(r?'Not today, then.':'Removed.'); };
+  if ($('#qe-stop')) $('#qe-stop').onclick=()=>{ ui.vsec.mobs=''; S.recur=S.recur.filter(x=>x!==r);
+    // today's copy goes too, unless it's already done
+    S.tasks=S.tasks.filter(z=>z.rid!==r.rid||z.done||z.hit); S.tasks.forEach(z=>{ if(z.rid===r.rid) delete z.rid; }); save(); renderTabs(); rerender(); toast(`“${r.name}” stopped repeating.`); };
+}
+// everything about one day's mob: today's (name, rewards, mercy, words) or one that hasn't arrived yet (which mob, how hard, rewards, words)
+function mobPage(pd,ahead,wd){
+  const mb=S.mob, now=pd===S.date, p=S.plans[pd]||newPlan(), all=ALL_MOBS, endAt=dayEndAt(S.date), room=Math.floor((spawnAt(addDays(S.date,1))-endAt)/60000), bm=boonMin(S.date);
   const favs=all.filter(x=>libOf(x).fav), allOpen=!favs.length||(!!p.mob&&!libOf(p.mob).fav)||!!ui.allMobs;
   const mobBtn=x=>`<button type="button" class="${libOf(x).fav?'fav':libOf(x).ban?'ban':''}" data-b="${x.b}" data-v="${x.v}" aria-label="${esc(mobName(x))}${libOf(x).fav?', favorite':libOf(x).ban?', banned':''}" aria-pressed="${!!p.mob&&p.mob.b===x.b&&p.mob.v===x.v}"><img alt="" src="${url(mobThumb(x))}" style="object-fit:contain;aspect-ratio:1"></button>`;
-  // how much later the day can still end: never past the next mob's arrival
-  const room=Math.floor((spawnAt(addDays(S.date,1))-endAt)/60000), bm=boonMin(S.date);
-  const pdRec=S.recur.filter(r=>recurOn(r,pd)), pdDmg=pdRec.reduce((a,r)=>a+r.dmg,0)+p.quests.reduce((a,q)=>a+q.dmg,0);
-  const recOf=t=>t.rid&&S.recur.find(r=>r.rid===t.rid), pdWd=dayLabel(pd,{weekday:'long'});
   const repSel=(id,v,opts)=>`<select class="inp" id="${id}">${opts.map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('')}</select>`;
-  const plate=alive?`<span class="hpb"><i style="width:${hpFrac()*100}%"></i></span><span>${hpLeft} of ${Math.ceil(mb.hp)} HP left</span>`
-    : `<span>${st==='coming'?'Arrives at '+spawnHm():st==='rest'?'Resting at the inn today':'Defeated today'}</span>`;
-  const nPlans=days.filter(x=>planned(S.plans[x])).length, fl=first===S.date?'today':dayLabel(first,{weekday:'long'}), left=S.tasks.filter(openQ).length;
-  const qState=t=>t.burnt?'burned up':t.hit?'done':t.pf==='wait'?'proof waiting on your Lair':t.done?'done, about to land':t.haste?'due '+clockHm(t.haste):t.mim?'mimic':t.amb?'ambush':sizeName(t.dmg);
-  m.classList.add('split');
-  m.innerHTML=`<div class="stage"><canvas id="fieldcv" width="480" height="300" aria-label="${P.His} field with today’s mob"></canvas>
-      <div class="plate hex"><b>${esc(dailyName(mb))}</b>${plate}</div>
-      <button class="go" id="go-lib" aria-label="Open your Bestiary"><i></i>Bestiary</button></div>
-    <div class="below wrap"><div class="stack">${tip('mobs')}
-    ${vhome('mobs',`
-      <button type="button" class="btn hex block big" data-open="add">+ Give ${P.him} a quest</button>
-      <div><h3>${P.His} quests today${left?` · ${left} to go`:''}</h3><div class="vlist">${S.tasks.map(t=>`<div class="vrow${t.hit||t.burnt?' off':''}"><div class="t"><b>${esc(t.name)}</b><span class="small muted">${qState(t)}${recOf(t)?' · '+daysText(recOf(t).days):''}</span></div><button class="x" data-del="${t.id}" aria-label="Remove ${esc(t.name)}${recOf(t)?' (today only)':''}">X</button></div>`).join('')||`<div class="empty">Nothing yet. If you leave it empty, I’ll pick some when the mob arrives.</div>`}</div></div>
-      <div class="menu">
-        ${st!=='rest'?vrowBtn('today',url(mobThumb(mb)),'Today’s mob',alive?`Worth ${mb.bounty} V.coins · day ends ${clockHm(endAt)}`:st==='coming'?'Arrives at '+spawnHm():'Beaten. Well played.'):''}
-        ${vrowBtn('plan',url(icon('scroll')),'Plan ahead',nPlans?`${nPlans} day${nPlans>1?'s':''} planned`:'Set up any of the next 14 days')}
-        ${S.missed.length?vrowBtn('missed',url(icon('scroll')),'Quests that never went out',`${S.missed.length} from ${P.his} days off`):''}
-        ${S.recur.length?vrowBtn('recur',url(icon('book')),'Repeating quests',`${S.recur.length} on repeat`):''}</div>`)}
-    ${vsec('mobs','add','Give a quest',`
-      <form class="px vpanel" id="mf" autocomplete="off">
-        <label class="f">What should ${P.he} do?<input class="inp" id="mf-name" maxlength="${LIM.quest}" placeholder="e.g. Fold the laundry" value="${esc(d.name)}"></label>
-        ${ideaChips()}
-        <div class="f"><span>How big is it?</span>${sizeBtns('mf-size',d.dmg)}</div>
-        <label class="f">How often?${repSel('mf-rep',d.repeat,[['once','Just today'],['daily','Every day'],['weekdays','Weekdays'],['weekends','Weekends'],['custom','Pick days']])}</label>
-        ${d.repeat==='custom'?`<div class="cal days" id="mf-days">${WD_ORDER.map(w=>`<button type="button" data-w="${w}" aria-pressed="${d.days.includes(w)}"><span>${WD[w]}</span></button>`).join('')}</div>`:''}
-        ${more('add','More options',`
-          <label class="f">Taunt<textarea class="inp" id="mf-taunt" maxlength="${LIM.taunt}" placeholder="Something wicked to say about it">${esc(d.taunt)}</textarea></label>
-          ${solo()?'':`<label class="switch"><span>Ask for a photo as proof</span><input type="checkbox" id="mf-proof" ${d.proof?'checked':''}></label>`}
-          <label class="f">Exact damage<input class="inp" id="mf-dmg" type="number" min="1" max="999" value="${d.dmg}"><span class="small muted">Bigger quests hit the mob harder. ${S.showDmg?`${P.He} can see this number.`:`${P.He} never sees this number.`}</span></label>`)}
-        <button class="btn hex block" type="submit">Send it</button></form>`)}
-    ${vsec('mobs','today','Today’s mob',`
-      ${st!=='rest'?`<div class="px vpanel">
-        <label class="f">Name<input class="inp" id="tm-name" maxlength="${LIM.mob}" placeholder="${esc(mb.group>1?hordeName(mb):mobName(mb))}" value="${esc(mb.name||'')}"></label>
-        ${alive?`<div class="row2"><label class="f">V.coins it’s worth<input class="inp" id="td-bounty" type="number" min="0" max="999" value="${mb.bounty}"></label><label class="f">Gold it drops<input class="inp" id="td-gold" type="number" min="0" max="999" placeholder="Random" value="${mb.gold??''}"></label></div>
-        <p class="small muted">It falls once ${P.he}’s done ${mb.threshold}% of what you assigned this morning.</p>`:''}</div>`:''}
-      ${alive||st==='coming'?`<div class="px vpanel">
-        <div class="switch"><span>Day ends</span><b>${clockHm(endAt)} · in ${dur(endAt-clock())}</b></div>
+  const qs=(now?S.tasks:S.recur.filter(r=>recurOn(r,pd))).concat(p.quests), dm=qs.reduce((a,q)=>a+q.dmg,0), th=p.threshold??DEF.threshold;
+  const mercy=now?`<div class="px vpanel"><div class="switch"><span>Day ends</span><b>${clockHm(endAt)} · in ${dur(endAt-clock())}</b></div>
         ${bm||mb.extra?`<p class="small muted">Agreed end ${hm(baseEnd(S.date))}${bm?` · +${bm} min from ${P.his} gear and talents`:''}${mb.extra?` · +${dur(mb.extra*60000)} from you`:''}</p>`:''}
         <div class="f"><span>Feeling merciful?</span><div class="row3">${[30,60,120].map(n=>`<button class="btn ghost" data-ext="${n}" ${room<n?'disabled':''}>+${n<60?n+'m':n/60+'h'}</button>`).join('')}</div>
           ${room<120?`<span class="small muted">${room<30?'No more time to give:':'Only so much:'} the next mob arrives at ${clockHm(spawnAt(addDays(S.date,1)))}.</span>`:''}</div>
-        <button class="btn ghost block" id="td-rest">Give ${P.him} the day off</button></div>
-      ${more('today','Taunt, note and cutscene',`
-        <label class="f">Taunt<textarea class="inp" id="td-taunt" maxlength="${LIM.taunt}" placeholder="Pops up on ${P.his} field">${esc(mb.taunt||'')}</textarea></label>
-        ${alive?`<label class="f">Note when ${P.he} wins<textarea class="inp" id="td-note" maxlength="${LIM.note}" placeholder="Handwritten on ${P.his} royal decree">${esc(mb.note||'')}</textarea></label>
-        <label class="f">Cutscene when ${P.he} wins${csSel('td-csk',mb.csK)}</label>`:''}`)}`:''}`)}
-    ${vsec('mobs','missed','Quests that never went out',`<div class="vlist">${S.missed.map(q=>`<div class="vrow"><div class="t"><b>${esc(q.name)}</b><span class="small muted">${sizeName(q.dmg)}</span></div></div>`).join('')}</div><button type="button" class="btn hex block" id="ms-send">Send them ${fl}</button><button type="button" class="btn ghost block" id="ms-drop">Forget them</button>`)}
-    ${vsec('mobs','recur','Repeating quests',`
-      <div class="vlist">${S.recur.map(r=>`<div class="vrow"><div class="t"><b>${esc(r.name)}</b><span class="small muted">${sizeName(r.dmg)} · ${daysText(r.days)}${r.from?' from '+esc(dayLabel(r.from)):''}${r.npc?' · from the questions':''}</span></div><button class="x" data-stop="${r.rid}" aria-label="Stop repeating ${esc(r.name)}">X</button></div>`).join('')}</div>
-      <p class="small muted">X stops it for good. To skip only today, remove it from today’s list.</p>`)}
-    ${vsec('mobs','plan','Plan ahead',`
-      <div class="cal" id="cal">${days.map(x=>`<button type="button" data-d="${x}" aria-pressed="${x===pd}" aria-label="${esc(dayLabel(x,long))}${planned(S.plans[x])?', planned':''}"><span>${esc(dayLabel(x,{weekday:'short'}))}</span><b>${+x.slice(8)}</b>${offWhy(x)?'<em>ill</em>':planned(S.plans[x])?'<i></i>':''}</button>`).join('')}</div>
-      <div class="px vpanel">
-        <h3 style="margin:0">${esc(dayLabel(pd,long))}${pd===S.date?' (today)':pd===addDays(S.date,1)?' (tomorrow)':''}</h3>
-        ${offWhy(pd)?`<p class="small muted">${P.He}’s ill that day. No mob goes out, and anything you plan waits for you.</p>`:''}
-        ${pdRec.length||p.quests.length?`<div class="vlist">${pdRec.map(r=>`<div class="vrow"><div class="t"><b>${esc(r.name)}</b><span class="small muted">${daysText(r.days)}</span></div></div>`).join('')}${p.quests.map((q,i)=>`<div class="vrow"><div class="t"><b>${esc(q.name)}</b><span class="small muted">${sizeName(q.dmg)}${q.proof?' · photo proof':''}</span></div><button class="x" data-pq="${i}" aria-label="Remove ${esc(q.name)}">X</button></div>`).join('')}</div>`:'<div class="empty">No quests that day yet.</div>'}
-        <label class="f">Add a quest<input class="inp" id="pq-name" maxlength="${LIM.quest}" placeholder="e.g. Call grandma" value="${esc(pq.name)}"></label>
-        ${sizeBtns('pq-size',pq.dmg)}
-        <button type="button" class="btn hex block" id="pq-add">Add to ${esc(dayLabel(pd,{weekday:'long'}))}</button>
-        ${more('pq','Quest options',`
-          <label class="f">How often?${repSel('pq-rep',pq.repeat||'once',[['once','Only that day'],['weekly','Every '+pdWd+' from then'],['weekdays','Weekdays from then'],['daily','Every day from then']])}</label>
-          ${solo()?'':`<label class="switch"><span>Ask for a photo as proof</span><input type="checkbox" id="pq-proof" ${pq.proof?'checked':''}></label>`}
-          <label class="f">Exact damage<input class="inp" id="pq-dmg" type="number" min="1" max="999" value="${pq.dmg}"></label>`)}
-        ${more('pmob',`Mob · ${p.mob?esc(mobName(p.mob)):'surprise'}`,`
-          <div class="pick mobpick"><button type="button" class="rand" data-r="1" aria-pressed="${!p.mob}" aria-label="Random mob">?</button>${favs.map(mobBtn).join('')}</div>
+        <button class="btn ghost block" id="td-rest">Give ${P.him} the day off</button></div>`:'';
+  const custom=p.mob||p.name||p.horde!=null||p.boss||p.threshold!=null||p.bounty!=null||p.gold!=null||p.taunt||p.note||p.csA||p.csK;
+  return `<div class="below wrap"><div class="stack"><button type="button" class="backrow" data-open=""><i aria-hidden="true">&lsaquo;</i>${now?'Today':esc(wd)}’s mob</button>
+    ${ahead?`<div class="px vpanel"><div class="pick mobpick"><button type="button" class="rand" data-r="1" aria-pressed="${!p.mob}" aria-label="Surprise me">?</button>${favs.map(mobBtn).join('')}</div>
           <details class="cat" id="np-all" ${allOpen?'open':''}><summary>All mobs <span class="muted small">(${all.length})</span></summary><div class="pick mobpick">${all.map(mobBtn).join('')}</div></details>
           <label class="f">Name it<input class="inp" id="np-name" maxlength="${LIM.mob}" placeholder="e.g. Laundry Golem" value="${esc(p.name||'')}"></label>
-          <label class="f">Alone or a horde${repSel('np-horde',p.boss?'boss':p.horde==null?'any':String(p.horde),[['any','Surprise me'],['1','Alone'],['3','A horde of 3'],['boss','A boss: huge, crowned, unforgettable']])}</label>`)}
-        ${more('pday',`Difficulty and rewards · ${p.threshold??DEF.threshold}%`,`
-          <div class="f"><div class="switch"><span>How much ${P.he} must do</span><span class="rateval" id="np-tv">${p.threshold??DEF.threshold}%</span></div><input type="range" id="np-th" min="10" max="100" step="5" value="${p.threshold??DEF.threshold}" aria-label="Share of the day’s quests needed to beat the mob">
-            <span class="small muted">The mob falls at this share of the day’s damage. Locked once it arrives.</span></div>
-          <div class="row2"><label class="f">V.coins it’s worth<input class="inp" id="np-bounty" type="number" min="0" max="999" placeholder="${DEF.bounty}" value="${p.bounty??''}"></label><label class="f">Gold it drops<input class="inp" id="np-gold" type="number" min="0" max="999" placeholder="Random" value="${p.gold??''}"></label></div>
-          ${pdDmg?`<span class="small muted">So far: ${pdRec.length+p.quests.length} quests, ${pdDmg} damage. The mob would have ${Math.ceil(pdDmg*(p.threshold??DEF.threshold)/100)} HP.</span>`:''}`)}
-        ${more('pwords','Taunt, note and cutscenes',`
-          <label class="f">Taunt<textarea class="inp" id="np-taunt" maxlength="${LIM.taunt}" placeholder="Pops up when the mob arrives">${esc(p.taunt||'')}</textarea></label>
+          <label class="f">Alone or a horde${repSel('np-horde',p.boss?'boss':p.horde==null?'any':String(p.horde),[['any','Surprise me'],['1','Alone'],['3','A horde of 3'],['boss','A boss: huge, crowned, unforgettable']])}</label></div>
+      <div class="px vpanel"><div class="f"><div class="switch"><span>How much ${P.he} must do</span><span class="rateval" id="np-tv">${th}%</span></div><input type="range" id="np-th" min="10" max="100" step="5" value="${th}" aria-label="Share of the day’s quests needed to beat the mob">
+            <span class="small muted">The mob falls at this share of the day’s quests. Locked once it arrives.${dm?` So far: ${qs.length} quest${qs.length===1?'':'s'}, ${Math.ceil(dm*th/100)} HP.`:''}</span></div>
+          <div class="row2"><label class="f">V.coins it’s worth<input class="inp" id="np-bounty" type="number" min="0" max="999" placeholder="${DEF.bounty}" value="${p.bounty??''}"></label><label class="f">Gold it drops<input class="inp" id="np-gold" type="number" min="0" max="999" placeholder="Random" value="${p.gold??''}"></label></div></div>${mercy}
+      ${more('pwords','Taunt, note and cutscenes',`<label class="f">Taunt<textarea class="inp" id="np-taunt" maxlength="${LIM.taunt}" placeholder="Pops up when the mob arrives">${esc(p.taunt||'')}</textarea></label>
           <label class="f">Note when ${P.he} wins<textarea class="inp" id="np-note" maxlength="${LIM.note}" placeholder="Handwritten on ${P.his} royal decree">${esc(p.note||'')}</textarea></label>
-          <label class="f">Cutscene when it arrives${csSel('np-csa',p.csA)}</label><label class="f">Cutscene when it falls${csSel('np-csk',p.csK)}</label>
-          `)}
-        ${planned(S.plans[pd])?'<button type="button" class="btn ghost block" id="np-clear">Clear this day</button>':''}</div>`)}
-    </div></div>`;
-  stageLoop($('#fieldcv'), drawField);
-  const sync=()=>{ d.name=$('#mf-name').value; d.dmg=$('#mf-dmg').value; d.repeat=$('#mf-rep').value; d.taunt=$('#mf-taunt').value; d.proof=!!$('#mf-proof')?.checked; pq.name=$('#pq-name').value; pq.dmg=$('#pq-dmg').value; pq.repeat=$('#pq-rep').value; pq.proof=!!$('#pq-proof')?.checked; };
-  bindSecs(m,'mobs',sync); bindTip(m);
-  const sizes=(id,inp,o)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ sync(); o.dmg=+b.dataset.n; $(inp).value=o.dmg; $(id).querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b)); });
-  sizes('#mf-size','#mf-dmg',d); sizes('#pq-size','#pq-dmg',pq);
-  m.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{ const e=ui.ideas[+b.dataset.idea]; sync(); d.name=e.name; d.dmg=SIZE_DMG[e.size]; if(!d.taunt||isIdeaTaunt(d.taunt)) d.taunt=e.taunt; rerender(); });
-  $('#idea-more').onclick=()=>{ sync(); ui.ideas=null; rerender(); };
-  $('#idea-season').onchange=e=>{ sync(); ui.season=e.target.value; ui.ideas=null; rerender(); };
-  $('#ms-send').onclick=()=>{ const p=S.plans[first]||(S.plans[first]=newPlan()); p.quests=p.quests.concat(S.missed).slice(0,30); S.missed=[]; ui.vsec={}; save(); rerender(); toast(`Off they go, ${fl}.`); };
-  $('#ms-drop').onclick=()=>{ S.missed=[]; ui.vsec={}; save(); rerender(); };
-  const nextOn=days=>{ let x=S.date; for(let i=0;i<7;i++){ x=addDays(x,1); if(days.includes(wday(x))) break; } return x; };
-  const num=v=>v===''?null:Math.max(0,Math.min(999,parseInt(v,10)||0));
-  const plan=()=>S.plans[pd]||(S.plans[pd]=newPlan());
-  const tidy=()=>{ if(!planned(S.plans[pd])) delete S.plans[pd]; save(); };
-  if ($('#tm-name')) $('#tm-name').onchange=e=>{ mb.name=e.target.value.trim(); save(); rerender(); toast(mb.name?`Today’s mob is now “${mb.name}”.`:'Name reset.'); };
+          <label class="f">Cutscene when it arrives${csSel('np-csa',p.csA)}</label><label class="f">Cutscene when it falls${csSel('np-csk',p.csK)}</label>`)}
+      ${custom?'<button type="button" class="btn ghost block" id="np-clear">Make it a surprise again</button>':''}`
+    :`<div class="px vpanel"><label class="f">Name<input class="inp" id="tm-name" maxlength="${LIM.mob}" placeholder="${esc(mb.group>1?hordeName(mb):mobName(mb))}" value="${esc(mb.name||'')}"></label>
+        <div class="row2"><label class="f">V.coins it’s worth<input class="inp" id="td-bounty" type="number" min="0" max="999" value="${mb.bounty}"></label><label class="f">Gold it drops<input class="inp" id="td-gold" type="number" min="0" max="999" placeholder="Random" value="${mb.gold??''}"></label></div>
+        <p class="small muted">It falls once ${P.he}’s done ${mb.threshold}% of what you assigned this morning.</p></div>${mercy}
+      ${more('today','Taunt, note and cutscene',`<label class="f">Taunt<textarea class="inp" id="td-taunt" maxlength="${LIM.taunt}" placeholder="Pops up on ${P.his} field">${esc(mb.taunt||'')}</textarea></label>
+        <label class="f">Note when ${P.he} wins<textarea class="inp" id="td-note" maxlength="${LIM.note}" placeholder="Handwritten on ${P.his} royal decree">${esc(mb.note||'')}</textarea></label>
+        <label class="f">Cutscene when ${P.he} wins${csSel('td-csk',mb.csK)}</label>`)}`}
+    <button type="button" class="menurow px" id="go-lib"><img alt="" src="${url(icon('book'))}"><span><b>Your Bestiary</b><span>Favorites, bans and your own names</span></span></button></div></div>`;
+}
+function bindMobPage(m,pd,ahead){
+  const mb=S.mob, num=v=>v===''?null:Math.max(0,Math.min(999,parseInt(v,10)||0)), on=(q,ev,fn)=>{ const e=$(q); if(e) e[ev]=fn; };
+  const plan=()=>S.plans[pd]||(S.plans[pd]=newPlan()), tidy=()=>{ if(!planned(S.plans[pd])) delete S.plans[pd]; save(); }, set=(k,v)=>{ plan()[k]=v; tidy(); rerender(); };
+  bindSecs(m,'mobs');
+  on('#go-lib','onclick',()=>{ ui.mobRoom='lib'; renderMain(); $('#main').scrollTop=0; });
+  on('#tm-name','onchange',e=>{ mb.name=e.target.value.trim(); save(); rerender(); toast(mb.name?`Today’s mob is now “${mb.name}”.`:'Name reset.'); });
   m.querySelectorAll('[data-ext]').forEach(b=>b.onclick=()=>{ const was=dayEndAt(S.date); mb.extra=(mb.extra||0)+(+b.dataset.ext); const got=dayEndAt(S.date)-was;
     if (got<=0){ mb.extra-=+b.dataset.ext; toast('No more time to give today.'); return; }
     soft(); save(); rerender(); toast(`${P.He} gets ${dur(got)} more today. How merciful.`); });
@@ -4110,45 +4144,14 @@ function renderVMobs(m){
     save(); renderHud(); toast(mb.taunt?`It pops up on ${P.his} field next time ${P.he} looks.`:'No taunt today.'); };
   if ($('#td-note')) $('#td-note').onchange=e=>{ mb.note=e.target.value.trim(); save(); toast(mb.note?'Your note will be on today’s decree.':'No note today.'); };
   if ($('#td-rest')) $('#td-rest').onclick=()=>{ soft(2); restDay(); save(); renderTabs(); rerender(); toast(`Rest day granted. ${P.His} streak is safe.`); };
-  m.querySelectorAll('#cal button').forEach(b=>b.onclick=()=>{ sync(); ui.planDate=b.dataset.d; rerender(); });
-  $('#np-th').oninput=e=>{ plan().threshold=+e.target.value; $('#np-tv').textContent=e.target.value+'%'; tidy(); };
-  $('#np-th').onchange=()=>{ sync(); rerender(); };
-  $('#np-name').onchange=e=>{ sync(); plan().name=e.target.value.trim(); tidy(); rerender(); };
-  $('#np-bounty').onchange=e=>{ sync(); plan().bounty=num(e.target.value); tidy(); rerender(); };
-  $('#np-gold').onchange=e=>{ sync(); plan().gold=num(e.target.value); tidy(); rerender(); };
-  $('#np-note').onchange=e=>{ sync(); plan().note=e.target.value.trim(); tidy(); rerender(); };
-  $('#np-taunt').onchange=e=>{ sync(); plan().taunt=e.target.value.trim(); tidy(); rerender(); };
-  $('#np-csa').onchange=e=>{ sync(); plan().csA=e.target.value||null; tidy(); rerender(); };
-  $('#np-csk').onchange=e=>{ sync(); plan().csK=e.target.value||null; tidy(); rerender(); };
   if ($('#td-csk')) $('#td-csk').onchange=e=>{ mb.csK=e.target.value||null; save(); toast(mb.csK?`“${csTpl(mb.csK).n}” plays when the mob falls.`:'No cutscene when it falls.'); };
-  $('#np-horde').onchange=e=>{ sync(); const v=e.target.value; plan().boss=v==='boss'; plan().horde=v==='boss'?1:v==='any'?null:+v; tidy(); rerender(); };
-  $('#go-lib').onclick=()=>{ sync(); ui.mobRoom='lib'; renderMain(); $('#main').scrollTop=0; };
-  $('#np-all').ontoggle=e=>{ ui.allMobs=e.target.open; };
-  m.querySelectorAll('.mobpick button').forEach(b=>b.onclick=()=>{ sync(); plan().mob=b.dataset.r?null:{b:+b.dataset.b,v:+b.dataset.v}; tidy(); rerender(); });
-  m.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{ sync(); plan().quests.splice(+b.dataset.pq,1); tidy(); rerender(); });
-  $('#pq-add').onclick=()=>{ sync(); const name=pq.name.trim(); if(!name){ toast('Name the quest first.'); return; }
-    const q={name, dmg:Math.max(1,Math.min(999,parseInt(pq.dmg,10)||1)), taunt:'', ...(pq.proof?{proof:true}:{})}, rep=pq.repeat;
-    if (rep==='once') plan().quests.push(q); else newRecur(q, rep==='weekly'?[wday(pd)]:REPEATS[rep], pd);
-    questInf(); renderHud();
-    ui.pdraft={name:'',dmg:10,taunt:'',repeat:'once'}; tidy(); rerender();
-    toast(rep==='once'?`Planned for ${dayLabel(pd)}.`:`Repeats ${rep==='weekly'?'every '+pdWd:daysText(REPEATS[rep])}, starting ${dayLabel(pd)}.`); };
-  if ($('#np-clear')) $('#np-clear').onclick=()=>{ delete S.plans[pd]; save(); rerender(); toast('Plan cleared.'); };
-  $('#mf-rep').onchange=()=>{ sync(); if(d.repeat==='custom'&&!d.days.length) d.days=[wday(S.date)]; rerender(); };
-  m.querySelectorAll('#mf-days button').forEach(b=>b.onclick=()=>{ sync(); const w=+b.dataset.w; d.days=d.days.includes(w)?d.days.filter(x=>x!==w):[...d.days,w]; rerender(); });
-  $('#mf').onsubmit=e=>{ e.preventDefault(); sync(); const name=d.name.trim(); if(!name){ toast('Give the quest a name first.'); return; }
-    const q={name, dmg:Math.max(1,Math.min(999,parseInt(d.dmg,10)||1)), taunt:d.taunt.trim(), ...(d.proof?{proof:true}:{})}, days=REPEATS[d.repeat]||d.days, rep=d.repeat;
-    if (rep==='once') S.tasks.push({...q, id:nid(), done:false, hit:false});
-    else { if(!days.length){ toast('Pick at least one day.'); return; } newRecur(q,days); }
-    questInf(); renderHud();
-    save(); ui.draft={name:'',dmg:10,repeat:'once',days:[wday(S.date)],taunt:''}; ui.vsec={}; rerender();
-    toast(rep==='once'?`Added to ${P.his} Quest Log.`:`Repeats ${daysText(days)}.`+(days.includes(wday(S.date))?` Today’s is in ${P.his} Quest Log.`:` First one: ${dayLabel(nextOn(days))}.`)); };
-  m.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ const id=b.dataset.del, t=S.tasks.find(x=>x.id===id);
-    if (t&&t.amb&&!t.hit&&ambAlive()){ reseal(); S.amb=null; }   // calling off the ambush (a mimic goes back to being a chest)
-    dropProof(id); S.tasks=S.tasks.filter(x=>x.id!==id); S.pending=S.pending.filter(x=>x!==id); save(); renderTabs(); rerender(); });
-  m.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{ const r=S.recur.find(x=>x.rid===b.dataset.stop); S.recur=S.recur.filter(x=>x!==r);
-    // today's copy goes too, unless it's already done
-    S.tasks=S.tasks.filter(t=>t.rid!==r.rid||t.done||t.hit); S.tasks.forEach(t=>{ if(t.rid===r.rid) delete t.rid; });
-    save(); rerender(); toast(`“${r.name}” stopped repeating.`); });
+  on('#np-th','oninput',e=>{ plan().threshold=+e.target.value; $('#np-tv').textContent=e.target.value+'%'; tidy(); }); on('#np-th','onchange',()=>rerender());
+  ['name','note','taunt'].forEach(k=>on('#np-'+k,'onchange',e=>set(k,e.target.value.trim()))); ['bounty','gold'].forEach(k=>on('#np-'+k,'onchange',e=>set(k,num(e.target.value))));
+  on('#np-csa','onchange',e=>set('csA',e.target.value||null)); on('#np-csk','onchange',e=>set('csK',e.target.value||null));
+  on('#np-horde','onchange',e=>{ const v=e.target.value; plan().boss=v==='boss'; set('horde',v==='boss'?1:v==='any'?null:+v); });
+  on('#np-all','ontoggle',e=>{ ui.allMobs=e.target.open; });
+  m.querySelectorAll('.mobpick button').forEach(b=>b.onclick=()=>set('mob',b.dataset.r?null:{b:+b.dataset.b,v:+b.dataset.v}));
+  on('#np-clear','onclick',()=>{ S.plans[pd]={...newPlan(),quests:plan().quests}; tidy(); rerender(); toast('A surprise it is. Your quests stay.'); });
 }
 // her Bestiary (FIELD <-> BESTIARY on the Mobs tab): every mob she can send, with her own names and lore, favorites and bans
 function drawLib(x,now){
