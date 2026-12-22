@@ -797,8 +797,8 @@ main .stage .contents,main .stage .btn.ghost{color:#fff}main .stage .btn.ghost{b
 
 /* his quest screen: the big picture, and her scroll hanging under it (see fieldFit) */
 .stage.field{aspect-ratio:auto;height:78.4vw;max-height:376px;transition:height .2s ease-out;z-index:1;box-shadow:none}.stage.field canvas{position:absolute;max-width:none;transition:top .2s ease-out}.stage.field.drag,.stage.field.drag canvas{transition:none}
-.fhp{position:absolute;left:12px;right:12px;top:8px;z-index:3;pointer-events:none;color:#fff;font:400 16px/1.1 var(--f-display);text-shadow:0 2px 0 #24110a,0 0 4px #24110a,0 0 4px #24110a}
-.fhp div{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}.fhp b{font-weight:400;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fhp b img{width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:5px}.fhp span{white-space:nowrap}
+.fhp{position:absolute;left:12px;right:12px;top:8px;z-index:3;pointer-events:none;color:#fff;font:400 16px/1.1 var(--f-display);text-shadow:-1.5px -1.5px 0 #24110a,0 -2px 0 #24110a,1.5px -1.5px 0 #24110a,2px 0 0 #24110a,1.5px 1.5px 0 #24110a,0 2.5px 0 #24110a,-1.5px 1.5px 0 #24110a,-2px 0 0 #24110a}
+.fhp div{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}.fhp b{font-weight:400;min-width:0;white-space:nowrap;overflow:hidden;padding:3px;margin:-3px;text-overflow:ellipsis}.fhp b img{width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:5px}.fhp span{white-space:nowrap}
 .fhp u{display:block;height:13px;border-radius:8px;background:#24110a;padding:3px;overflow:hidden}.fhp u[hidden]{display:none}.fhp u i{display:block;height:7px;border-radius:5px;background:#f0564a;transition:width .5s}.fhp u.boss{box-shadow:0 0 0 2px #ffc83d}.fhp u.boss i{background:#c257bb}
 .stage.field .tpop{top:52px}.stage.field .innbtn{left:5px;bottom:17px;width:44px;height:44px}.stage.field .innbtn img{width:25px;height:25px}
 .qsheet{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;z-index:2;margin-top:-12px;padding:0 7px}
@@ -824,7 +824,7 @@ main .stage .contents,main .stage .btn.ghost{color:#fff}main .stage .btn.ghost{b
 .stage.lairv{aspect-ratio:auto;max-height:none;flex:none;overflow:hidden;box-shadow:none;transition:height .2s ease-out}.lpic{position:absolute;left:0;right:0;top:0;transition:top .2s ease-out}.lpic canvas{position:absolute;inset:0;width:100%;height:100%}.stage.lairv.drag,.stage.lairv.drag .lpic{transition:none}
 .stage.lairv.small .gnav,.stage.lairv.small .go{display:none}.stage.lairv .go{bottom:26px}.stage.lairv .gnav.d{bottom:64px}
 .vsheet{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;z-index:2;margin-top:-18px;background:#fff6fa;border-radius:24px 24px 0 0;border-top:5px solid #ee4f8b;box-shadow:0 0 0 2.5px var(--line)}
-.vgrip{flex:none;position:relative;height:26px;border:0;padding:0;background:none;cursor:grab;touch-action:none}.vgrip::before{content:"";position:absolute;inset:-22px 0 -6px}.vgrip::after{content:"";position:absolute;left:50%;top:17px;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:#e3a9c4}.vgrip img{position:absolute;left:50%;top:-25px;height:34px;width:auto;transform:translateX(-50%)}
+.vgrip{flex:none;position:relative;height:26px;border:0;padding:0;background:none;cursor:grab;touch-action:none}.vgrip::before{content:"";position:absolute;inset:-22px 0 -6px}.vgrip::after{content:"";position:absolute;left:50%;top:9px;width:48px;height:5px;margin-left:-24px;border-radius:3px;background:#d98db0}
 .vpar{flex:1;min-height:0;overflow:hidden;padding:4px 16px 22px;touch-action:none}.vsheet.up .vpar{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}.vpar .hrow h2{margin:0;font-size:24px}
 .did{display:flex;flex-direction:column;gap:4px}.did>b{font:400 18px/1.25 var(--f-display);overflow-wrap:anywhere}.did>span{font-size:15px;color:var(--muted)}
 .reacts{margin-top:8px}.reacts button{min-width:0;min-height:46px;border:0;border-radius:14px;background:#ee4f8b;color:#fff;font:400 15px/1.15 var(--f-display);padding:8px 6px;cursor:pointer;box-shadow:0 0 0 2.5px var(--line),inset 0 -4px 0 #bf2f66;overflow-wrap:anywhere}.reacts button:last-child{background:#fff;color:var(--ink);box-shadow:0 0 0 2.5px var(--edge)}
@@ -920,6 +920,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .rdot{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 7px 0 3px;vertical-align:-1px;box-shadow:0 0 0 2px var(--line)}details.cat summary{color:var(--ink)}
 /* "Bigger text" in Settings must win over the sizes above */
 .bigtext .detail p:not(.hand),.bigtext .paper p:not(.hand):not(.small):not(.slain):not(.riddle){font-size:21px}.bigtext :is(.small,.hint,label.f,.f,.need,.empty,.clsnote,.menurow span span,.pactrow span span,.cls span,.did>span,.paper .sub,.switch small,.dirgrid span,.lims span),.bigtext .paper p:is(.small,.slain){font-size:18px}
+/* scrolling boxes cut off a button's outline unless they leave room for it */
+.show .info{padding:4px;margin:-4px}
 
 </style>
 
@@ -3338,7 +3340,7 @@ function renderQuestLog(){
   const L=wait>0?[...qOrder.filter(id=>byId.has(id)).map(id=>byId.get(id)),...S.tasks.filter(t=>!qOrder.includes(t.id))]:S.tasks.slice().sort((a,b)=>gone(a)-gone(b));
   qOrder=L.map(t=>t.id);
   const note=m.state==='dead'&&S.tasks.some(openQ)?'Bonus quests kick gold out of it.':m.bless&&(m.state==='alive'||m.state==='coming')?'Blessed: double gold when it falls.':'';
-  box.innerHTML=`<div class="seal" aria-hidden="true"><img alt="" src="${url(CROWN())}"></div><h2>Quest Log</h2><p class="by">by order of ${esc(S.villName)}</p>${note?`<p class="qnote">${note}</p>`:''}
+  box.innerHTML=`<div class="seal" aria-hidden="true"><img alt="" src="${url(CROWN_IN('#7a1424'))}"></div><h2>Quest Log</h2><p class="by">by order of ${esc(S.villName)}</p>${note?`<p class="qnote">${note}</p>`:''}
       <ul class="ql">${L.map(t=>{ const el=now-(inkAt.get(t.id)??-1e9), fresh=t.done&&el<260;
         return `<li class="qi ${t.done?'done':''} ${t.hit||t.burnt?'killed':''} ${t.burnt?'burnt':''} ${t.amb?'amb':''} ${fresh?'fresh':''}" ${fresh?`style="--ago:-${Math.round(el)}ms"`:''} data-id="${t.id}" role="checkbox" aria-checked="${t.done}" tabindex="${t.hit||t.burnt?-1:0}">
         <span class="box">${t.done?CHECK_SVG:t.burnt?'<b aria-hidden="true">X</b>':''}</span><span class="txt"><span class="qn">${t.riddle&&!t.riddle.open?`“${esc(t.riddle.q)}”`:esc(t.name)}${fresh?QUILL:''}</span>${qTags(t)}${t.pf==='no'&&t.pfWhy?`<small class="pfwhy">“${esc(t.pfWhy)}”</small>`:''}</span></li>`; }).join('')||'<li class="empty" style="color:#7a5a3a">No quests today. Suspicious.</li>'}</ul>`;
@@ -3650,7 +3652,7 @@ function renderShop(m){
       ${forge||has('forge')?`<button class="go${forge?' back':''}" id="go-room" aria-label="${forge?'Back to the shop':'Go to the forge'}"><i></i>${forge?'Shop':'Forge'}</button>`:''}</div>
     <div class="below wrap"><div class="stack">
       <div class="px speech"><img alt="" src="${url(forge?smithFace():villSprite(true))}"><div style="min-width:0"><div class="who2">${forge?'The Blacksmith':'The Shopkeeper'}</div><p id="shopline">${arriving?ARRIVE_LINES[ui.shopRoom]:lines[Math.floor(Math.random()*lines.length)]}</p></div></div>
-      <p class="hint">${forge?`This week’s stock. New gear arrives in ${stockDays()} day${stockDays()===1?'':'s'}. You have <b style="color:var(--gold)">${S.gold} gold</b>.`:`You have <b style="color:var(--hex)">${S.vcoins} V.coins</b>. Tap a crate to look closer.`}</p>
+      <p class="hint">${forge?`This week’s stock. New gear arrives in ${stockDays()} day${stockDays()===1?'':'s'}. You have <b style="color:var(--gold)">${S.gold} gold</b>.`:`You have <b style="color:var(--hex)">${S.vcoins} V.coins</b>. Tap a treat to look closer.`}</p>
       ${stock?`<div class="crates">${stock}</div>`:`<div class="px empty">${forge?'The racks are bare this week.':'The shelves are empty. Ask your Villainess to stock them.'}</div>`}</div></div>`;
   const cv=$('#shopcv'); shopCtx=hiCanvas(cv); shopCtx.imageSmoothingEnabled=true; shopT0=performance.now();
   let li=0; cv.onclick=()=>{ li=(li+1)%lines.length; $('#shopline').textContent=lines[li]; };
@@ -4860,7 +4862,7 @@ function renderLair(m){
   m.innerHTML=`<div class="stage lairv" id="lstage"><div class="lpic" id="lpic"><canvas id="grcv" class="pan" width="480" height="580" aria-label="Your castle grounds. Scroll up and down to look around, tap a building"></canvas>
       <div class="glabels">${BLD.map(b=>`<button class="glab" data-b="${b.k}" aria-label="${b.n}: ${b.d}">${b.s}</button>`).join('')}</div></div>
       <button class="gnav u" id="gr-l" aria-label="Look further back">▲</button><button class="gnav d" id="gr-r" aria-label="Look closer">▼</button><button class="go" id="go-dec"><i></i>Decorate</button></div>
-    <div class="vsheet" id="vsheet"><button class="vgrip" id="vgrip"><img alt="" src="${url(CROWN())}"></button><div class="vpar" id="vpar"><div class="stack">
+    <div class="vsheet" id="vsheet"><button class="vgrip" id="vgrip"></button><div class="vpar" id="vpar"><div class="stack">
       <div class="hrow"><h2>Today</h2><span class="muted">${done} of ${S.tasks.length} done</span></div>
       ${lairNeeds(proofs,toDeliver)}${doneBlock()}${pactCard()}${chatBtn()}${wickedBlock()}${tip('lair')}${starter()}
       ${/* just for fun, below what needs an answer */ S.softNew&&SOFT[S.softNew-1]?`<div class="px vpanel gossip"><h3 style="margin:0">The goblins are talking</h3><p>“${esc(SOFT[S.softNew-1][1])}”</p><button class="btn ghost block" data-rq="deny">Deny everything</button></div>`:''}
