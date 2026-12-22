@@ -50,6 +50,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .who img{width:40px;height:38px;flex:none;object-fit:contain;object-position:bottom}
 .who .nm{font-family:var(--f-display);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:2px 2px 0 var(--line)}
 .who .sub{font-size:15px;color:var(--muted)}
+.who .sub.two{display:flex;flex-direction:column;line-height:1.15}.who .sub.two span{white-space:nowrap}
 .bar{height:12px;background:var(--line);border:2px solid var(--line);flex:1;position:relative}
 .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#a8ec8a 0 40%,var(--ok) 40%);display:block}
 .gold{display:flex;align-items:center;gap:6px;font-family:var(--f-display);font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:2px 2px 0 var(--line)}
@@ -370,6 +371,48 @@ textarea.inp{resize:vertical;min-height:64px}
 .mobhp .lore{margin:0;font-size:15px;font-style:italic;color:#6b5038;line-height:1.25}
 .vpanel{padding:14px;display:flex;flex-direction:column;gap:14px}
 .vlist{display:flex;flex-direction:column;gap:10px}
+/* her streamlined screens: a short home, menu rows, one section at a time, fold-away options */
+.vsec{display:flex;flex-direction:column;gap:18px}
+.vsec[hidden]{display:none}
+.btn.big{padding:16px 14px;font-size:11px}
+.menu{display:flex;flex-direction:column;gap:12px}
+.menurow{border:0;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;text-align:left;font:inherit;min-height:58px}
+.menurow img{width:34px;height:34px;object-fit:contain;flex:none}
+.menurow>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.menurow b{font-family:var(--f-display);font-size:9px;line-height:1.5;font-weight:400}
+.menurow span span{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.menurow>i{font-style:normal;font-size:26px;line-height:1;color:var(--hex)}
+.backrow{align-self:flex-start;border:0;background:none;color:var(--hex);cursor:pointer;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 0;min-height:44px;font-family:var(--f-display);font-size:11px;line-height:1.5;text-align:left}
+.backrow i{font-style:normal;font-size:28px;line-height:.8}
+.sizes button{background:#1e140d;border:3px solid transparent;color:var(--ink);cursor:pointer;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit}
+.sizes button b{font-family:var(--f-display);font-size:9px;font-weight:400}
+.sizes button span{font-size:13px;color:var(--muted);line-height:1.15;text-align:center}
+.sizes button[aria-pressed="true"]{border-color:var(--hex);background:#3a1a2a}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.idea{background:rgba(0,0,0,.28);border:2px solid var(--wood-hi);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;cursor:pointer;text-align:left;line-height:1.2}
+.idea.dice{border-color:var(--hex-dk);color:var(--hex)}
+details.more summary{cursor:pointer;padding:12px 0;color:var(--muted);font-family:var(--f-display);font-size:9px;line-height:1.5;list-style-position:inside}
+details.more summary img{width:22px;height:22px;vertical-align:middle;margin-left:6px}
+details.more[open]>summary{color:var(--hex)}
+details.more>.stack{padding-top:6px}
+.vtip{border:0;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;font:inherit;background:#3a1a2a;box-shadow:0 0 0 4px var(--hex-dk)}
+.vtip img{width:38px;height:38px;object-fit:contain;flex:none}
+.vtip span{flex:1;min-width:0;line-height:1.3}
+.vtip i{font-style:normal;font-family:var(--f-display);font-size:8px;color:var(--hex);flex:none}
+.vstart{padding-block:6px 20px;gap:18px}
+.vdots{display:flex;gap:8px;justify-content:center}
+.vdots i{width:34px;height:6px;background:var(--line)}.vdots i.on{background:var(--hex)}
+.vsteps{margin:0;padding:0 0 0 24px;display:flex;flex-direction:column;gap:10px;line-height:1.35}
+.vsteps b{color:var(--hex)}
+.vpick{border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
+.vpick i{width:24px;height:24px;border:3px solid var(--wood-hi);flex:none;display:grid;place-items:center;font-style:normal}
+.vpick[aria-pressed="true"] i{background:var(--hex);border-color:var(--hex-dk)}
+.vpick[aria-pressed="true"] i::after{content:"\2713";color:#fff;font-size:17px;line-height:1}
+.vpick[aria-pressed="false"]{opacity:.6}
+.starts button[data-st]{border:0;background:none;color:var(--ink);font:inherit;text-align:left;display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;min-height:36px}
+.starts button[data-st] i{width:20px;height:20px;border:3px solid var(--hex);flex:none;font-style:normal;display:grid;place-items:center;font-size:14px;color:var(--ok)}
+.starts button[data-st]:disabled{color:var(--muted);text-decoration:line-through;cursor:default}
+.starts .link{padding:8px 0}
 .vrow{display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(0,0,0,.22);min-width:0}
 .vrow img{width:32px;height:32px;flex:none}
 .vrow .t{flex:1;min-width:0}
@@ -479,6 +522,9 @@ input[type=range]{accent-color:var(--hex);width:100%}
 .mchest{position:relative;background:none;border:0;padding:0;cursor:pointer;animation:chestdrop .7s .35s steps(7) both}
 .mchest img{width:168px;display:block;margin-top:80px}
 .mchest.shake{animation:chestshake .65s steps(1) both}
+.mchest.bite{animation:chestbite .5s steps(5) both}
+@keyframes chestbite{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-6deg)}100%{transform:scale(1.12)}}
+.mstage .mchest img{object-fit:contain}
 .mflash{position:absolute;inset:0;background:#fff;pointer-events:none;z-index:5;animation:flash .5s steps(4) both}
 .mreward{position:absolute;left:50%;top:0;width:72px;margin-left:-36px;opacity:0;z-index:2;filter:drop-shadow(0 0 6px #fff6c0)}
 .mstage.open .mreward{animation:rise .8s .1s steps(8) both}
@@ -953,8 +999,9 @@ const EXP_KILL=50;                     // EXP when the daily mob falls (before b
 // EXP for the next level, gentle early (first kill levels him up, talents at level 10 in ~2 weeks), ~13 kills for 49→50
 const expNeed=lv=>Math.round((25+lv*7+lv*lv/5)/5)*5;
 // her plan for one calendar day (null = use the default); quests are one-offs added at spawn
-const newPlan=()=>({threshold:null, bounty:null, gold:null, mob:null, horde:null, name:'', note:'', taunt:'', csA:null, csK:null, quests:[]});   // csA/csK: cutscene when it arrives / falls
-const planned=p=>!!p&&(p.threshold!=null||p.bounty!=null||p.gold!=null||!!p.mob||p.horde!=null||!!p.name||!!p.note||!!p.taunt||!!p.csA||!!p.csK||p.quests.length>0);
+const newPlan=()=>({threshold:null, bounty:null, gold:null, mob:null, horde:null, name:'', note:'', taunt:'', csA:null, csK:null, boss:false, quests:[]});   // boss = looks only: one huge crowned mob, a gold-framed HP bar (rules, HP and rewards are the same as any day)
+// csA/csK: cutscene when it arrives / falls
+const planned=p=>!!p&&(p.threshold!=null||p.bounty!=null||p.gold!=null||!!p.mob||p.horde!=null||!!p.name||!!p.note||!!p.taunt||!!p.csA||!!p.csK||!!p.boss||p.quests.length>0);
 /* ---- Solo mode: the NPC Villainess runs his days. Her lists are also the fallback when a real Villainess sets nothing ---- */
 const SIZE_DMG=[0,5,10,20];   // hidden damage by quest size: 1 quick (~10 min), 2 half an hour, 3 big (an hour or more)
 const GOALS={
@@ -967,32 +1014,39 @@ const NPC_POOL={
   body:[['Drink 2 liters of water',1,'Hydrate, little hero. Dry heroes crumble.',1],['10 minutes of stretching',1,'Stiff heroes snap. I’ve seen it.',1],
     ['20 push-ups, any style',1,'Knees count. I won’t tell.',1],['30-minute walk outside',2,'The sun is out. You are not. Fix that.',1],
     ['A 30-minute workout',2,'Sweat now, gloat later.'],['Cook a real meal with a vegetable in it',2,'Cereal is not a meal. I checked.'],
-    ['Meal-prep tomorrow’s lunch',2,'Future you will be fed. Annoyingly well.'],['Go for a run, a swim or a bike ride',3,'Run, hero. Something is chasing you. It’s me.']],
+    ['Meal-prep tomorrow’s lunch',2,'Future you will be fed. Annoyingly well.'],['Go for a run, a swim or a bike ride',3,'Run, hero. Something is chasing you. It’s me.'],
+    ['Take the stairs all day',1,'Elevators are for villains. And I say so.'],['A 10-minute walk after a meal',1,'Walk it off, hero. All of it.'],['Eat two pieces of fruit',1,'Potions grow on trees, you know.'],['Hold a plank three times',1,'Be a bridge. A trembling little bridge.'],['Dance to three songs',1,'Nobody is watching. Except me. Always me.'],['Swap one sugary drink for water',1,'Put the potion of regret down.'],['Balance on one leg while you brush your teeth',1,'Wobble for my amusement.'],['Stretch your back and shoulders before bed',1,'You sit like a question mark. Fix it.']],
   home:[['Make your bed',1,'A hero who sleeps in a nest is no hero.',1],['Do the dishes',1,'My miner refuses to dig through that sink.',1],
     ['A 15-minute speed clean',1,'Set a timer. Panic accordingly.',1],['Tidy the desk',1,'My miner found three mugs under your papers.'],
     ['Take out the trash and recycling',1,'Even my lair takes out its trash. Weekly. Mostly.'],['Do a load of laundry, folded too',2,'Folded. Not on the chair. Not on the floor.'],
     ['Vacuum the floors',2,'The dust bunnies have formed a union.'],['Clean out the fridge',2,'Something in there just blinked at me.'],
-    ['Declutter one drawer or shelf',2,'If you haven’t touched it in a year, it’s mine now.'],['Deep-clean the bathroom',3,'This one bites. Bring gloves.']],
+    ['Declutter one drawer or shelf',2,'If you haven’t touched it in a year, it’s mine now.'],['Deep-clean the bathroom',3,'This one bites. Bring gloves.'],
+    ['Change your bed sheets',2,'Something was living in there. It has moved out.'],['Wipe down the kitchen counters',1,'Crumbs are a mob’s favorite snack.'],['Water the plants',1,'They’ve been whispering about you.'],['Put ten things back where they belong',1,'Ten. I’ll be counting on my fingers.'],['Match up your lonely socks',1,'Reunite them. How disgustingly romantic.'],['Fix one small broken thing',2,'It has been “on the list” since the last age.'],['Clear the chair that holds your clothes',1,'That chair begs for freedom.'],['Sort through one pile of papers',2,'My goblins filed it better. They ate it.']],
   mind:[['Read 20 pages',2,'My orc can read. Can you?',1],['15 minutes on a language app',1,'Learn to say “I surrender” in three languages.',1],
     ['Do a puzzle or a crossword',1,'Exercise that brain. It’s looking soft.',1],['Learn one new thing and explain it to someone',1,'Teach it or it didn’t happen.'],
     ['Watch a lecture or how-to video and take notes',2,'Notes, hero. Not vibes.'],['Practice a skill for 30 minutes',2,'Talent is overrated. Repetition is cruel and effective.'],
-    ['Finish a chapter of your book',2,'The book misses you. It told me.'],['An hour of a course or deep study',3,'One hour. No other tabs. I will know.']],
+    ['Finish a chapter of your book',2,'The book misses you. It told me.'],['An hour of a course or deep study',3,'One hour. No other tabs. I will know.'],
+    ['Look up something you’ve always wondered about',1,'Curiosity: a hero’s most annoying trait.'],['Memorize a short poem or a quote',1,'Recite it to me. With feeling.'],['Listen to a podcast on something new',2,'Let a stranger make you smarter.'],['Learn five words in another language',1,'Learn “mercy” first. You’ll need it.'],['Read an article all the way to the end',1,'Past the headline, hero. Be brave.'],['Play a round of chess or a strategy game',2,'Study your enemy. Hello.']],
   calm:[['5 minutes of breathing or meditation',1,'Breathe in my villainy. Breathe out your fear.',1],['Write three lines in a journal',1,'Dear diary, the Villainess was right again.',1],
     ['10 minutes of fresh air',1,'Touch grass. Literally. I’ll wait.',1],['Plan tomorrow in 5 minutes',1,'A plan! How very unheroic of you.',1],
     ['Go to bed on time tonight',1,'Sleep, hero. Tired heroes are boring to torment.'],['An hour with no phone',2,'Put it down. The memes will survive without you.'],
-    ['A long shower or bath, no rushing',2,'Scrub off the defeat. Oh wait, you’re winning. Ugh.'],['Do something nice just for you',2,'Treat yourself. Not with my treats.']],
+    ['A long shower or bath, no rushing',2,'Scrub off the defeat. Oh wait, you’re winning. Ugh.'],['Do something nice just for you',2,'Treat yourself. Not with my treats.'],
+    ['Drink something warm, slowly, doing nothing else',1,'One cup. Zero screens. I’m timing you.'],['Write down three good things from today',1,'I expect to be all three.'],['Listen to an album with your eyes closed',2,'If you fall asleep, I win.'],['No screens for the last 30 minutes before bed',1,'The glowing rectangle will survive the night.'],['Tidy up one worry: write it down and one next step',1,'Name the monster, then poke it.'],['Sit somewhere quiet for ten minutes',1,'Listen. That’s the sound of me plotting.']],
   work:[['One 25-minute focus session',1,'Twenty-five minutes. No snacks. Go.',1],['Write tomorrow’s to-do list',1,'Write it before I write it for you.',1],
     ['Pay a bill or handle one piece of paperwork',1,'Paperwork: the true final boss.'],['Tidy your files or desktop',1,'Forty files called “final”. Choose one.'],
     ['Get your inbox under control',2,'Your inbox is my favorite dungeon.'],['Do the task you’ve been dodging',2,'Yes, that one. I can see you squirming.'],
-    ['Check your budget and spending',2,'Where did the gold go, hero? Where?'],['Two hours of deep work',3,'Heroes have done less and gotten statues.']],
+    ['Check your budget and spending',2,'Where did the gold go, hero? Where?'],['Two hours of deep work',3,'Heroes have done less and gotten statues.'],
+    ['Pick your top three tasks and do the first one',2,'Three. Not thirty. I know you.'],['Turn off notifications for an hour of work',2,'Silence the tiny screaming box.'],['Reply to the message you’ve been avoiding',1,'It’s been staring at you for days.'],['Clear your open tabs',1,'Forty-seven tabs. That’s not research, that’s a cry for help.'],['Finish one thing that’s almost done',2,'Ninety percent done is zero percent done, hero.'],['Prepare everything for tomorrow morning',1,'Morning you is weak. Help them.']],
   people:[['Text a friend you haven’t talked to in a while',1,'They miss you. Ugh, how sweet.',1],['Give someone a real compliment',1,'Say something nice. It won’t kill you. Probably.',1],
     ['Make plans to see someone',1,'An actual plan, with a date. Not “we should hang out sometime”.'],['Write a thank-you message',1,'Gratitude. Disgusting. Do it anyway.'],
     ['Call your family',2,'Call home. Even villains call their mothers.'],['Help someone with something',2,'Heroics, hero. Look it up.'],
-    ['Spend an hour with someone, phones away',3,'Real faces. No screens. Terrifying, I know.']],
+    ['Spend an hour with someone, phones away',3,'Real faces. No screens. Terrifying, I know.'],
+    ['Send someone a photo that reminded you of them',1,'Sentimental. I’ll allow it.'],['Ask someone how they are and really listen',1,'Ears open, mouth closed. A rare hero move.'],['Hold a door, carry a bag, do a small kindness',1,'Ugh. Goodness. It gets everywhere.'],['Cook or bake something to share',2,'Save me a piece. That’s an order.'],['Remember a birthday or a big day coming up',1,'Write it down before you betray them.'],['Play a game with someone',2,'Crush them. Lovingly.']],
   make:[['Draw, write or make something for 15 minutes',1,'Make something. Anything. Even a mess.',1],['Practice your instrument for 20 minutes',2,'My sheep have asked for earplugs.',1],
     ['Take a photo of something beautiful',1,'Find beauty. I’ll allow it, today.'],['Share something you made',1,'Show the world. Brace for compliments.'],
     ['Learn one new technique',2,'A new trick for an old hero.'],['Finish something you started',2,'Half-finished things fear me. Finish them first.'],
-    ['Work on your project for an hour',3,'The project gathers dust. The dust gathers me.']]
+    ['Work on your project for an hour',3,'The project gathers dust. The dust gathers me.'],
+    ['Doodle your day as a tiny comic',1,'Draw me taller than you.'],['Write a six-line story',1,'Six lines. Make the villainess win.'],['Rearrange one corner of a room',2,'Evil lairs are all about the corners.'],['Try a recipe you’ve never made',2,'If it explodes, it counts double. It does not.'],['Collect five ideas for your next project',1,'Steal boldly, like a professional.'],['Sing or play one song start to finish',1,'My sheep have braced themselves.']]
 };
 // his answers to her questions: how many quests a day, how many big ones, and how hard she pushes (the kill threshold)
 const TIME={short:{n:3, big:0, l:'About 15 minutes'}, some:{n:4, big:1, l:'30 to 60 minutes'}, lots:{n:5, big:2, l:'An hour or more'}};
@@ -1424,7 +1478,7 @@ function decThumb(rk, sp, key){ const lay={...layOf(rk), [sp]:key};
     t.drawImage(big,bx,by,bw,bh,Math.round((128-bw*s)/2),Math.round((96-bh*s)/2),Math.round(bw*s),Math.round(bh*s)); return c; }); }
 
 // solo mode: the NPC Villainess scribbles one of these on the decree (a real Villainess writes her own, or nothing)
-const NPC_NOTES=['Don’t spend it all on snacks. Actually, do.','Fine. You win today. Enjoy it, peasant.','I let you win. Obviously.','Tomorrow’s mob has your name on it.','Not bad, hero. Not good either.','Hmph. Lucky swing.','Same time tomorrow. I’ll bring a bigger mob.','You call that a fight? …Fine. It was a fight.'];
+const NPC_NOTES=['Don’t spend it all on snacks. Actually, do.','Fine. You win today. Enjoy it, peasant.','I let you win. Obviously.','Tomorrow’s mob has your name on it.','Not bad, hero. Not good either.','Hmph. Lucky swing.','Same time tomorrow. I’ll bring a bigger mob.','You call that a fight? …Fine. It was a fight.','I’m not angry. I’m redecorating my dungeon.','Take the coins. Take them before I change my mind.','My mob says you hit like a hero. It meant that rudely.','Enjoy tonight. I certainly won’t be proud of you.','Well fought. Tell no one I wrote that.','I’ve seen worse heroes. Recently, even.','You’re becoming a habit, hero.','One more win and I’ll have to learn your name.'];
 function freshState(){
   return {
     cls:null, sex:null, heroName:'', gold:0, vcoins:0, exp:0, level:1, day:1, streak:0, best:0, infamy:0,
@@ -1440,7 +1494,7 @@ function freshState(){
     bag:[], gear:[], equip:{}, forge:{}, tal:{}, talV:2, econ:1,
     amb:null, news:[], reports:[], reportNew:null,   // today's ambusher, spell news for him, her end-of-day scouting reports
     cs:{}, csQ:[],   // her cutscene lines per template, cutscenes waiting to play for him
-    decor:{own:[], rooms:{}}, look:{dye:'crimson'}, infEarn:0   // her bought decorations and what's placed where, her royal colors, Infamy earned all time
+    decor:{own:[], rooms:{}}, look:{dye:'crimson'}, infEarn:0, chests:[], vset:0, vtips:{}   // her bought decorations and what's placed where, her royal colors, Infamy earned all time
   };
 }
 // two separate saves, one per mode (solo / duo), plus the mode last played. KEY alone = a save that hasn't picked a mode yet
@@ -1467,6 +1521,7 @@ function upgrade(S){
   S.news??=[]; S.reports??=[]; S.amb??=null;
   S.lib??={}; S.dex??={};   // her mob library edits, his bestiary
   S.cs??={}; S.csQ??=[];
+  S.chests??=[]; S.vset??=(S.day>1?1:0); S.vtips??={};   // her first-time walkthrough (skipped for games already under way) and the tips she's seen
   S.decor??={own:[], rooms:{}}; S.look??={dye:'crimson'}; S.infEarn??=S.infamy||0;   // her grounds and rooms
   if (S.mob && (S.mob.state==='alive'||S.mob.state==='dead')) S.dex[mobId(S.mob)]??={met:1, slain:0, fled:0};   // the mob already out when the bestiary arrived   // saves from before the title screen pick a mode once, then keep everything
   return S;
@@ -1477,6 +1532,7 @@ let S=upgrade(readSave(slotKey(localStorage.getItem(LAST)))||readSave(KEY)||fres
 const addInf=n=>{ S.infamy+=n; S.infEarn=(S.infEarn||0)+n; };   // her Infamy, and the all-time count for her treasury
 // sending quests earns her +1 each, up to 3 a day
 const questInf=()=>{ if(!S.infQ||S.infQ.d!==S.date) S.infQ={d:S.date,n:0}; if(S.infQ.n<3){ S.infQ.n++; addInf(1); } };
+const CHEST_MAX=5;   // sealed chests waiting in his Bag at once
 const LIM={hero:14, vill:30, mob:30, lore:160, quest:80, taunt:140, note:90, reward:40, desc:200, price:9999, coins:999, cline:120};
 const clip=(v,n)=>typeof v==='string'?[...v].slice(0,n).join(''):v;   // by characters, so emoji never split
 const clampN=(v,lo,hi)=>v==null?v:Math.max(lo,Math.min(hi,Math.round(+v)||0));
@@ -1487,6 +1543,7 @@ function tidyText(){
   Object.values(S.plans||{}).forEach(p=>{ p.name=clip(p.name,LIM.mob); p.note=clip(p.note,LIM.note); p.taunt=clip(p.taunt,LIM.taunt); (p.quests||[]).forEach(q=>q.name=clip(q.name,LIM.quest)); });
   (S.shop||[]).forEach(r=>{ r.name=clip(r.name,LIM.reward); r.desc=clip(r.desc,LIM.desc); r.price=clampN(r.price,1,LIM.price); });
   (S.bag||[]).forEach(r=>{ r.name=clip(r.name,LIM.reward); r.desc=clip(r.desc,LIM.desc); });
+  S.chests=(S.chests||[]).slice(0,CHEST_MAX+1); S.chests.forEach(r=>{ r.name=clip(r.name,LIM.reward); r.desc=clip(r.desc,LIM.desc); r.quest=clip(r.quest,LIM.quest); r.taunt=clip(r.taunt,LIM.taunt); r.gold=clampN(r.gold,0,LIM.coins); });
   (S.miles||[]).forEach(r=>{ r.name=clip(r.name,LIM.reward); r.desc=clip(r.desc,LIM.desc); });
   Object.values(S.lib||{}).forEach(e=>{ e.name=clip(e.name,LIM.mob); e.horde=clip(e.horde,LIM.mob); e.lore=clip(e.lore,LIM.lore); });
   if (S.loot){ S.loot.name=clip(S.loot.name,LIM.mob+20); S.loot.note=clip(S.loot.note,LIM.note); }
@@ -1497,7 +1554,9 @@ function tidyText(){
   S.csQ=(S.csQ||[]).filter(c=>c&&csTpl(c.k)&&c.mob).slice(-5).map(c=>({...c, sc:csTidy(c.sc,csTpl(c.k)), mob:{...c.mob, name:clip(c.mob.name,LIM.mob+20)}}));
 }
 tidyText();
-function save(){ tidyText(); try{ if(S.mode){ localStorage.setItem(slotKey(S.mode),JSON.stringify(S)); localStorage.setItem(LAST,S.mode); localStorage.removeItem(KEY); } else localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+let saveWarned=false;
+function save(){ tidyText(); try{ if(S.mode){ localStorage.setItem(slotKey(S.mode),JSON.stringify(S)); localStorage.setItem(LAST,S.mode); localStorage.removeItem(KEY); } else localStorage.setItem(KEY,JSON.stringify(S)); }
+  catch(e){ if(!saveWarned){ saveWarned=true; setTimeout(()=>toast('This phone is out of storage. Your progress isn’t being saved!'),0); } } }
 
 /* =========================================================
    The clock: game days follow the phone's local time, so travel and daylight saving just work
@@ -1542,7 +1601,7 @@ const spendInn=()=>{ S.inn.used[innKey()]=(S.inn.used[innKey()]||0)+1; };
 // today becomes a rest day: the mob goes home, no bounty, the streak is safe
 function restDay(){ if (solo()) queueCut('restday','rest');   // the NPC tiptoes in on his rest day
   S.pending.forEach(id=>{ const t=S.tasks.find(x=>x.id===id); if(t) t.hit=true; }); S.pending=[]; S.mob.state='rest'; S.req=null; S.tally.rests++;
-  if (S.amb){ S.tasks=S.tasks.filter(t=>!t.amb||t.hit); S.amb=null; } }
+  if (S.amb){ reseal(); S.tasks=S.tasks.filter(t=>!t.amb||(t.hit&&!(S.amb.mim&&S.amb.state==='alive'&&t.mim))); S.amb=null; } }
 // bring back the streak that fell yesterday (Inn token or her revive). Milestones it already paid out stay paid
 function revive(){ const before=S.streak; S.streak+=S.lost.streak; S.best=Math.max(S.best,S.streak);
   S.mileGot=[...new Set([...S.mileGot,...(S.lost.got||[])])]; S.lost=null; S.rev=null; checkMiles(before); }
@@ -1577,6 +1636,25 @@ function addRecur(date){
   S.recur.filter(r=>recurOn(r,date)&&!S.tasks.some(t=>t.rid===r.rid))
     .forEach(r=>S.tasks.push({id:nid(), rid:r.rid, name:r.name, dmg:r.dmg, taunt:r.taunt||'', ...(r.npc?{npc:r.npc}:{}), ...(r.proof?{proof:true}:{}), done:false, hit:false}));
 }
+/* Treasure chests (Dec 22, from the owner's spec): she fills one with a treat and/or gold and it waits sealed in his Bag.
+   She always knows what's inside. She can make it a mimic: opening it wakes a bonus mob (S.amb with mim:1, same rules as an
+   ambusher: one surprise quest, never touches the daily mob) that spits out the loot once its quest is done. If the day ends
+   first, it snaps shut and waits in his Bag again: he never loses what she put in. S.chests = [{id,name,desc,icon,gold,mimic,quest,taunt,npc?}] */
+const chestLoot=c=>[c.name, c.gold?c.gold+' gold':''].filter(Boolean).join(' and ');
+function takeLoot(c){ S.gold+=c.gold||0; S.mob.eg=(S.mob.eg||0)+(c.gold||0);
+  if (c.name) S.bag.push({id:nid(), name:c.name, icon:c.icon, desc:c.desc||'', used:false, delivered:false, day:S.day}); }
+function reseal(){ const a=S.amb; if(a&&a.mim&&a.state==='alive'&&a.chest) S.chests.push(a.chest); }   // an unbeaten mimic goes back to being a chest
+const canOpen=()=>S.mob.state!=='alive'&&S.mob.state!=='dead'?'It won’t budge until today’s mob is out.':S.amb&&S.amb.state==='alive'?'Something is already lurking behind you. Deal with that first.':'';
+function wakeMimic(c){ S.chests=S.chests.filter(x=>x!==c);
+  S.amb={...rmob(), mim:1, gold:c.gold||0, chest:c, state:'alive'};
+  S.tasks.unshift({id:nid(), name:c.quest, dmg:0, amb:true, mim:true, taunt:c.taunt||'', done:false, hit:false}); }
+// solo: now and then (at most every 5 days) the NPC leaves a small chest of gold; about 1 in 3 bites
+function npcChest(){
+  if (S.day<3||S.chests.length||S.day-(S.npcChest||0)<5||Math.random()>=.25) return; S.npcChest=S.day;
+  const have=new Set(S.tasks.map(t=>t.name)), goals=(S.solo||{}).goals||Object.keys(GOALS), l=POOL_ALL.filter(e=>e.size===1&&goals.includes(e.g)&&!have.has(e.name)), e=l[Math.floor(Math.random()*l.length)], mimic=!!e&&Math.random()<.35;
+  S.chests.push({id:nid(), name:'', desc:'', icon:'star', gold:15+Math.floor(Math.random()*16), mimic, quest:mimic?e.name:'', taunt:mimic?e.taunt:'', npc:1});
+  tellHero({ic:'chest', h:'A CHEST!', t:'I left something in your Bag. Go on. Open it. What’s the worst that could happen?'});
+}
 // a new schedule; today gets its copy right away if today is one of its days
 function newRecur(q,days,from){ const r={rid:nid(), name:q.name, dmg:q.dmg, taunt:q.taunt||'', days:[...days].sort(), ...(from&&from>S.date?{from}:{}), ...(q.npc?{npc:q.npc}:{}), ...(q.proof?{proof:true}:{})}; S.recur.push(r); addRecur(S.date); return r; }
 // a new game day: the mob's look is rolled now, everything else is read from her plan at spawn time
@@ -1593,11 +1671,13 @@ function spawnMob(){
   if (p.mob){ m.b=p.mob.b; m.v=p.mob.v; }                        // hand-picked: comes even if it's banned
   else if (!inPool(m)){ const a=rmob(mobId(m)); m.b=a.b; m.v=a.v; }  // she banned the rolled look before it arrived
   if (p.horde!=null) m.group=p.horde;
+  if (p.boss){ m.boss=1; m.group=1; }
   dexOf(m).met++;
   const total=S.tasks.reduce((a,t)=>a+t.dmg,0), threshold=p.threshold??npcThreshold();
   // her taunt for the day pops up on his field; the NPC Villainess borrows one of her quest taunts
   const qt=S.tasks.filter(t=>t.taunt).map(t=>t.taunt), taunt=p.taunt||m.taunt||(solo()&&qt.length?qt[Math.floor(Math.random()*qt.length)]:'');
-  Object.assign(m, {threshold, hp:total*threshold/100, dmg:0, bounty:p.bounty??DEF.bounty, gold:p.gold, name:p.name||m.name||'', note:p.note||'', taunt, state:'alive', csK:p.csK||null});
+  Object.assign(m, {threshold, hp:Math.max(1,total*threshold/100), dmg:0, bounty:p.bounty??DEF.bounty, gold:p.gold, name:p.name||m.name||'', note:p.note||'', taunt, state:'alive', csK:p.csK||null});
+  if (solo()) npcChest();
   if (p.csA) queueCut(p.csA,'arrive');   // her cutscene for its arrival plays the next time he opens the Idle tab
   else if (solo() && !p.csK) npcBossDay();
   delete S.plans[S.date];
@@ -1627,7 +1707,8 @@ function landHit(task){
 // the ambusher falls to its one quest: gold only, it never touches the daily mob's HP
 function landAmb(task){
   task.hit=true; S.pending=S.pending.filter(id=>id!==task.id); S.tally.quests++;
-  const a=S.amb; if (a&&a.state==='alive'){ a.state='dead'; task.kick=a.gold; S.gold+=a.gold; S.mob.eg=(S.mob.eg||0)+a.gold; }
+  const a=S.amb; if (a&&a.state==='alive'&&a.mim){ a.state='dead'; task.kick=a.gold; task.loot=chestLoot(a.chest); takeLoot(a.chest); }
+  else if (a&&a.state==='alive'){ a.state='dead'; task.kick=a.gold; S.gold+=a.gold; S.mob.eg=(S.mob.eg||0)+a.gold; }
   save(); return false;
 }
 /* Proof checks: she can ask for a photo on any quest. The photo waits on this phone (its own storage key, shrunk to
@@ -1647,9 +1728,10 @@ function sealProof(t, ok, why=''){
 }
 // her raven's end-of-day scouting report: what he did with the day she gave him
 function scout(m){
-  const qs=S.tasks.filter(t=>!t.amb).map(t=>({n:t.name, s:t.burnt?'burnt':t.hit?(t.kick?'kick':'done'):'missed'})), at=S.tasks.find(t=>t.amb);
+  const qs=S.tasks.filter(t=>!t.amb).map(t=>({n:t.name, s:t.burnt?'burnt':t.hit?(t.kick?'kick':'done'):'missed'}));
+  const side=t=>t?{n:t.name, s:t.hit?'done':'missed'}:null;   // her ambusher or a mimic: driven off or not
   const r={day:S.day, date:S.date, name:dailyName(m), out:m.state==='dead'?'slain':m.state==='rest'?'rest':'fled', at:m.killAt||null, qs,
-    amb:S.amb&&at?{n:at.name, s:S.amb.state==='dead'?'done':'missed'}:null, spells:Object.keys(m.cast||{}),
+    amb:side(S.tasks.find(t=>t.amb&&!t.mim)), mim:side(S.tasks.find(t=>t.mim)), spells:Object.keys(m.cast||{}),
     gold:m.eg||0, vc:m.ev||0, streak:S.streak, was:S.fled&&!S.fled.rest?S.fled.streak||0:0, proofs:m.proofs||0, refused:m.refused||0};
   S.reports=[r,...(S.reports||[])].slice(0,30); S.reportNew=r.day;
 }
@@ -1668,12 +1750,12 @@ function endDay(){
   if (m.state==='alive'){ const was=S.fled&&!S.fled.rest?S.fled:null; S.fled={name:dailyName(m), streak:S.streak||(was?was.streak:0), n:(was?was.n||1:0)+1}; S.lost=S.streak?{date:addDays(S.date,1), streak:S.streak, got:S.mileGot}:null; S.streak=0; S.mileGot=[]; S.tally.fled++; dexOf(m).fled++; }
   scout(m);
   S.req=null; S.rev=null; S.endFor=null; S.day++;
-  const hers=S.tasks.filter(t=>!t.npc&&!t.rid); if (hers.length) S.past=hers.map(({name,dmg,taunt})=>({name,dmg,taunt}));
+  const hers=S.tasks.filter(t=>!t.npc&&!t.rid&&!t.amb); if (hers.length) S.past=hers.map(({name,dmg,taunt})=>({name,dmg,taunt}));
   S.npcRecent=S.tasks.filter(t=>t.npc==='roll').map(t=>t.name);
   // repeating quests come back fresh with the new day (only on their days); her unfinished one-offs carry over
   // (ambush quests and ones that burned up under Haste go with the day)
   S.tasks=S.tasks.filter(t=>!t.rid&&!t.done&&t.npc!=='roll'&&!t.amb&&!t.burnt); S.tasks.forEach(t=>{ delete t.haste; delete t.pf; delete t.pfWhy; });
-  S.pending=[]; S.amb=null; S.csQ=(S.csQ||[]).filter(c=>c.when!=='arrive'&&c.when!=='rest');   // a boss intro or rest-day scene he never saw goes with its day
+  S.pending=[]; reseal(); S.amb=null; S.csQ=(S.csQ||[]).filter(c=>c.when!=='arrive'&&c.when!=='rest');   // a boss intro or rest-day scene he never saw goes with its day
   startDay(addDays(S.date,1));
   // photos left behind by an old save or a reset are never kept
   try{ Object.keys(localStorage).filter(k=>k.startsWith(PROOF)&&!proofsWaiting().some(t=>PROOF+t.id===k)).forEach(k=>localStorage.removeItem(k)); }catch(e){}
@@ -1723,10 +1805,10 @@ function renderHud(){
   if (!setupDone() && ui.role==='hero'){ h.innerHTML=`<div class="hud-row"><div class="who"><div class="nm">New game</div></div>${S.mode?roleSw:''}</div>`; if(!S.mode) return; bindRole(); return; }
   if (ui.role==='hero'){
     const need=expNeed(S.level), pct=Math.min(100,S.exp/need*100);
-    h.innerHTML=`<div class="hud-row"><div class="who"><img alt="" src="${url(avatar())}"><div style="min-width:0"><div class="nm">${esc(S.heroName)}</div><div class="sub">Lv ${S.level} ${CLASSES[S.cls].name} · Day ${S.day} · Streak ${S.streak}</div></div></div>${roleSw}</div>
+    h.innerHTML=`<div class="hud-row"><div class="who"><img alt="" src="${url(avatar())}"><div style="min-width:0"><div class="nm">${esc(S.heroName)}</div><div class="sub two"><span>Lv ${S.level} ${CLASSES[S.cls].name}</span><span>Day ${S.day} · Streak ${S.streak}</span></div></div></div>${roleSw}</div>
       <div class="hud-row"><span class="lbl">EXP</span><div class="bar" aria-label="Experience ${S.exp} of ${need}"><i style="width:${pct}%"></i></div><div class="gold" aria-label="${S.gold} gold"><img alt="" src="${coin}">${S.gold}</div><div class="gold vc" aria-label="${S.vcoins} V.coins"><img alt="" src="${url(VCOIN())}">${S.vcoins}</div></div>`;
   } else {
-    h.innerHTML=`<div class="hud-row"><div class="who"><img alt="" src="${url(villSprite(false))}"><div style="min-width:0"><div class="nm" style="color:var(--hex)">${esc(S.villName)}</div><div class="sub">Day ${S.day} · Infamy ${S.infamy}</div></div></div>${roleSw}</div>`;
+    h.innerHTML=`<div class="hud-row"><div class="who"><img alt="" src="${url(villSprite(false))}"><div style="min-width:0"><div class="nm" style="color:var(--hex)">${esc(S.villName)}</div><div class="sub two"><span>Day ${S.day}</span><span>Infamy ${S.infamy}</span></div></div></div>${roleSw}</div>`;
   }
   bindRole();
 }
@@ -1736,22 +1818,24 @@ function renderTabs(){
   if (!setupDone() && ui.role==='hero'){ n.hidden=true; return; }
   n.hidden=false;
   const hero=ui.role==='hero';
+  if (!hero&&S.mode==='duo'&&!S.vset){ n.hidden=true; return; }   // her first-time walkthrough
   n.classList.add('five'); n.classList.toggle('vill',!hero);
   // same layout on both sides, the raised circle in the middle is "home"
   // hero (owner's sketch): Bag | Shop | (Idle) | Hero | Talents.  Villainess: Mobs | Shop | (Lair) | Spells | Rules
   const ic=k=>url(icon(k));
   const tabs = hero ? [['bag','Bag',ic('bag'),'side l1'],['shop','Shop',ic('coinbag'),''],['idle','Idle',ic('sword'),'idle'],['hero','Hero',ic('shield'),''],['talents','Talents',ic('star'),'side r2']]
     : [['mobs','Mobs',url(mobThumb({b:3,v:0})),'side l1'],['vshop','Shop',ic('coinbag'),''],['lair','Lair',url(CROWN()),'idle'],['spells','Spells',ic('orb'),''],['rules','Rules',ic('book'),'side r2']];
-  const cur=hero?(ui.heroTab==='inn'?'idle':ui.heroTab):ui.villTab, pend=S.pending.length, unused=S.bag.filter(b=>!b.used).length, deliver=S.bag.filter(b=>b.used&&!b.delivered).length+(S.req&&!S.req.no?1:0)+(S.rev&&!S.rev.no?1:0)+(endBy()==='hero'&&!S.endProp.no?1:0)+proofsWaiting().length;
+  const cur=hero?(ui.heroTab==='inn'?'idle':ui.heroTab):ui.villTab, pend=S.pending.length, unused=S.bag.filter(b=>!b.used).length+S.chests.length, deliver=S.bag.filter(b=>b.used&&!b.delivered).length+(S.req&&!S.req.no?1:0)+(S.rev&&!S.rev.no?1:0)+(endBy()==='hero'&&!S.endProp.no?1:0)+proofsWaiting().length;
   n.innerHTML=tabs.map(([id,label,src,cls])=>{ let badge=''; if(id==='idle'&&pend) badge=`<span class="badge">${pend}</span>`; if(id==='bag'&&unused) badge=`<span class="badge" style="background:var(--hex)">${unused}</span>`; if(id==='talents'&&talPoints()) badge=`<span class="badge" style="background:var(--gold);color:var(--line)">${talPoints()}</span>`; if(id==='lair'&&deliver) badge=`<span class="badge" style="background:var(--hex)">${deliver}</span>`;
     if (cls==='idle') return `<button role="tab" class="idle" data-t="${id}" aria-selected="${cur===id}" aria-label="${label}"><span class="idle-orb"><i></i><b><img alt="" src="${src}">${label}</b></span>${badge}</button>`;
     return `<button role="tab" class="${cls}" data-t="${id}" aria-selected="${cur===id}"><img alt="" src="${src}">${label}${badge}</button>`; }).join('');
-  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const t=b.dataset.t; if(t==='shop'||t==='vshop') ui.shopRoom='shop'; if(t==='mobs') ui.mobRoom='field'; if(t==='lair') ui.lairRoom='lair'; if(hero) ui.heroTab=t; else ui.villTab=t; render(); $('#main').scrollTop=0; });
+  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const t=b.dataset.t; if(t==='shop'||t==='vshop') ui.shopRoom='shop'; if(t==='mobs') ui.mobRoom='field'; if(t==='lair') ui.lairRoom='lair'; if(!hero) ui.vsec={}; if(hero) ui.heroTab=t; else ui.villTab=t; render(); $('#main').scrollTop=0; });
 }
 function renderMain(){
   const m=$('#main'); stopScene();
   m.className='wrap'+(ui.role==='vill'||setupDone()?' has-orb':''); // tabs add 'split' (pinned main screen)
   if (ui.role==='hero'){ if(!setupDone()) return renderSetup(m); ({idle:renderIdle,inn:renderInn,shop:renderShop,bag:renderBag,hero:renderHero,talents:renderTalents})[ui.heroTab](m); }
+  else if (S.mode==='duo'&&!S.vset) renderVillStart(m);
   else ({mobs:renderVMobs,vshop:renderVShop,lair:renderLair,spells:renderSpells,rules:renderVRules})[ui.villTab](m);
 }
 // re-render the current tab but keep the scroll position of the part below the main screen
@@ -1812,20 +1896,77 @@ function renderSetup(m){
 // what's in a mode's save, if anything (the one being played is S itself)
 const current=mode=>S.mode===mode?S:readSave(slotKey(mode));
 function slotInfo(mode){ const v=current(mode); return v&&v.heroName&&v.cls&&CLASSES[v.cls]?`Continue: ${esc(v.heroName)}, Lv ${v.level} ${CLASSES[v.cls].name} · Day ${v.day}`:''; }
+/* Save backup (Dec 22): one file with both modes' saves, until accounts and cloud saves exist. Proof photos are never in it.
+   Restoring cleans the file first (it could come from anywhere) and keeps the old saves, so it can be undone */
+const UNDO=KEY+'-undo', BK_MAX=3e6;
+const BK_TEXT=new Set(['name','desc','note','taunt','t','n','h','lore','horde','pfWhy','heroName','villName']);   // shown escaped, so any letters are fine
+function cleanSave(v,k='',depth=0){
+  if (depth>12) return null;
+  if (typeof v==='string') return BK_TEXT.has(k)?v.slice(0,300):v.replace(/[<>"'&`]/g,'').slice(0,300);
+  if (typeof v==='number') return Number.isFinite(v)?v:0;
+  if (Array.isArray(v)) return v.slice(0,2000).map(x=>cleanSave(x,k,depth+1));
+  if (v&&typeof v==='object'){ const o={}; Object.keys(v).slice(0,2000).forEach(q=>{ if(!/[<>"'&`]/.test(q)&&q!=='__proto__') o[q]=cleanSave(v[q],q,depth+1); }); return o; }
+  return typeof v==='boolean'?v:null;
+}
+// one mode's save from a file: the right shape, the right types, or nothing
+function checkSave(v,mode){
+  if (!v||typeof v!=='object'||Array.isArray(v)) return null;
+  const o=cleanSave(v), f=freshState();
+  Object.keys(f).forEach(k=>{ const a=f[k], b=o[k]; if(b===undefined||b===null||a===null) return;
+    if (typeof a!==typeof b||Array.isArray(a)!==Array.isArray(b)) o[k]=a; });
+  if (!o.mob||!Number.isInteger(o.mob.b)||!Number.isInteger(o.mob.v)||!MOB_BASES[o.mob.b]?.vars[o.mob.v]||!/^\d{4}-\d\d-\d\d$/.test(o.date||'')) return null;
+  if (o.cls&&!CLASSES[o.cls]) return null;
+  [o.shop,o.bag,o.miles,o.chests].forEach(l=>(l||[]).forEach(r=>{ if(r&&!ATLAS['i_'+r.icon]) r.icon='star'; }));
+  o.mode=mode; return {...f,...o};
+}
+function makeBackup(){ save(); return JSON.stringify({app:'hero-vs-villainess', v:1, made:new Date().toISOString(), last:S.mode, solo:readSave(slotKey('solo')), duo:readSave(slotKey('duo'))}); }
+function readBackup(txt){ try{ const d=JSON.parse(txt); if(!d||d.app!=='hero-vs-villainess') return null;
+  const out={made:String(d.made||'').slice(0,10), solo:checkSave(d.solo,'solo'), duo:checkSave(d.duo,'duo')}; out.last=out[d.last]?d.last:out.solo?'solo':'duo'; return out.solo||out.duo?out:null; }catch(e){ return null; } }
+const putSaves=d=>{ ['solo','duo'].forEach(k=>{ if(d[k]) localStorage.setItem(slotKey(k),JSON.stringify(d[k])); }); localStorage.setItem(LAST,d.last); localStorage.removeItem(KEY); };
+function showBackup(){
+  if (document.querySelector('.overlay')) return;
+  const o=document.createElement('div'); o.className='overlay tall'; $('#app').appendChild(o);
+  const line=(l,v)=>v&&v.heroName?`<div class="ln"><span>${l}</span><span>${esc(v.heroName)} · Day ${+v.day||1}</span></div>`:'';
+  const close=()=>o.remove();
+  const home=()=>{ o.innerHTML=`<div class="paper" role="dialog" aria-label="Back up your game"><div class="hd">Back up your game</div>
+      <div class="sub">Saves live on this phone only. Keep a copy somewhere safe.</div>
+      ${line('Single player',current('solo'))}${line('Multiplayer',current('duo'))}
+      <button class="btn block" id="bk-save">Save a backup file</button><button class="btn ghost block" id="bk-load">Restore from a file</button>
+      <input type="file" id="bk-file" accept=".json,application/json" hidden>${localStorage.getItem(UNDO)?'<button class="btn ghost block" id="bk-undo">Undo the last restore</button>':''}
+      <button class="btn ghost block" id="bk-x">Close</button></div>`;
+    $('#bk-x').onclick=close;
+    $('#bk-save').onclick=async()=>{ const f=new File([makeBackup()],`hero-vs-villainess-${ymd(new Date())}.json`,{type:'application/json'});
+      try{ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]});   // phones: the share sheet (save to files, mail it to yourself...)
+        else { const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+        toast('Backup made. Guard it with your life.'); }catch(e){ if(e.name!=='AbortError') toast('That didn’t work. Try again?'); } };
+    $('#bk-load').onclick=()=>$('#bk-file').click();
+    $('#bk-file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=f.size<=BK_MAX?readBackup(await f.text()):null; d?confirm_(d):toast('That isn’t a backup from this game.'); };
+    if ($('#bk-undo')) $('#bk-undo').onclick=()=>{ const d=readSave(UNDO); if(!d) return; ['solo','duo'].forEach(k=>localStorage.removeItem(slotKey(k))); putSaves(d); localStorage.removeItem(UNDO); location.reload(); }; };
+  const confirm_=d=>{ o.innerHTML=`<div class="paper" role="dialog" aria-label="Restore this backup?"><div class="hd">Restore this backup?</div><div class="sub">Made ${esc(d.made)}</div>
+      ${line('Single player',d.solo)}${line('Multiplayer',d.duo)}
+      <p class="slain">It replaces what’s on this phone for ${d.solo&&d.duo?'both modes':d.solo?'Single player':'Multiplayer'}. You can undo it afterwards.</p>
+      <button class="btn block" id="bk-go">Restore it</button><button class="btn ghost block" id="bk-back">Never mind</button></div>`;
+    $('#bk-back').onclick=home;
+    $('#bk-go').onclick=()=>{ save(); try{ localStorage.setItem(UNDO,JSON.stringify({solo:readSave(slotKey('solo')), duo:readSave(slotKey('duo')), last:S.mode||'solo'})); putSaves(d); }
+      catch(e){ toast('Not enough storage on this phone.'); return; } location.reload(); }; };
+  home();
+}
 function renderTitle(m){
   m.innerHTML=`<div class="stack title-screen">
     <div class="title-card"><canvas id="titlecv" width="480" height="270" aria-label="A hero faces the Villainess"></canvas>
       <h1 class="logo">HERO <span>vs</span> VILLAINESS</h1><p class="muted">Real-life quests. Pixel monsters. A villainess who sets the rules.</p></div>
     <button class="cls px row" id="tm-solo"><span class="pair"><img alt="" src="${url(heroThumb('warrior','m'),72)}"></span><span class="t"><b>Single player</b><span>${slotInfo('solo')||`${esc(S.villName)}, an NPC Villainess, sends your mobs and builds your quests from a few questions.`}</span></span></button>
     <button class="cls px row" id="tm-duo"><span class="pair"><img alt="" src="${url(heroThumb('archer','f'),72)}"><img alt="" src="${url(villSprite(false,true),72)}"></span><span class="t"><b>Multiplayer</b><span>${slotInfo('duo')||'Pair up with a real Villainess. For now you both play on this phone.'}</span></span></button>
-    <button class="btn ghost block" disabled>Sign in</button>
+    <button class="btn ghost block" id="tm-bk">Back up or restore</button><button class="btn ghost block" disabled>Sign in</button>
     <p class="small muted" style="text-align:center">Single player and Multiplayer are separate saves. Accounts and pairing two phones come later; for now your saves live on this phone.</p></div>`;
   const pick=mode=>{
     if (S.mode!==mode){ save(); const saved=current(mode);   // leave the other save as it is
       // a save without a mode yet (older versions, or a brand-new game) becomes this mode's; otherwise this mode starts fresh
       if (saved) S=upgrade(saved); else { if(S.mode) { S=freshState(); tick(); } S.mode=mode; if(mode==='duo'&&!S.shop.length) S.shop=DUO_SHOP.map(r=>({...r, id:nid()})); }
       hit=null; ui.newHero=null; ui.bagSel=null; ui.heroTab='idle'; ui.villTab='lair'; tick(); }
-    ui.title=false; ui.setup=null; ui.role='hero'; save(); render(); };
+    ui.title=false; ui.setup=null; ui.role='hero'; save(); render();
+    try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} };   // ask the browser not to clear the saves when space runs low
+  $('#tm-bk').onclick=showBackup;
   $('#tm-solo').onclick=()=>pick('solo'); $('#tm-duo').onclick=()=>pick('duo');
   const k=heroKey(['warrior','archer','mage'][S.day%3], S.sex||'m');
   stageLoop($('#titlecv'), (x,now)=>{ x.setTransform(1,0,0,1,0,0); x.drawImage(background(getTod()),0,0,480,270);
@@ -1932,7 +2073,8 @@ let raf=0, ctx=null, cvs=null, enterT=0, combatT0=0, lastBeat=-1, shakeT=-9999, 
 let hit=null, booms=[], floats=[], parts=[], act=null, wob=[], vicT=-1e9, leaveT=0;
 
 const membersAlive=()=>S.mob.state!=='alive'?0:S.mob.group>1?Math.max(1,Math.ceil(S.mob.group*hpFrac()-1e-6)):1;
-const mobSpots=()=>S.mob.group>1?PACK:SOLO;
+const BOSS=[{x:545,y:G+16,sc:2.05}];   // a boss fills the right half of the field
+const mobSpots=()=>S.mob.boss?BOSS:S.mob.group>1?PACK:SOLO;
 const mobSlots=()=>mobSpots().slice(0,membersAlive());
 const taunts=()=>S.tasks.filter(t=>t.taunt&&openQ(t)).map(t=>t.taunt);
 const downField=()=>S.mob.state==='dead'&&(S.pending.length>0||S.tasks.some(openQ));
@@ -1994,7 +2136,7 @@ function idleHint(){
   if (st==='coming') return `${ACTIVITIES[act.k]}. Today’s mob arrives at ${spawnHm()}.${pend?' Quests you finish now land when it shows up.':''}`;
   if (st==='rest') return `${ACTIVITIES[act.k]}. Rest day: your streak is safe.`;
   if (pend) return 'Your finished quests are about to land…';
-  if (ambAlive()) return 'Ambush! Finish its quest to drive it off.';
+  if (ambAlive()) return S.amb.mim?'A mimic! Finish its quest and it coughs up the loot.':'Ambush! Finish its quest to drive it off.';
   if (st==='alive') return fogged()?'Something lurks in the fog. Finish a quest to see what it is.':IDLE_HINT;
   if (downField()) return 'It’s down! Every quest you finish now kicks bonus gold out of it.';
   return ACTIVITIES[act.k]+'. Every quest is done for today.';
@@ -2020,7 +2162,7 @@ function update(now){
   if (!hit && !leaveT && S.pending.length && S.mob.state!=='coming' && now-enterT>500 && !document.querySelector('.overlay')){
     const task=S.tasks.find(x=>x.id===S.pending[0]), amb=!!task&&!!task.amb&&ambAlive(), kick=!amb&&S.mob.state==='dead';
     hit={t0:now, kick, amb, task, from:hpFrac(), word:(kick||amb?KICK_WORDS:HIT_WORDS)[Math.floor(Math.random()*4)]};
-    const h=$('#hint'); if(h) h.textContent=amb?`${S.heroName} turns on the ambusher!`:kick?'A quest lands a bonus kick!':'A quest lands a big hit!';
+    const h=$('#hint'); if(h) h.textContent=amb?`${S.heroName} turns on the ${S.amb.mim?'mimic':'ambusher'}!`:kick?'A quest lands a bonus kick!':'A quest lands a big hit!';
   }
   if (leaveT && now-leaveT>900){ leaveT=0; if(ui.role==='hero'&&ui.heroTab==='idle') renderMain(); return; }
   if (hit && hit.amb){ updateAmb(now); return; }
@@ -2060,8 +2202,9 @@ function updateAmb(now){
     if (hit.task) landHit(hit.task); else S.pending.shift();
     const g=hit.task?.kick||0;
     booms.push({x:s.x, y:s.y, t0:now, sc:s.sc});
-    for(let j=0;j<4+g;j++) parts.push({x:s.x+Math.random()*30-15, y:s.y-40, vx:-2+Math.random()*8, vy:-7-Math.random()*5, g:.38, floor:G+6+Math.random()*26, life:999, img:COIN()});
-    floats.push({x:s.x-20,y:s.y-200,text:'AMBUSH FOILED!',life:90,c:'#ffe066',size:14});
+    if (hit.task&&hit.task.loot) toast(`It coughed up ${hit.task.loot}!`);
+    for(let j=0;j<(g?4+Math.min(g,30):0);j++) parts.push({x:s.x+Math.random()*30-15, y:s.y-40, vx:-2+Math.random()*8, vy:-7-Math.random()*5, g:.38, floor:G+6+Math.random()*26, life:999, img:COIN()});
+    floats.push({x:s.x-20,y:s.y-200,text:hit.task&&hit.task.mim?'MIMIC BEATEN!':'AMBUSH FOILED!',life:90,c:'#ffe066',size:14});
     if (g) floats.push({x:s.x+10,y:s.y-160,text:'+'+g+'g',life:70,c:'#f6c445',size:16});
     renderHud(); renderTabs(); renderQuestLog();
   }
@@ -2212,7 +2355,7 @@ function heroDraw(pose, now, x=HERO_X, foot=G-185){   // the air attack sits hig
   if (pose==='ouch'){ shadow(HERO_X,G+2,40); return heroSpr(ctx,'ouch',now,HERO_X-14,G,{fx:(performance.now()-shakeT<140)?'tint:#ff3030':''}); }
   shadow(HERO_X,G+2,40); return heroSpr(ctx,'idle',now,HERO_X,G);
 }
-const crowned=()=>!fogged()&&S.showValue&&S.mob.bounty>DEF.bounty;   // a juicier bounty than usual
+const crowned=()=>!fogged()&&(!!S.mob.boss||S.showValue&&S.mob.bounty>DEF.bounty);   // a juicier bounty than usual
 function mobDraw(i, s, pose, now, knock=0, fxo=''){
   const a=mobArt(S.mob, pose==='atk'?'atk':'idle'), sc=(a.scale||1)*s.sc;
   let x=s.x+knock, rot=0, fx=a.fx;
@@ -2226,9 +2369,32 @@ function mobDraw(i, s, pose, now, knock=0, fxo=''){
   if (crowned() && i===0){ const cr=CROWN(); ctx.drawImage(cr, Math.round(x-cr.width*3), Math.round(r.top-30), cr.width*6, cr.height*6); }
   return r;
 }
+// treasure chest and mimic, drawn with smooth shapes (placeholder until real art). mode: shut | open | mimic. About 80 wide at s=1
+function boxDraw(c, cx, foot, s, mode, now=0){
+  const L='#2a1410', wood='#a8623a', woodD='#7d4226', gold='#f6c445', goldD='#c9922a', open=mode!=='shut', bite=mode==='mimic', lift=open?(bite?20+4*Math.sin(now/170):26):0;
+  c.save(); c.translate(cx,foot); c.scale(s,s); c.lineJoin='round'; c.lineCap='round'; c.strokeStyle=L; c.lineWidth=4;
+  const path=(fn,fill)=>{ c.beginPath(); fn(); c.closePath(); if(fill){ c.fillStyle=fill; c.fill(); } c.stroke(); };
+  const lid=()=>{ c.moveTo(-41,0); c.lineTo(-41,-8); c.quadraticCurveTo(-39,-32,-20,-32); c.lineTo(20,-32); c.quadraticCurveTo(39,-32,41,-8); c.lineTo(41,0); };
+  if (open){ c.fillStyle=bite?'#5a1020':'#fff0b0'; c.beginPath(); c.moveTo(-37,-34); c.lineTo(-37,-36-lift); c.lineTo(37,-36-lift); c.lineTo(37,-34); c.fill(); c.stroke(); }
+  if (bite){ c.lineWidth=3; path(()=>{ c.moveTo(-9,-36); c.quadraticCurveTo(0,-46,9,-36); c.quadraticCurveTo(20,-16,12,-6); c.quadraticCurveTo(3,0,-3,-10); },'#e8647e'); c.lineWidth=4; }
+  path(()=>{ c.moveTo(-38,-34); c.lineTo(38,-34); c.lineTo(36,-4); c.quadraticCurveTo(35,0,31,0); c.lineTo(-31,0); c.quadraticCurveTo(-35,0,-36,-4); },wood);
+  c.fillStyle=woodD; c.fillRect(-34,-10,68,7); c.fillStyle=gold; [-26,18].forEach(x=>{ c.fillRect(x,-33,8,31); c.lineWidth=2.5; c.strokeRect(x,-33,8,31); }); c.lineWidth=4;
+  c.save(); c.translate(0,-34-lift); if(open) c.rotate(bite?-.07:-.04); path(lid,wood); c.fillStyle='#c98652'; c.beginPath(); c.ellipse(-2,-25,24,3.5,0,0,Math.PI*2); c.fill();
+  c.fillStyle=gold; c.lineWidth=2.5; [-26,18].forEach(x=>{ c.fillRect(x,-30,8,29); c.strokeRect(x,-30,8,29); }); c.fillRect(-41,-7,82,7); c.strokeRect(-41,-7,82,7); c.lineWidth=4;
+  if (bite){ [-13,13].forEach(x=>{ c.fillStyle='#fff'; c.beginPath(); c.ellipse(x,-18,8.5,9.5,0,0,Math.PI*2); c.fill(); c.lineWidth=3; c.stroke(); c.fillStyle=L; c.beginPath(); c.ellipse(x+2,-16,3.4,4.6,0,0,Math.PI*2); c.fill(); });
+    c.lineWidth=4; c.beginPath(); c.moveTo(-24,-31); c.lineTo(-6,-25); c.moveTo(24,-31); c.lineTo(6,-25); c.stroke();
+    c.fillStyle='#fffbe8'; c.lineWidth=2.5; for(let i=0;i<6;i++){ const x=-33+i*11; c.beginPath(); c.moveTo(x,0); c.lineTo(x+5.5,10); c.lineTo(x+11,0); c.closePath(); c.fill(); c.stroke(); } }
+  c.restore();
+  if (bite){ c.fillStyle='#fffbe8'; c.lineWidth=2.5; for(let i=0;i<6;i++){ if(i===2||i===3) continue; const x=-33+i*11; c.beginPath(); c.moveTo(x,-34); c.lineTo(x+5.5,-43); c.lineTo(x+11,-34); c.closePath(); c.fill(); c.stroke(); } }
+  else { c.fillStyle=gold; c.lineWidth=3; c.beginPath(); c.ellipse(0,open?-22:-34,8,10,0,0,Math.PI*2); c.fill(); c.stroke(); c.fillStyle=L; c.beginPath(); c.arc(0,open?-24:-36,2.6,0,Math.PI*2); c.fill(); c.fillRect(-1.3,open?-24:-36,2.6,8); }
+  c.restore();
+}
+const boxPic=mode=>memo('box:'+mode,()=>{ const c=makeCanvas(300,330), g=c.getContext('2d'); boxDraw(g,150,316,3.2,mode); c._res=3; return c; });
 // the ambusher stands behind him facing right, a little "!" blinking over it
 function ambDraw(now, pose='idle'){
   if (!ambAlive()) return null;
+  if (S.amb.mim){ const s=AMB_SPOT, hurt=pose==='hurt'||(hit&&hit.amb&&hit.landed); if(hurt) return null;
+    const hop=Math.floor(now/260)%4===0?5:0; shadow(s.x,s.y+2,34); boxDraw(ctx,s.x+(pose==='atk'?22:0),s.y-hop,1.15,'mimic',now); if(Math.floor(now/400)%2) text('!',s.x-8,s.y-150,'#e04a3c',22,'#fff4c0'); return {top:s.y-120}; }
   const a=mobArt(S.amb, pose==='atk'?'atk':'idle'), s=AMB_SPOT, sc=(a.scale||1)*s.sc;
   let x=s.x+(pose==='atk'?26:pose==='hurt'?-14:0), fx=a.fx;
   if (pose==='hurt' && now-shakeT<130) fx='solid:#ffffff';
@@ -2295,8 +2461,8 @@ function hpBar(now){
   else if (hit) f=hit.from+(hit.to-hit.from)*Math.min(1,(now-hit.landed)/500);
   // a boss bar across the whole top, with the mob's name (or the name she gave it) inside
   const x=16, y=-38, w=W-32, h=30;
-  rect(x-4,y-4,w+8,h+8,'#1a100a'); rect(x,y,w,h,'#5a2a20');
-  if (f>0){ rect(x,y,Math.max(4,Math.round(w*f)),h,'#e04a3c'); rect(x,y,Math.max(4,Math.round(w*f)),7,'#ff8a7a'); }
+  rect(x-4,y-4,w+8,h+8,'#1a100a'); if(S.mob.boss&&!fogged()) rect(x-3,y-3,w+6,h+6,'#f6c445'); rect(x,y,w,h,'#5a2a20');
+  if (f>0){ const bs=S.mob.boss&&!fogged(); rect(x,y,Math.max(4,Math.round(w*f)),h,bs?'#8f2d8a':'#e04a3c'); rect(x,y,Math.max(4,Math.round(w*f)),7,bs?'#d06ac8':'#ff8a7a'); }
   if (crowned()){ const cr=CROWN(); ctx.drawImage(cr, x+8, y+5, cr.width*4, cr.height*4); }
   const nx=x+(crowned()?46:12), nm=fitText(fogged()?'???':dailyName(S.mob), x+w-12-nx, 16);
   text(nm.t, nx, y+7+Math.floor((16-nm.size)/2), '#ffffff', nm.size);
@@ -2521,7 +2687,7 @@ const NPC_BOSS_ODDS=1/6;
 const pickCut=cat=>{ const l=CUTSCENES.filter(t=>t.cat===cat&&(t.k!=='horde'||S.mob.group>1)); return l[Math.floor(Math.random()*l.length)].k; };
 function npcBossDay(){
   if (S.day<2 || S.npcBoss===S.day-1 || Math.random()>=NPC_BOSS_ODDS) return;
-  S.npcBoss=S.day; queueCut(S.mob.group>1&&Math.random()<.5?'horde':pickCut('boss'),'arrive'); S.mob.csK=pickCut('fall');
+  S.npcBoss=S.day; if(S.mob.group===1) S.mob.boss=1; queueCut(S.mob.group>1&&Math.random()<.5?'horde':pickCut('boss'),'arrive'); S.mob.csK=pickCut('fall');
 }
 function queueCut(k, when){ const T=csTpl(k); if (!T||!S.mob) return;
   S.csQ=[...(S.csQ||[]), {id:nid(), k, when, date:S.date, sc:csTidy(csScript(k),T), mob:csMobNow()}].slice(-5); }
@@ -2781,7 +2947,7 @@ const CHECK_SVG=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17 L12 
 function renderQuestLog(){
   const box=$('#qlog'); if(!box) return;
   const left=S.tasks.filter(openQ).length, m=S.mob, alive=m.state==='alive', pct=Math.round(hpFrac()*100);
-  const head=alive?`<b>${fogged()?'??? (hidden in the fog)':esc(dailyName(m))}</b><div class="hpbar" role="img" aria-label="Mob health: ${pct>66?'still strong':pct>33?'wounded':'nearly beaten'}"><i style="width:${pct}%"></i></div>${fogged()?'':`<p class="lore">${esc(mobLore(m))}</p>`}`
+  const head=alive?`<b>${fogged()?'??? (hidden in the fog)':(m.boss?'BOSS · ':'')+esc(dailyName(m))}</b><div class="hpbar" role="img" aria-label="Mob health: ${pct>66?'still strong':pct>33?'wounded':'nearly beaten'}"><i style="width:${pct}%"></i></div>${fogged()?'':`<p class="lore">${esc(mobLore(m))}</p>`}`
     : m.state==='coming'?`<b>Today’s mob arrives at ${spawnHm()}</b>` : m.state==='rest'?`<b>Rest day: the mob stayed home</b>` : `<b class="down">${esc(dailyName(m))}: defeated!</b>${S.tasks.some(t=>!t.done)?'<div class="sub" style="margin:2px 0 0">Bonus quests kick gold out of it.</div>':''}`;
   box.innerHTML=`<div class="scroll"><div class="parch"><div class="seal" aria-hidden="true">V</div><h2>Quest Log</h2><p class="sub">Day ${S.day} · ${left?left+' left to do':'all done!'} · <span id="dayleft">${dayLeftText()}</span></p>
       <div class="mobhp">${head}${m.bless&&(alive||m.state==='coming')?'<span class="bless">Blessed: double gold when it falls</span>':''}</div>
@@ -2801,7 +2967,7 @@ const dayLeftText=()=>'day ends in '+dur(dayEndAt(S.date)-clock());
 // little ink tags on a quest: her spells and proof checks (never whether it repeats)
 function qTags(t){ const a=[];
   if (S.showDmg && !t.amb && t.dmg) a.push(`<i class="qtag dmg">${t.dmg} DMG</i>`);   // only if she switched it on (off by default)
-  if (t.amb) a.push('<i class="qtag amb">AMBUSH</i>');
+  if (t.amb) a.push(`<i class="qtag amb">${t.mim?'MIMIC':'AMBUSH'}</i>`);
   if (t.burnt) a.push('<i class="qtag bad">BURNED UP</i>');
   else if (t.haste && !t.done) a.push(`<i class="qtag haste">HASTE <span data-h="${t.id}">${dur(t.haste-clock())}</span></i>`);
   if (t.proof && !t.hit && !t.burnt) a.push(t.pf==='wait'?'<i class="qtag pf">AWAITING HER SEAL</i>':t.pf==='no'?'<i class="qtag bad">PROOF REFUSED. TRY AGAIN</i>':t.pf==='ok'?'<i class="qtag pf">SEALED</i>':'<i class="qtag pf">PHOTO PROOF</i>');
@@ -2976,7 +3142,7 @@ function renderHero(m){
       <div><div class="hrow"><h3>Equipment${fs?' · '+slotName(fs):''}</h3>${fs?'<button class="link" id="all">Show all</button>':''}</div>
         ${rack.length?`<div class="inv">${rack.map(k=>`<button data-g="${k}" style="--rc:${rarOf(k).c}" aria-pressed="${k===sel}" aria-label="${esc(gName(k))}, ${rarOf(k).n}${on(k)?' (equipped)':''}"><img alt="" src="${url(gearIcon(k))}">${on(k)?'<span class="tag">E</span>':''}</button>`).join('')}</div>`
         :`<div class="px empty">${fs?`Nothing for your ${slotName(fs).toLowerCase()} slot yet. The forge has some.`:'Your gear rack is empty.'}</div>`}</div>
-      <div><h3>Boons</h3><div class="vlist">${BOONS.map(([k,t,ic])=>{ const from=Object.values(S.equip).filter(g=>GEAR[g]&&GEAR[g].boon[k]).map(g=>`${esc(gName(g))} +${GEAR[g].boon[k]}`)
+      <div><h3>Boons</h3><div class="vlist">${BOONS.some(([k])=>b[k])?'':'<div class="px empty">None yet. Gear and talents add small ones.</div>'}${BOONS.filter(([k])=>b[k]).map(([k,t,ic])=>{ const from=Object.values(S.equip).filter(g=>GEAR[g]&&GEAR[g].boon[k]).map(g=>`${esc(gName(g))} +${GEAR[g].boon[k]}`)
           .concat(Object.keys(S.tal).filter(x=>TAL[x]?.boon[k]&&S.tal[x]).map(x=>`${esc(TAL[x].n)} +${TAL[x].boon[k]*S.tal[x]}`));
         return `<div class="vrow px${b[k]?'':' off'}"><img alt="" src="${url(icon(ic))}"><div class="t"><b>+${b[k]} ${t}</b><span class="small muted">${from.length?from.join(', '):'No gear or talent gives this yet'}</span></div></div>`; }).join('')}</div>
         <p class="small muted" style="margin:8px 0 0">Boons are small treats. They never add damage, and she still makes the rules.</p></div>
@@ -3185,21 +3351,128 @@ function openItem(id){
   $('#app').appendChild(o); o.addEventListener('click',e=>{ if(e.target===o) o.remove(); }); $('#it-x').onclick=()=>o.remove();
   $('#it-buy').onclick=()=>{ if(S.vcoins<it.price) return; S.vcoins-=it.price; S.bag.push({id:nid(),name:it.name,icon:it.icon,desc:it.desc||'',used:false,delivered:false,day:S.day}); save(); o.remove(); render(); toast(`Bought: ${it.name}. It’s in your Bag.`); };
 }
+// he opens a sealed chest: tap, shake, then the loot rises out... or it has teeth
+function openChest(c){
+  const no=canOpen(); if (no){ toast(no); return; } if (document.querySelector('.overlay')) return;
+  S.news=(S.news||[]).filter(n=>n.ic!=='chest'); save();   // he found it: no need to announce it any more
+  const o=document.createElement('div'); o.className='overlay mile-ov'; $('#app').appendChild(o);
+  o.innerHTML=`<div class="mile" role="dialog" aria-label="A sealed chest"><div class="mstage"><div class="rays"></div><img class="mreward" alt="" src="${c.name?url(icon(c.icon)):url(icon('coinbag'))}">
+      <button class="mchest" aria-label="Open the chest"><img alt="" src="${url(boxPic('shut'),190)}"></button></div><p class="tapon mhint" style="--tt:.6s">Tap the chest</p><div class="paper mcard" hidden></div></div>`;
+  const ch=o.querySelector('.mchest'), card=o.querySelector('.mcard');
+  ch.onclick=()=>{ if(ch.dataset.go) return; ch.dataset.go=1; ch.classList.add('shake'); o.querySelector('.mhint').remove();
+    setTimeout(()=>{ if(!S.chests.includes(c)){ o.remove(); return; }
+      const end=()=>{ o.remove(); render(); };
+      if (c.mimic){ wakeMimic(c); save(); ch.firstChild.src=url(boxPic('mimic'),190); ch.classList.remove('shake'); ch.classList.add('bite');
+        card.innerHTML=`<div class="hd">It has teeth!</div><p class="mdesc">${esc(c.taunt||'You really thought it would be that easy?')}</p><div class="sub" style="margin:10px 0 0">Beat the mimic: <b>${esc(c.quest)}</b></div><p class="slain">It’s holding on to whatever’s inside.</p><button class="btn block">To battle</button>`;
+        card.querySelector('button').onclick=()=>{ ui.heroTab='idle'; end(); }; }
+      else { S.chests=S.chests.filter(x=>x!==c); takeLoot(c); save(); ch.firstChild.src=url(boxPic('open'),190); o.querySelector('.mstage').classList.add('open'); const f=document.createElement('div'); f.className='mflash'; o.appendChild(f);
+        card.innerHTML=`<div class="sub">From ${esc(S.villName)}</div><div class="hd">${esc(chestLoot(c))}</div>${c.desc?`<p class="mdesc">${esc(c.desc)}</p>`:''}<button class="btn block">${c.name?'Into the bag':'Mine now'}</button>`;
+        card.querySelector('button').onclick=end; }
+      setTimeout(()=>{ card.hidden=false; },800); },650); };
+}
 function renderBag(m){
+  const boxes=S.chests, box=boxes.find(c=>c.id===ui.bagSel)||(!ui.bagSel&&boxes[0])||null;
   const items=S.bag.filter(b=>!b.delivered), sel=items.find(b=>b.id===ui.bagSel)||items[0];
   m.classList.add('split');
-  m.innerHTML=(sel
+  m.innerHTML=(box
+      ? showcase(url(boxPic('shut'),88), 'A sealed chest', `${esc(S.villName)} left it for you. No peeking.`, '<button class="btn" id="bag-open">Open it</button>')
+      : sel
       ? showcase(url(icon(sel.icon)), sel.name, sel.desc||'Bought on day '+sel.day, sel.used?'<span class="st">USED · WAITING FOR HER TO DELIVER</span>':'<button class="btn" id="bag-use">Use</button>')
       : showcase(url(icon('bag')), 'Your bag is empty', 'Defeat the daily mob, earn V.coins, then visit the shop.'))
     +`<div class="below wrap"><div class="stack"><p class="hint">${solo()?'Use a reward when you treat yourself to it.':`Use a reward to tell ${esc(S.villName)} you’re cashing it in.`}</p>
-      <div><h3>Items</h3>${items.length?`<div class="inv">${items.map(b=>`<button data-id="${b.id}" aria-pressed="${b===sel}" aria-label="${esc(b.name)}"><img alt="" src="${url(icon(b.icon))}">${b.used?'<span class="tag">USED</span>':''}</button>`).join('')}</div>`:'<div class="px empty">Nothing here yet.</div>'}</div></div></div>`;
+      <div><h3>Items</h3>${items.length||boxes.length?`<div class="inv">${boxes.map(c=>`<button data-id="${c.id}" aria-pressed="${c===box}" aria-label="A sealed chest"><img alt="" src="${url(boxPic('shut'),50)}"></button>`).join('')}${items.map(b=>`<button data-id="${b.id}" aria-pressed="${!box&&b===sel}" aria-label="${esc(b.name)}"><img alt="" src="${url(icon(b.icon))}">${b.used?'<span class="tag">USED</span>':''}</button>`).join('')}</div>`:'<div class="px empty">Nothing here yet.</div>'}</div></div></div>`;
   m.querySelectorAll('.inv button').forEach(b=>b.onclick=()=>{ ui.bagSel=b.dataset.id; renderMain(); });
-  if (sel && !sel.used) $('#bag-use').onclick=()=>{ sel.used=true; if(solo()) sel.delivered=true; save(); ui.bagSel=null; render(); toast(solo()?`Enjoy your ${sel.name}. You earned it. Barely.`:'Request sent. She has been notified (in spirit).'); };
+  if (box) $('#bag-open').onclick=()=>openChest(box);
+  if (!box && sel && !sel.used) $('#bag-use').onclick=()=>{ sel.used=true; if(solo()) sel.delivered=true; save(); ui.bagSel=null; render(); toast(solo()?`Enjoy your ${sel.name}. You earned it. Barely.`:'Request sent. She has been notified (in spirit).'); };
 }
 
 /* =========================================================
-   Villainess views
+   Villainess views. Streamlined Dec 22 (owner: too many options, too much text): every tab opens on a short "home" with
+   the one thing she does most; the rest are menu rows that say their current setting and open one section at a time
+   (ui.vsec), and rare options fold under "More options". Closed sections stay in the page, just hidden, so nothing typed is lost
    ========================================================= */
+const secOpen=t=>(ui.vsec||{})[t]||'';
+const vrowBtn=(id,ic,title,now)=>`<button type="button" class="menurow px" data-open="${id}"><img alt="" src="${ic}"><span><b>${title}</b><span>${now}</span></span><i aria-hidden="true">&rsaquo;</i></button>`;
+const vsec=(t,id,title,html)=>`<section class="vsec" ${secOpen(t)===id?'':'hidden'}><button type="button" class="backrow" data-open=""><i aria-hidden="true">&lsaquo;</i>${title}</button>${html}</section>`;
+const vhome=(t,html)=>`<div class="vsec" ${secOpen(t)?'hidden':''}>${html}</div>`;
+const more=(id,label,html)=>`<details class="more" data-o="${id}" ${(ui.open||{})[id]?'open':''}><summary>${label}</summary><div class="stack">${html}</div></details>`;
+function bindSecs(m,t,sync){
+  m.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ sync&&sync(); (ui.vsec??={})[t]=b.dataset.open; renderMain(); const w=$('#main .below'); if(w) w.scrollTop=0; });
+  m.querySelectorAll('details[data-o]').forEach(d=>d.ontoggle=()=>{ (ui.open??={})[d.dataset.o]=d.open; });
+}
+// how big a quest is, in words; the number behind it stays editable under "More options"
+const SIZES=[[5,'Quick','about 10 min'],[10,'Medium','about half an hour'],[20,'Big','an hour or more']];
+const sizeName=n=>(SIZES.find(z=>z[0]===+n)||[0,n+' damage'])[1];
+const sizeBtns=(id,v)=>`<div class="row3 sizes" id="${id}" role="group" aria-label="How big is it?">${SIZES.map(([n,l,d])=>`<button type="button" data-n="${n}" aria-pressed="${+v===n}"><b>${l}</b><span>${d}</span></button>`).join('')}</div>`;
+// quest ideas for a blank mind: a few from the NPC's list, not already on his log
+function questIdeas(n=4){ if(!ui.ideas||ui.ideas.some(e=>S.tasks.some(t=>t.name===e.name))) ui.ideas=shuffle(POOL_ALL.filter(e=>!S.tasks.some(t=>t.name===e.name))).slice(0,n); return ui.ideas; }
+const ideaChips=()=>`<div class="ideas">${questIdeas().map((e,i)=>`<button type="button" class="idea" data-idea="${i}">${esc(e.name)}</button>`).join('')}<button type="button" class="idea dice" id="idea-more" aria-label="Show other ideas">More ideas</button></div>`;
+// jump straight to one of her tabs, and to a section on it
+function openVill(tab,id=''){ ui.villTab=tab; ui.vsec={[tab]:id}; if(tab==='mobs') ui.mobRoom='field'; if(tab==='vshop') ui.shopRoom='shop'; render(); const w=$('#main .below'); if(w) w.scrollTop=0; }
+// one short tip the first time she opens each tab, gone for good once she taps it (S.vtips)
+const TIPS={ mobs:()=>`Every quest ${P.he} finishes hits the mob. Enough hits before the day ends, and ${P.he} wins.`,
+  vshop:()=>`${P.He} spends V.coins here on treats you hand over in real life.`,
+  forge:()=>`This is the game’s own gear shop. It runs itself, so you can ignore it.`,
+  lair:()=>'Anything that needs an answer from you shows up here.',
+  theater:()=>`Little picture stories for ${P.him}. Send one now, or pick one when you plan a day.`,
+  best:()=>'Favorites turn up more often. Banned mobs stay home unless you send them yourself.',
+  rules:()=>'Everything here has a sensible default. Change things only when you feel like it.'};
+const tip=k=>S.mode==='duo'&&S.vset&&!secOpen(k)&&!(S.vtips||{})[k]?`<button type="button" class="px vtip" data-tip="${k}"><img alt="" src="${url(villSprite(false))}"><span>${TIPS[k]()}</span><i>Got it</i></button>`:'';
+const bindTip=m=>m.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>{ (S.vtips??={})[b.dataset.tip]=1; save(); b.remove(); });
+/* Her first time (multiplayer): four short steps that end with a real day set up. Everything can be skipped. S.vset = done */
+function renderVillStart(m){
+  const w=ui.vw||(ui.vw={step:0, name:S.villName, picks:[], ideas:null, own:'', treats:S.shop.map(r=>r.name)});
+  w.ideas??=shuffle(POOL_ALL.filter(e=>e.size<3)).slice(0,6);
+  const dots=`<div class="vdots" aria-label="Step ${w.step+1} of 4">${[0,1,2,3].map(i=>`<i class="${i<=w.step?'on':''}"></i>`).join('')}</div>`;
+  const nav=(l,ok=true)=>`<div class="row2">${w.step?'<button class="btn ghost" id="vw-back">Back</button>':'<button class="btn ghost" id="vw-skip">Skip</button>'}<button class="btn hex" id="vw-next" ${ok?'':'disabled'}>${l}</button></div>`;
+  const say=t=>`<div class="px speech"><img alt="" src="${url(villSprite(false))}"><p>${t}</p></div>`;
+  const body=[
+    ()=>`<div class="title-card"><img alt="" src="${url(villSprite(false,true),150)}" style="height:150px;width:auto"><h1>You’re the Villainess</h1></div>
+      <ol class="vsteps"><li><b>Send quests.</b> Real things for ${P.him} to do.</li><li><b>${P.He} fights.</b> Each one done hits your mob.</li><li><b>Reward ${P.him}.</b> Wins buy treats from you.</li></ol>
+      <label class="f">What shall we call you?<input class="inp" id="vw-name" maxlength="${LIM.vill}" value="${esc(w.name)}"></label>${nav('Let’s begin')}`,
+    ()=>`${say('Pick up to three quests for today. Small ones are fine.')}
+      <div class="chips col">${w.ideas.map((e,i)=>`<button type="button" class="chip px" data-w="${i}" aria-pressed="${w.picks.includes(e.name)}">${esc(e.name)}</button>`).join('')}</div>
+      <button type="button" class="btn ghost block" id="vw-more">Show me others</button>
+      <label class="f">Or write your own<input class="inp" id="vw-own" maxlength="${LIM.quest}" placeholder="e.g. Fold the laundry" value="${esc(w.own)}"></label>${nav('Next')}`,
+    ()=>`${say(`What can ${P.he} win? Keep the ones you’d really hand over.`)}
+      <div class="vlist">${DUO_SHOP.map(r=>`<button type="button" class="vrow vpick" data-treat="${esc(r.name)}" aria-pressed="${w.treats.includes(r.name)}"><img alt="" src="${url(icon(r.icon))}"><span class="t"><b>${esc(r.name)}</b><span class="small muted">about ${Math.ceil(r.price/DEF.bounty)} days of winning</span></span><i></i></button>`).join('')}</div>
+      <p class="small muted">You can write your own in the Shop later.</p>${nav('Next')}`,
+    ()=>`<div class="title-card"><img alt="" src="${url(mobThumb(S.mob))}" style="height:110px;width:auto"><h1>Your first mob is out</h1></div>
+      ${say('That’s all you need. Check in once a day, send a quest or two, and hand over the treats.')}
+      <button class="btn hex block big" id="vw-next">Enter my lair</button><button class="btn ghost block" id="vw-back">Back</button>`];
+  m.innerHTML=`<div class="stack vstart">${dots}${body[w.step]()}</div>`;
+  const keep=()=>{ if($('#vw-name')) w.name=$('#vw-name').value; if($('#vw-own')) w.own=$('#vw-own').value; };
+  const go=n=>{ keep(); w.step=n; renderMain(); m.scrollTop=0; };
+  if ($('#vw-back')) $('#vw-back').onclick=()=>go(w.step-1);
+  if ($('#vw-skip')) $('#vw-skip').onclick=()=>{ keep(); w.picks=[]; w.own=''; finishVillStart(w); };
+  $('#vw-next').onclick=()=>w.step<3?go(w.step+1):finishVillStart(w);
+  if ($('#vw-more')) $('#vw-more').onclick=()=>{ keep(); const held=w.ideas.filter(e=>w.picks.includes(e.name));
+    w.ideas=held.concat(shuffle(POOL_ALL.filter(e=>e.size<3&&!w.ideas.includes(e))).slice(0,6-held.length)); const y=m.scrollTop; renderMain(); m.scrollTop=y; };
+  m.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ keep(); const n=w.ideas[+b.dataset.w].name; if(w.picks.includes(n)) w.picks=w.picks.filter(x=>x!==n);
+    else if (w.picks.length>=3) return toast('Three is plenty for day one.'); else w.picks.push(n); b.setAttribute('aria-pressed',w.picks.includes(n)); });
+  m.querySelectorAll('[data-treat]').forEach(b=>b.onclick=()=>{ const n=b.dataset.treat, on=!w.treats.includes(n); w.treats=on?[...w.treats,n]:w.treats.filter(x=>x!==n); b.setAttribute('aria-pressed',on); });
+}
+function finishVillStart(w){
+  S.villName=w.name.trim()||S.villName; S.vset=1;
+  // the default treats she unticked leave the shop, ticked ones come back; anything she wrote herself stays
+  S.shop=S.shop.filter(r=>!DUO_SHOP.some(t=>t.name===r.name)||w.treats.includes(r.name)).concat(DUO_SHOP.filter(t=>w.treats.includes(t.name)&&!S.shop.some(r=>r.name===t.name)).map(r=>({...r,id:nid()})));
+  const own=w.own.trim(), qs=POOL_ALL.filter(e=>w.picks.includes(e.name)).map(e=>({name:e.name,dmg:SIZE_DMG[e.size],taunt:e.taunt})).concat(own?[{name:own,dmg:10,taunt:''}]:[]).filter(q=>!S.tasks.some(t=>t.name===q.name&&!t.npc));
+  if (qs.length){   // her own quests replace the stand-ins the game picked, and an untouched mob is sized to match
+    const names=new Set(qs.map(q=>q.name)), fresh=S.mob.state==='alive'&&!S.mob.dmg&&!S.pending.length&&!S.tasks.some(t=>t.done||t.hit);
+    S.tasks=S.tasks.filter(t=>t.done||t.hit||(t.npc!=='roll'&&!names.has(t.name))).concat(qs.map(q=>({...q,id:nid(),done:false,hit:false})));
+    qs.forEach(()=>questInf());
+    if (fresh) S.mob.hp=Math.max(1,S.tasks.reduce((a,t)=>a+t.dmg,0)*S.mob.threshold/100);
+  }
+  ui.vw=null; ui.villTab='lair'; ui.lairRoom='lair'; ui.vsec={}; save(); render(); toast(`Welcome, ${S.villName}.`);
+}
+// a short "first steps" list on her Lair until it's done or dismissed
+const STARTS=[['quest','Send a quest of your own',()=>S.tasks.some(t=>!t.npc&&!t.rid)||S.recur.some(r=>!r.npc)||!!(S.past||[]).length,()=>openVill('mobs','add')],
+  ['treat','Add a treat only you could give',()=>S.shop.some(r=>!DUO_SHOP.some(t=>t.name===r.name)),()=>openVill('vshop','add')],
+  ['taunt','Leave a taunt on today’s mob',()=>!!(S.mob.tInf||(S.vtips||{}).taunted),()=>{ (ui.open??={}).today=true; openVill('mobs','today'); }]];
+function starter(){ if(S.mode!=='duo'||!S.vset||(S.vtips||{}).start) return ''; const left=STARTS.filter(x=>!x[2]()); if(!left.length) return '';
+  return `<div class="px vpanel starts"><div class="switch"><h3 style="margin:0">First steps</h3><button type="button" class="link" id="st-x">Hide</button></div>${STARTS.map(([k,l,ok])=>`<button type="button" data-st="${k}" ${ok()?'disabled':''}><i>${ok()?'✓':''}</i>${l}</button>`).join('')}</div>`; }
+function bindStarter(m){ if($('#st-x')) $('#st-x').onclick=()=>{ (S.vtips??={}).start=1; save(); rerender(); };
+  m.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>STARTS.find(x=>x[0]===b.dataset.st)[3]()); }
 // her main screen on the Mobs tab: a peek at his field with today's mob
 function drawField(x,now){
   const tod=getTod(), sk=SKIES[tod], mb=S.mob, k=2/3, gy=y=>(y+TOP)*k;
@@ -3215,7 +3488,7 @@ function renderVMobs(m){
   if (!atlasReady){ m.innerHTML='<p class="hint">Loading…</p>'; readyCbs.push(()=>{ if(ui.role==='vill') renderMain(); }); return; }
   if (ui.mobRoom==='lib') return renderBestiary(m);
   const d=ui.draft, mb=S.mob, st=mb.state, all=ALL_MOBS;
-  const alive=st==='alive', hpLeft=alive?Math.max(0,Math.ceil(mb.hp-mb.dmg)):0, share=t=>mb.hp?` (${Math.round(t.dmg/mb.hp*100)}% of HP)`:'';
+  const alive=st==='alive', hpLeft=alive?Math.max(0,Math.ceil(mb.hp-mb.dmg)):0;
   // the planner: two weeks, starting with the next mob that hasn't spawned yet
   const first=st==='coming'?S.date:addDays(S.date,1), days=[...Array(14)].map((_,i)=>addDays(first,i));
   if (!days.includes(ui.planDate)) ui.planDate=first;
@@ -3230,67 +3503,86 @@ function renderVMobs(m){
   const repSel=(id,v,opts)=>`<select class="inp" id="${id}">${opts.map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('')}</select>`;
   const plate=alive?`<span class="hpb"><i style="width:${hpFrac()*100}%"></i></span><span>${hpLeft} of ${Math.ceil(mb.hp)} HP left</span>`
     : `<span>${st==='coming'?'Arrives at '+spawnHm():st==='rest'?'Resting at the inn today':'Defeated today'}</span>`;
-  const about=st==='coming'?`It spawns at ${spawnHm()}. Today’s threshold, bounty and mob come from your plan below and lock at spawn.`
-    : st==='rest'?`${P.He}’s taking a rest day. The mob went home and ${P.his} streak is safe.`
-    : `Dies at ${mb.threshold}% of the damage you assigned · bounty ${mb.bounty} V.coins · gold drop: ${mb.gold??'default loot table'}`;
+  const nPlans=days.filter(x=>planned(S.plans[x])).length, left=S.tasks.filter(openQ).length;
+  const qState=t=>t.burnt?'burned up':t.hit?'done':t.pf==='wait'?'proof waiting on your Lair':t.done?'done, about to land':t.haste?'due '+clockHm(t.haste):t.mim?'mimic':t.amb?'ambush':sizeName(t.dmg);
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="fieldcv" width="480" height="300" aria-label="${P.His} field with today’s mob"></canvas>
       <div class="plate hex"><b>${esc(dailyName(mb))}</b>${plate}</div>
       <button class="go" id="go-lib" aria-label="Open your Bestiary"><i></i>BESTIARY</button></div>
-    <div class="below wrap"><div class="stack">
-    <div><h2 style="color:var(--hex)">Today · ${esc(dayLabel(S.date))}</h2><p class="small muted">${about}</p>
-      ${st!=='rest'?`<label class="f" style="margin-top:10px">Rename today’s mob<input class="inp" id="tm-name" maxlength="${LIM.mob}" placeholder="${esc(mb.group>1?hordeName(mb):mobName(mb))}" value="${esc(mb.name||'')}"></label>`:''}
-      ${alive?'<p class="small muted">The threshold and HP locked when the mob spawned. Quests you add now give '+P.him+' other ways to land hits. You pick their damage, so a few small ones can be a shortcut or the long way round.</p>':''}</div>
-    ${alive||st==='coming'?`<div class="px vpanel">
-      <div class="switch"><span>Day ends</span><b>${clockHm(endAt)} · in ${dur(endAt-clock())}</b></div>
-      <p class="small muted">Agreed end ${hm(baseEnd(S.date))}${bm?` · +${bm} min from ${P.his} gear and talents`:''}${mb.extra?` · +${dur(mb.extra*60000)} from you`:''}</p>
-      <div class="f"><span>Grant extra time today</span><div class="row3">${[30,60,120].map(n=>`<button class="btn ghost" data-ext="${n}" ${room<n?'disabled':''}>+${n<60?n+'m':n/60+'h'}</button>`).join('')}</div>
-        ${room<120?`<span class="small muted">${room<30?'No more time to give:':'Only so much:'} tomorrow’s mob arrives at ${clockHm(spawnAt(addDays(S.date,1)))}.</span>`:''}</div>
-      ${alive?`<div class="row2"><label class="f">Today’s bounty<input class="inp" id="td-bounty" type="number" min="0" max="999" value="${mb.bounty}"></label><label class="f">Today’s gold drop<input class="inp" id="td-gold" type="number" min="0" max="999" placeholder="Loot table" value="${mb.gold??''}"></label></div>`:''}
-      <label class="f">Today’s taunt (optional)<textarea class="inp" id="td-taunt" maxlength="${LIM.taunt}" placeholder="Pops up on ${P.his} field the next time ${P.he} looks">${esc(mb.taunt||'')}</textarea></label>
-      ${alive?`<label class="f">Cutscene when it falls${csSel('td-csk',mb.csK)}</label>`:''}
-      ${alive?`<label class="f">Note on today’s decree (optional)<textarea class="inp" id="td-note" maxlength="${LIM.note}" placeholder="Handwritten on ${P.his} receipt when the mob dies">${esc(mb.note||'')}</textarea></label>`:''}
-      <button class="btn ghost block" id="td-rest">Give ${P.him} a free rest day</button>
-      <p class="small muted">Extra time and rest days are gifts: they never cost ${P.him} an Inn token. Ending the day earlier needs ${P.his} OK (Rules tab).</p></div>`:''}
-    <div><h2 style="color:var(--hex)">Add a quest</h2><p class="muted small">It appears in ${P.his} Quest Log. ${P.He} never sees how much damage it does.</p></div>
-    <form class="px vpanel" id="mf" autocomplete="off">
-      <label class="f">Task<input class="inp" id="mf-name" maxlength="${LIM.quest}" placeholder="e.g. Fold the laundry" value="${esc(d.name)}"></label>
-      <div class="row2"><label class="f">Damage (hidden) <span class="small muted">quick 5 · half hour 10 · big 20</span><input class="inp" id="mf-dmg" type="number" min="1" max="999" value="${d.dmg}"></label><label class="f">Repeats${repSel('mf-rep',d.repeat,[['once','Today only'],['daily','Every day'],['weekdays','Weekdays'],['weekends','Weekends'],['custom','Pick days']])}</label></div>
-      ${d.repeat==='custom'?`<div class="f"><span>On these days</span><div class="cal days" id="mf-days">${WD_ORDER.map(w=>`<button type="button" data-w="${w}" aria-pressed="${d.days.includes(w)}"><span>${WD[w]}</span></button>`).join('')}</div></div>`:''}
-      <label class="f">Taunt (optional)<textarea class="inp" id="mf-taunt" maxlength="${LIM.taunt}" placeholder="Pops up when ${P.he} pokes the mob, and now and then on its own">${esc(d.taunt)}</textarea></label>
-      ${solo()?'':`<label class="switch"><span>Ask for photo proof<br><span class="small muted">${P.He} sends a photo when ${P.he} checks it off. The hit lands once you approve.</span></span><input type="checkbox" id="mf-proof" ${d.proof?'checked':''}></label>`}
-      <button class="btn hex block" type="submit">Add to ${P.his} Quest Log</button></form>
-    <div><h3>${P.His} quests today</h3><div class="vlist">${S.tasks.map(t=>`<div class="vrow"><div class="t"><b>${esc(t.name)}</b><span class="small muted">${t.amb?'ambush · gold only':`${t.dmg} damage${share(t)} · ${recOf(t)?'repeats '+daysText(recOf(t).days):'once'}`}${t.proof?' · photo proof':''}${t.haste&&!t.done&&!t.burnt?' · Haste: due '+clockHm(t.haste):''} · ${t.burnt?'burned up':t.hit?'landed':t.pf==='wait'?'proof waiting on your Lair':t.done?'done, hit pending':'not done'}</span></div><button class="x" data-del="${t.id}" aria-label="Remove ${esc(t.name)}${recOf(t)?' (today only)':''}">X</button></div>`).join('')||'<div class="empty">No quests. At spawn I’ll fall back to the default list.</div>'}</div>
-      ${S.tasks.some(recOf)?'<p class="small muted">X on a repeating quest skips it today only. Stop it below.</p>':''}</div>
-    ${S.recur.length?`<div><h3>Repeating quests</h3><div class="vlist">${S.recur.map(r=>`<div class="vrow"><div class="t"><b>${esc(r.name)}</b><span class="small muted">${r.dmg} damage · ${daysText(r.days)}${r.from?' from '+esc(dayLabel(r.from)):''}${r.npc?' · from the questions':''}</span></div><button class="x" data-stop="${r.rid}" aria-label="Stop repeating ${esc(r.name)}">X</button></div>`).join('')}</div></div>`:''}
-    <div><h2 style="color:var(--hex)">Plan ahead</h2><p class="muted small">Pick a day and set up its mob. A plan is used when that day’s mob spawns. Leave a box empty to use the default.</p></div>
-    <div class="cal" id="cal">${days.map(x=>`<button type="button" data-d="${x}" aria-pressed="${x===pd}" aria-label="${esc(dayLabel(x,long))}${planned(S.plans[x])?', planned':''}"><span>${esc(dayLabel(x,{weekday:'short'}))}</span><b>${+x.slice(8)}</b>${planned(S.plans[x])?'<i></i>':''}</button>`).join('')}</div>
-    <div class="px vpanel">
-      <h3 style="margin:0">${esc(dayLabel(pd,long))}${pd===S.date?' (today)':pd===addDays(S.date,1)?' (tomorrow)':''}</h3>
-      <label class="f">Mob name (optional)<input class="inp" id="np-name" maxlength="${LIM.mob}" placeholder="e.g. Laundry Golem" value="${esc(p.name||'')}"></label>
-      <div class="f"><div class="switch"><span>Kill threshold</span><span class="rateval" id="np-tv">${p.threshold??DEF.threshold}%</span></div><input type="range" id="np-th" min="10" max="100" step="5" value="${p.threshold??DEF.threshold}" aria-label="Kill threshold">
-        <span class="small muted">The mob dies once ${P.he}’s done this share of the day’s damage. Default ${DEF.threshold}%.</span></div>
-      <div class="row2"><label class="f">Bounty (V.coins)<input class="inp" id="np-bounty" type="number" min="0" max="999" placeholder="${DEF.bounty}" value="${p.bounty??''}"></label><label class="f">Gold drop<input class="inp" id="np-gold" type="number" min="0" max="999" placeholder="Loot table" value="${p.gold??''}"></label></div>
-      <label class="f">Taunt for that day’s mob (optional)<textarea class="inp" id="np-taunt" maxlength="${LIM.taunt}" placeholder="Pops up on ${P.his} field when it arrives">${esc(p.taunt||'')}</textarea></label>
-      <label class="f">Note on that day’s decree (optional)<textarea class="inp" id="np-note" maxlength="${LIM.note}" placeholder="Handwritten on ${P.his} receipt when the mob dies">${esc(p.note||'')}</textarea></label>
-      <div class="row2"><label class="f">Cutscene when it arrives${csSel('np-csa',p.csA)}</label><label class="f">Cutscene when it falls${csSel('np-csk',p.csK)}</label></div>
-      <span class="small muted" style="margin-top:-6px">Write their lines in your Lair’s THEATER.</span>
-      <div class="f"><span>Mob: ${p.mob?esc(mobName(p.mob))+' (hand-picked)':'random from your pool'}</span>
-        <div class="pick mobpick"><button type="button" class="rand" data-r="1" aria-pressed="${!p.mob}" aria-label="Random mob">?</button>${favs.map(mobBtn).join('')}</div>
-        <span class="small muted">${favs.length?'★ Your favorites, pinned for quick picks. ':'Star mobs in your Bestiary to pin them here. '}Random days skip banned mobs and bring favorites more often. A hand-picked mob always comes.</span>
-        <details class="cat" id="np-all" ${allOpen?'open':''}><summary>All mobs <span class="muted small">(${all.length})</span></summary><div class="pick mobpick">${all.map(mobBtn).join('')}</div></details></div>
-      <label class="f">Alone or a horde${repSel('np-horde',p.horde==null?'any':String(p.horde),[['any','Either (random, about 1 in 3 is a horde)'],['1','Alone'],['3','A horde of 3']])}</label>
-      <div class="f"><span>Repeating quests that day</span>${pdRec.length?`<div class="vlist">${pdRec.map(r=>`<div class="vrow"><div class="t"><b>${esc(r.name)}</b><span class="small muted">${r.dmg} damage · ${daysText(r.days)}</span></div></div>`).join('')}</div>`:`<span class="small muted">None on ${esc(pdWd)}s.</span>`}</div>
-      <div class="f"><span>Extra quests that day (added at spawn)</span>
-        ${p.quests.length?`<div class="vlist">${p.quests.map((q,i)=>`<div class="vrow"><div class="t"><b>${esc(q.name)}</b><span class="small muted">${q.dmg} damage${q.proof?' · photo proof':''}</span></div><button class="x" data-pq="${i}" aria-label="Remove ${esc(q.name)}">X</button></div>`).join('')}</div>`:''}
-        <div class="row2"><input class="inp" id="pq-name" maxlength="${LIM.quest}" placeholder="e.g. Call grandma" aria-label="Planned quest" value="${esc(pq.name)}"><input class="inp" id="pq-dmg" type="number" min="1" max="999" aria-label="Damage (hidden)" value="${pq.dmg}"></div>
-        ${solo()?'':`<label class="switch"><span>Ask for photo proof</span><input type="checkbox" id="pq-proof" ${pq.proof?'checked':''}></label>`}
-        ${repSel('pq-rep',pq.repeat||'once',[['once','Only that day'],['weekly','Every '+pdWd+' from then'],['weekdays','Weekdays from then'],['daily','Every day from then']])}
-        <button type="button" class="btn ghost block" id="pq-add">Add quest to ${esc(dayLabel(pd,{weekday:'short'}))}</button>
-        ${pdDmg?`<span class="small muted">So far: ${pdRec.length+p.quests.length} quests, ${pdDmg} damage. At ${p.threshold??DEF.threshold}% the mob would have ${Math.ceil(pdDmg*(p.threshold??DEF.threshold)/100)} HP (unfinished one-offs carried over may add more).</span>`:''}</div>
-      ${planned(S.plans[pd])?'<button type="button" class="btn ghost block" id="np-clear">Clear this day’s plan</button>':''}</div></div></div>`;
+    <div class="below wrap"><div class="stack">${tip('mobs')}
+    ${vhome('mobs',`
+      <button type="button" class="btn hex block big" data-open="add">+ Give ${P.him} a quest</button>
+      <div><h3>${P.His} quests today${left?` · ${left} to go`:''}</h3><div class="vlist">${S.tasks.map(t=>`<div class="vrow${t.hit||t.burnt?' off':''}"><div class="t"><b>${esc(t.name)}</b><span class="small muted">${qState(t)}${recOf(t)?' · '+daysText(recOf(t).days):''}</span></div><button class="x" data-del="${t.id}" aria-label="Remove ${esc(t.name)}${recOf(t)?' (today only)':''}">X</button></div>`).join('')||`<div class="empty">Nothing yet. If you leave it empty, I’ll pick some when the mob arrives.</div>`}</div></div>
+      <div class="menu">
+        ${st!=='rest'?vrowBtn('today',url(mobThumb(mb)),'Today’s mob',alive?`Worth ${mb.bounty} V.coins · day ends ${clockHm(endAt)}`:st==='coming'?'Arrives at '+spawnHm():'Beaten. Well played.'):''}
+        ${vrowBtn('plan',url(icon('scroll')),'Plan ahead',nPlans?`${nPlans} day${nPlans>1?'s':''} planned`:'Set up any of the next 14 days')}
+        ${S.recur.length?vrowBtn('recur',url(icon('book')),'Repeating quests',`${S.recur.length} on repeat`):''}</div>`)}
+    ${vsec('mobs','add','Give a quest',`
+      <form class="px vpanel" id="mf" autocomplete="off">
+        <label class="f">What should ${P.he} do?<input class="inp" id="mf-name" maxlength="${LIM.quest}" placeholder="e.g. Fold the laundry" value="${esc(d.name)}"></label>
+        ${ideaChips()}
+        <div class="f"><span>How big is it?</span>${sizeBtns('mf-size',d.dmg)}</div>
+        <label class="f">How often?${repSel('mf-rep',d.repeat,[['once','Just today'],['daily','Every day'],['weekdays','Weekdays'],['weekends','Weekends'],['custom','Pick days']])}</label>
+        ${d.repeat==='custom'?`<div class="cal days" id="mf-days">${WD_ORDER.map(w=>`<button type="button" data-w="${w}" aria-pressed="${d.days.includes(w)}"><span>${WD[w]}</span></button>`).join('')}</div>`:''}
+        ${more('add','More options',`
+          <label class="f">Taunt<textarea class="inp" id="mf-taunt" maxlength="${LIM.taunt}" placeholder="Something wicked to say about it">${esc(d.taunt)}</textarea></label>
+          ${solo()?'':`<label class="switch"><span>Ask for a photo as proof</span><input type="checkbox" id="mf-proof" ${d.proof?'checked':''}></label>`}
+          <label class="f">Exact damage<input class="inp" id="mf-dmg" type="number" min="1" max="999" value="${d.dmg}"><span class="small muted">Bigger quests hit the mob harder. ${S.showDmg?`${P.He} can see this number.`:`${P.He} never sees this number.`}</span></label>`)}
+        <button class="btn hex block" type="submit">Send it</button></form>`)}
+    ${vsec('mobs','today','Today’s mob',`
+      ${st!=='rest'?`<div class="px vpanel">
+        <label class="f">Name<input class="inp" id="tm-name" maxlength="${LIM.mob}" placeholder="${esc(mb.group>1?hordeName(mb):mobName(mb))}" value="${esc(mb.name||'')}"></label>
+        ${alive?`<div class="row2"><label class="f">V.coins it’s worth<input class="inp" id="td-bounty" type="number" min="0" max="999" value="${mb.bounty}"></label><label class="f">Gold it drops<input class="inp" id="td-gold" type="number" min="0" max="999" placeholder="Random" value="${mb.gold??''}"></label></div>
+        <p class="small muted">It falls once ${P.he}’s done ${mb.threshold}% of what you assigned this morning.</p>`:''}</div>`:''}
+      ${alive||st==='coming'?`<div class="px vpanel">
+        <div class="switch"><span>Day ends</span><b>${clockHm(endAt)} · in ${dur(endAt-clock())}</b></div>
+        ${bm||mb.extra?`<p class="small muted">Agreed end ${hm(baseEnd(S.date))}${bm?` · +${bm} min from ${P.his} gear and talents`:''}${mb.extra?` · +${dur(mb.extra*60000)} from you`:''}</p>`:''}
+        <div class="f"><span>Feeling merciful?</span><div class="row3">${[30,60,120].map(n=>`<button class="btn ghost" data-ext="${n}" ${room<n?'disabled':''}>+${n<60?n+'m':n/60+'h'}</button>`).join('')}</div>
+          ${room<120?`<span class="small muted">${room<30?'No more time to give:':'Only so much:'} the next mob arrives at ${clockHm(spawnAt(addDays(S.date,1)))}.</span>`:''}</div>
+        <button class="btn ghost block" id="td-rest">Give ${P.him} the day off</button></div>
+      ${more('today','Taunt, note and cutscene',`
+        <label class="f">Taunt<textarea class="inp" id="td-taunt" maxlength="${LIM.taunt}" placeholder="Pops up on ${P.his} field">${esc(mb.taunt||'')}</textarea></label>
+        ${alive?`<label class="f">Note when ${P.he} wins<textarea class="inp" id="td-note" maxlength="${LIM.note}" placeholder="Handwritten on ${P.his} royal decree">${esc(mb.note||'')}</textarea></label>
+        <label class="f">Cutscene when ${P.he} wins${csSel('td-csk',mb.csK)}</label>`:''}`)}`:''}`)}
+    ${vsec('mobs','recur','Repeating quests',`
+      <div class="vlist">${S.recur.map(r=>`<div class="vrow"><div class="t"><b>${esc(r.name)}</b><span class="small muted">${sizeName(r.dmg)} · ${daysText(r.days)}${r.from?' from '+esc(dayLabel(r.from)):''}${r.npc?' · from the questions':''}</span></div><button class="x" data-stop="${r.rid}" aria-label="Stop repeating ${esc(r.name)}">X</button></div>`).join('')}</div>
+      <p class="small muted">X stops it for good. To skip only today, remove it from today’s list.</p>`)}
+    ${vsec('mobs','plan','Plan ahead',`
+      <div class="cal" id="cal">${days.map(x=>`<button type="button" data-d="${x}" aria-pressed="${x===pd}" aria-label="${esc(dayLabel(x,long))}${planned(S.plans[x])?', planned':''}"><span>${esc(dayLabel(x,{weekday:'short'}))}</span><b>${+x.slice(8)}</b>${planned(S.plans[x])?'<i></i>':''}</button>`).join('')}</div>
+      <div class="px vpanel">
+        <h3 style="margin:0">${esc(dayLabel(pd,long))}${pd===S.date?' (today)':pd===addDays(S.date,1)?' (tomorrow)':''}</h3>
+        ${pdRec.length||p.quests.length?`<div class="vlist">${pdRec.map(r=>`<div class="vrow"><div class="t"><b>${esc(r.name)}</b><span class="small muted">${daysText(r.days)}</span></div></div>`).join('')}${p.quests.map((q,i)=>`<div class="vrow"><div class="t"><b>${esc(q.name)}</b><span class="small muted">${sizeName(q.dmg)}${q.proof?' · photo proof':''}</span></div><button class="x" data-pq="${i}" aria-label="Remove ${esc(q.name)}">X</button></div>`).join('')}</div>`:'<div class="empty">No quests that day yet.</div>'}
+        <label class="f">Add a quest<input class="inp" id="pq-name" maxlength="${LIM.quest}" placeholder="e.g. Call grandma" value="${esc(pq.name)}"></label>
+        ${sizeBtns('pq-size',pq.dmg)}
+        <button type="button" class="btn hex block" id="pq-add">Add to ${esc(dayLabel(pd,{weekday:'long'}))}</button>
+        ${more('pq','Quest options',`
+          <label class="f">How often?${repSel('pq-rep',pq.repeat||'once',[['once','Only that day'],['weekly','Every '+pdWd+' from then'],['weekdays','Weekdays from then'],['daily','Every day from then']])}</label>
+          ${solo()?'':`<label class="switch"><span>Ask for a photo as proof</span><input type="checkbox" id="pq-proof" ${pq.proof?'checked':''}></label>`}
+          <label class="f">Exact damage<input class="inp" id="pq-dmg" type="number" min="1" max="999" value="${pq.dmg}"></label>`)}
+        ${more('pmob',`Mob · ${p.mob?esc(mobName(p.mob)):'surprise'}`,`
+          <div class="pick mobpick"><button type="button" class="rand" data-r="1" aria-pressed="${!p.mob}" aria-label="Random mob">?</button>${favs.map(mobBtn).join('')}</div>
+          <details class="cat" id="np-all" ${allOpen?'open':''}><summary>All mobs <span class="muted small">(${all.length})</span></summary><div class="pick mobpick">${all.map(mobBtn).join('')}</div></details>
+          <label class="f">Name it<input class="inp" id="np-name" maxlength="${LIM.mob}" placeholder="e.g. Laundry Golem" value="${esc(p.name||'')}"></label>
+          <label class="f">Alone or a horde${repSel('np-horde',p.boss?'boss':p.horde==null?'any':String(p.horde),[['any','Surprise me'],['1','Alone'],['3','A horde of 3'],['boss','A boss: huge, crowned, unforgettable']])}</label>`)}
+        ${more('pday',`Difficulty and rewards · ${p.threshold??DEF.threshold}%`,`
+          <div class="f"><div class="switch"><span>How much ${P.he} must do</span><span class="rateval" id="np-tv">${p.threshold??DEF.threshold}%</span></div><input type="range" id="np-th" min="10" max="100" step="5" value="${p.threshold??DEF.threshold}" aria-label="Share of the day’s quests needed to beat the mob">
+            <span class="small muted">The mob falls at this share of the day’s damage. Locked once it arrives.</span></div>
+          <div class="row2"><label class="f">V.coins it’s worth<input class="inp" id="np-bounty" type="number" min="0" max="999" placeholder="${DEF.bounty}" value="${p.bounty??''}"></label><label class="f">Gold it drops<input class="inp" id="np-gold" type="number" min="0" max="999" placeholder="Random" value="${p.gold??''}"></label></div>
+          ${pdDmg?`<span class="small muted">So far: ${pdRec.length+p.quests.length} quests, ${pdDmg} damage. The mob would have ${Math.ceil(pdDmg*(p.threshold??DEF.threshold)/100)} HP.</span>`:''}`)}
+        ${more('pwords','Taunt, note and cutscenes',`
+          <label class="f">Taunt<textarea class="inp" id="np-taunt" maxlength="${LIM.taunt}" placeholder="Pops up when the mob arrives">${esc(p.taunt||'')}</textarea></label>
+          <label class="f">Note when ${P.he} wins<textarea class="inp" id="np-note" maxlength="${LIM.note}" placeholder="Handwritten on ${P.his} royal decree">${esc(p.note||'')}</textarea></label>
+          <label class="f">Cutscene when it arrives${csSel('np-csa',p.csA)}</label><label class="f">Cutscene when it falls${csSel('np-csk',p.csK)}</label>
+          <span class="small muted">Write their lines in your Theater.</span>`)}
+        ${planned(S.plans[pd])?'<button type="button" class="btn ghost block" id="np-clear">Clear this day</button>':''}</div>`)}
+    </div></div>`;
   stageLoop($('#fieldcv'), drawField);
   const sync=()=>{ d.name=$('#mf-name').value; d.dmg=$('#mf-dmg').value; d.repeat=$('#mf-rep').value; d.taunt=$('#mf-taunt').value; d.proof=!!$('#mf-proof')?.checked; pq.name=$('#pq-name').value; pq.dmg=$('#pq-dmg').value; pq.repeat=$('#pq-rep').value; pq.proof=!!$('#pq-proof')?.checked; };
+  bindSecs(m,'mobs',sync); bindTip(m);
+  const sizes=(id,inp,o)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ sync(); o.dmg=+b.dataset.n; $(inp).value=o.dmg; $(id).querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b)); });
+  sizes('#mf-size','#mf-dmg',d); sizes('#pq-size','#pq-dmg',pq);
+  m.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{ const e=ui.ideas[+b.dataset.idea]; sync(); d.name=e.name; d.dmg=SIZE_DMG[e.size]; if(!d.taunt||POOL_ALL.some(z=>z.taunt===d.taunt)) d.taunt=e.taunt; rerender(); });
+  $('#idea-more').onclick=()=>{ sync(); ui.ideas=null; rerender(); };
   const nextOn=days=>{ let x=S.date; for(let i=0;i<7;i++){ x=addDays(x,1); if(days.includes(wday(x))) break; } return x; };
   const num=v=>v===''?null:Math.max(0,Math.min(999,parseInt(v,10)||0));
   const plan=()=>S.plans[pd]||(S.plans[pd]=newPlan());
@@ -3302,7 +3594,7 @@ function renderVMobs(m){
   if ($('#td-bounty')) $('#td-bounty').onchange=e=>{ mb.bounty=num(e.target.value)??DEF.bounty; save(); toast(`Today’s bounty: ${mb.bounty} V.coins.`); };
   if ($('#td-gold')) $('#td-gold').onchange=e=>{ mb.gold=num(e.target.value); save(); toast(mb.gold==null?'Gold drop: default loot table.':`Today’s gold drop: ${mb.gold}.`); };
   if ($('#td-taunt')) $('#td-taunt').onchange=e=>{ mb.taunt=e.target.value.trim(); mb.tSeen=0;
-    if (mb.taunt && !mb.tInf){ mb.tInf=1; addInf(1); }   // writing taunts earns a little Infamy, once a day
+    if (mb.taunt && !mb.tInf){ mb.tInf=1; (S.vtips??={}).taunted=1; addInf(1); }   // writing taunts earns a little Infamy, once a day
     save(); renderHud(); toast(mb.taunt?`It pops up on ${P.his} field next time ${P.he} looks.`:'No taunt today.'); };
   if ($('#td-note')) $('#td-note').onchange=e=>{ mb.note=e.target.value.trim(); save(); toast(mb.note?'Your note will be on today’s decree.':'No note today.'); };
   if ($('#td-rest')) $('#td-rest').onclick=()=>{ restDay(); save(); renderTabs(); rerender(); toast(`Rest day granted. ${P.His} streak is safe.`); };
@@ -3317,7 +3609,7 @@ function renderVMobs(m){
   $('#np-csa').onchange=e=>{ sync(); plan().csA=e.target.value||null; tidy(); rerender(); };
   $('#np-csk').onchange=e=>{ sync(); plan().csK=e.target.value||null; tidy(); rerender(); };
   if ($('#td-csk')) $('#td-csk').onchange=e=>{ mb.csK=e.target.value||null; save(); toast(mb.csK?`“${csTpl(mb.csK).n}” plays when the mob falls.`:'No cutscene when it falls.'); };
-  $('#np-horde').onchange=e=>{ sync(); plan().horde=e.target.value==='any'?null:+e.target.value; tidy(); rerender(); };
+  $('#np-horde').onchange=e=>{ sync(); const v=e.target.value; plan().boss=v==='boss'; plan().horde=v==='boss'?1:v==='any'?null:+v; tidy(); rerender(); };
   $('#go-lib').onclick=()=>{ sync(); ui.mobRoom='lib'; renderMain(); $('#main').scrollTop=0; };
   $('#np-all').ontoggle=e=>{ ui.allMobs=e.target.open; };
   m.querySelectorAll('.mobpick button').forEach(b=>b.onclick=()=>{ sync(); plan().mob=b.dataset.r?null:{b:+b.dataset.b,v:+b.dataset.v}; tidy(); rerender(); });
@@ -3336,10 +3628,10 @@ function renderVMobs(m){
     if (rep==='once') S.tasks.push({...q, id:nid(), done:false, hit:false});
     else { if(!days.length){ toast('Pick at least one day.'); return; } newRecur(q,days); }
     questInf(); renderHud();
-    save(); ui.draft={name:'',dmg:10,repeat:'once',days:[wday(S.date)],taunt:''}; rerender();
+    save(); ui.draft={name:'',dmg:10,repeat:'once',days:[wday(S.date)],taunt:''}; ui.vsec={}; rerender();
     toast(rep==='once'?`Added to ${P.his} Quest Log.`:`Repeats ${daysText(days)}.`+(days.includes(wday(S.date))?` Today’s is in ${P.his} Quest Log.`:` First one: ${dayLabel(nextOn(days))}.`)); };
   m.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ const id=b.dataset.del, t=S.tasks.find(x=>x.id===id);
-    if (t&&t.amb&&ambAlive()) S.amb=null;   // calling off the ambush
+    if (t&&t.amb&&!t.hit&&ambAlive()){ reseal(); S.amb=null; }   // calling off the ambush (a mimic goes back to being a chest)
     dropProof(id); S.tasks=S.tasks.filter(x=>x.id!==id); S.pending=S.pending.filter(x=>x!==id); save(); renderTabs(); rerender(); });
   m.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{ const r=S.recur.find(x=>x.rid===b.dataset.stop); S.recur=S.recur.filter(x=>x!==r);
     // today's copy goes too, unless it's already done
@@ -3370,21 +3662,20 @@ function renderBestiary(m){
       <div class="plate hex"><b>${esc(shown)}</b><span>${e.fav?'★ Favorite':e.ban?'Banned':'In your pool'}</span></div>
       <button class="go back" id="go-field" aria-label="Back to the field"><i></i>FIELD</button></div>
     <div class="below wrap"><div class="stack">
-    <div><h2 style="color:var(--hex)">Bestiary</h2><p class="muted small">Every mob you can send. On random days I pick from your pool: favorites come 3× as often, banned mobs never come on their own (a day you hand-pick still can). Rename them and rewrite their lore: ${P.he} reads it in ${P.his} Quest Log and ${P.his} own bestiary.</p>
-      <p class="small" style="margin:6px 0 0">In your pool: <b>${pool} of ${ALL_MOBS.length}</b> · favorites: <b>${favs}</b></p></div>
+    ${tip('best')}
     <div class="px vpanel">
+      <button class="btn hex block" id="lb-send" ${sent?'disabled':''}>${sent?'Already coming':'Send it'} ${esc(when)}${ui.libHorde&&!sent?' as a horde':''}</button>
       <div class="row2"><button class="btn ${e.fav?'hex':'ghost'}" id="lb-fav" aria-pressed="${!!e.fav}">${e.fav?'★':'☆'} Favorite</button><button class="btn ${e.ban?'hex':'ghost'}" id="lb-ban" aria-pressed="${!!e.ban}">${e.ban?'Banned':'Ban'}</button></div>
       <div class="f"><span>Preview</span><div class="row2"><button class="btn ${ui.libHorde?'ghost':'hex'}" id="lb-one" aria-pressed="${!ui.libHorde}">Alone</button><button class="btn ${ui.libHorde?'hex':'ghost'}" id="lb-pack" aria-pressed="${!!ui.libHorde}">As a horde</button></div></div>
-      <label class="f">Name<input class="inp" id="lb-name" maxlength="${LIM.mob}" placeholder="${esc(defName(sel))}" value="${esc(e.name||'')}"></label>
+      ${more('lbname','Name and lore',`<label class="f">Name<input class="inp" id="lb-name" maxlength="${LIM.mob}" placeholder="${esc(defName(sel))}" value="${esc(e.name||'')}"></label>
       <label class="f">Horde name<input class="inp" id="lb-horde" maxlength="${LIM.mob}" placeholder="${esc(defHorde(sel))}" value="${esc(e.horde||'')}"></label>
       <label class="f">Lore<textarea class="inp" id="lb-lore" maxlength="${LIM.lore}" placeholder="${esc(defLore(sel))}">${esc(e.lore||'')}</textarea><span class="small muted">Leave a box empty to keep the default.</span></label>
-      <button class="btn hex block" id="lb-send" ${sent?'disabled':''}>${sent?'Already coming':'Send it'} ${esc(when)}${ui.libHorde&&!sent?' as a horde':''}</button>
-      ${e.name||e.horde||e.lore?'<button class="btn ghost block" id="lb-reset">Back to the default name and lore</button>':''}
+      ${e.name||e.horde||e.lore?'<button class="btn ghost block" id="lb-reset">Back to the default name and lore</button>':''}`)}
       <p class="small muted" style="margin:0">${P.His} record with it: met ${rec.met} · slain ${rec.slain} · fled ${rec.fled}</p></div>
     ${favs?`<div><h3 style="color:var(--gold)">★ Favorites</h3><div class="dexg">${ALL_MOBS.filter(z=>libOf(z).fav).map(cell).join('')}</div></div>`:''}
     ${MOB_BASES.map((B,b)=>`<div><h3>${esc(B.ns)}</h3><div class="dexg">${B.vars.map((_,v)=>cell({b,v})).join('')}</div></div>`).join('')}
     </div></div>`;
-  stageLoop($('#libcv'), drawLib);
+  stageLoop($('#libcv'), drawLib); bindSecs(m,'best'); bindTip(m);
   const set=(k,v)=>{ const L=S.lib[id]??={}; if(v) L[k]=v; else delete L[k]; if(!Object.keys(L).length) delete S.lib[id]; save(); };
   const keep=fn=>()=>{ fn(); rerender(); };
   $('#go-field').onclick=()=>{ ui.mobRoom='field'; renderMain(); $('#main').scrollTop=0; };
@@ -3397,7 +3688,7 @@ function renderBestiary(m){
   $('#lb-horde').onchange=keep(()=>{ set('horde',clip($('#lb-horde').value.trim(),LIM.mob)); toast('Horde renamed.'); });
   $('#lb-lore').onchange=keep(()=>{ set('lore',clip($('#lb-lore').value.trim(),LIM.lore)); toast('Lore rewritten.'); });
   if ($('#lb-reset')) $('#lb-reset').onclick=keep(()=>{ ['name','horde','lore'].forEach(k=>set(k,'')); toast('Default name and lore are back.'); });
-  $('#lb-send').onclick=keep(()=>{ const p=S.plans[next]||(S.plans[next]=newPlan()); p.mob={b:sel.b,v:sel.v}; p.horde=ui.libHorde?3:1; save();
+  $('#lb-send').onclick=keep(()=>{ const p=S.plans[next]||(S.plans[next]=newPlan()); p.mob={b:sel.b,v:sel.v}; p.horde=ui.libHorde?3:1; p.boss=false; save();
     toast(`${shown} arrives ${when}.`); });
 }
 
@@ -3406,31 +3697,48 @@ const gearRow=(k,btn)=>`<div class="vrow px wrap2"><img alt="" src="${url(gearIc
 // her side of the shop: the same scene (without the hero), with the arrow to her forge
 function renderVShop(m){
   if (!atlasReady){ m.innerHTML='<p class="hint">Loading…</p>'; readyCbs.push(()=>{ if(ui.role==='vill') renderMain(); }); return; }
+  const cd=ui.chestDraft||(ui.chestDraft={name:'',desc:'',icon:'heart',gold:20,mimic:false,quest:'',taunt:''});
   const forge=ui.shopRoom==='forge', d=ui.shopDraft, inBag=S.bag.filter(b=>!b.used);
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="shopcv" width="480" height="300" aria-label="${forge?'Your forge':'Your shop'}"></canvas>
       <div class="shopsign"><span>${forge?'The Forge':'Ye Olde Shoppe'}</span></div>
       <button class="go${forge?' back':''}" id="go-room" aria-label="${forge?'Back to the shop':'Go to the forge'}"><i></i>${forge?'SHOP':'FORGE'}</button></div>
     <div class="below wrap"><div class="stack">${forge?`
-      <div><h2 style="color:var(--hex)">Run the forge</h2><p class="muted small">Gear costs gold, ${P.his} in-game currency. A new stock of 8 rolls in every Monday (next in ${stockDays()} day${stockDays()===1?'':'s'}). Pull or add any piece whenever you like. Boons are fixed and never add damage.</p></div>
-      <div><h3>This week’s stock</h3><div class="vlist">${S.stock.keys.filter(k=>GEAR[k]).sort(byRarity).map(k=>gearRow(k,`<button class="btn ghost" data-pull="${k}">Pull</button>`)).join('')||'<div class="px empty">The racks are bare. Add something from the catalog.</div>'}</div>
-        <button class="btn ghost block" id="reroll" style="margin-top:12px">Roll a new stock now</button></div>
-      <div><h3>The catalog</h3>${RARITY.map((R,r)=>{ const ks=Object.keys(GEAR).filter(k=>GEAR[k].r===r&&!inStock(k)).sort(byRarity);
-        return ks.length?`<details class="cat"><summary style="color:${R.c}">${R.n} <span class="muted small">(${ks.length})</span></summary><div class="vlist">${ks.map(k=>gearRow(k,`<button class="btn hex" data-add="${k}">Add</button>`)).join('')}</div></details>`:''; }).reverse().join('')}</div>
-      <div><h3>Gift ${P.him} gold</h3><div class="px vpanel"><div class="row2"><input class="inp" id="gift" type="number" min="1" max="999" value="20" aria-label="Gold to give"><button class="btn hex" id="gift-go">Give gold</button></div><p class="small muted">${P.He} has ${S.gold} gold.</p></div></div>`
+      ${tip('forge')}
+      <div><h3>Give ${P.him} gold</h3><div class="px vpanel"><div class="row2"><input class="inp" id="gift" type="number" min="1" max="999" value="20" aria-label="Gold to give"><button class="btn hex" id="gift-go">Give</button></div><p class="small muted">${P.He} has ${S.gold} gold to spend on gear here.</p></div></div>
+      ${more('fstock',`This week’s gear · ${S.stock.keys.length}`,`<div class="vlist">${S.stock.keys.filter(k=>GEAR[k]).sort(byRarity).map(k=>gearRow(k,`<button class="btn ghost" data-pull="${k}">Pull</button>`)).join('')||'<div class="px empty">The racks are bare.</div>'}</div>
+        <button class="btn ghost block" id="reroll">Roll a new stock now</button><p class="small muted">A new stock rolls in by itself every Monday.</p>`)}
+      ${more('fcat','Add gear from the catalog',RARITY.map((R,r)=>{ const ks=Object.keys(GEAR).filter(k=>GEAR[k].r===r&&!inStock(k)).sort(byRarity);
+        return ks.length?`<details class="cat"><summary style="color:${R.c}">${R.n} <span class="muted small">(${ks.length})</span></summary><div class="vlist">${ks.map(k=>gearRow(k,`<button class="btn hex" data-add="${k}">Add</button>`)).join('')}</div></details>`:''; }).reverse().join(''))}`
     :`
-      <div><h2 style="color:var(--hex)">Stock the shop</h2><p class="muted small">Treats only. You set the price and write what ${P.he} gets.</p></div>
-      <form class="px vpanel" id="sf" autocomplete="off">
-        <label class="f">Reward name<input class="inp" id="sf-name" maxlength="${LIM.reward}" placeholder="e.g. Movie" value="${esc(d.name)}"></label>
-        <label class="f">Description<textarea class="inp" id="sf-desc" maxlength="${LIM.desc}" placeholder="e.g. You get to pick a movie to watch for us tonight, 2 hours or shorter.">${esc(d.desc)}</textarea></label>
-        <label class="f">Price in V.coins<input class="inp" id="sf-price" type="number" min="1" max="9999" value="${d.price}"></label>
-        <div class="f"><span>Icon</span><div class="pick" id="sf-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${d.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div></div>
-        <button class="btn hex block" type="submit">Add to shop</button></form>
-      <div><h3>In the shop</h3><div class="vlist">${S.shop.map(it=>`<div class="vrow"><img alt="" src="${url(icon(it.icon))}"><div class="t"><b>${esc(it.name)} · ${it.price} V</b><span class="small muted">${esc(it.desc||'')}</span></div><button class="x" data-del="${it.id}" aria-label="Remove ${esc(it.name)}">X</button></div>`).join('')||'<div class="empty">Empty shelves.</div>'}</div></div>
-      ${inBag.length?`<p class="small muted">In ${P.his} bag, unused: ${inBag.map(b=>esc(b.name)).join(', ')}</p>`:''}`}</div></div>`;
+      ${tip('vshop')}
+      ${vhome('vshop',`
+        <button type="button" class="btn hex block big" data-open="add">+ Add a treat</button>
+        <div><h3>In your shop</h3><div class="vlist">${S.shop.map(it=>`<div class="vrow"><img alt="" src="${url(icon(it.icon))}"><div class="t"><b>${esc(it.name)}</b><span class="small muted">${it.price} V.coins</span></div><button class="x" data-del="${it.id}" aria-label="Remove ${esc(it.name)}">X</button></div>`).join('')||'<div class="empty">Empty shelves. Add a treat worth fighting for.</div>'}</div></div>
+        <div class="menu">${vrowBtn('chest',url(boxPic('shut'),40),'Send a treasure chest',S.chests.length?`${S.chests.length} waiting in ${P.his} Bag`:'A surprise. Maybe with teeth.')}</div>
+        ${inBag.length?`<p class="small muted">Bought, not used yet: ${inBag.map(b=>esc(b.name)).join(', ')}</p>`:''}`)}
+      ${vsec('vshop','add','Add a treat',`
+        <form class="px vpanel" id="sf" autocomplete="off">
+          <label class="f">What’s the treat?<input class="inp" id="sf-name" maxlength="${LIM.reward}" placeholder="e.g. Movie night" value="${esc(d.name)}"></label>
+          <label class="f">What does ${P.he} get?<textarea class="inp" id="sf-desc" maxlength="${LIM.desc}" placeholder="e.g. You pick the movie tonight, 2 hours or shorter.">${esc(d.desc)}</textarea></label>
+          <label class="f">Price in V.coins<input class="inp" id="sf-price" type="number" min="1" max="9999" value="${d.price}"><span class="small muted">A normal day earns ${DEF.bounty}, so this takes about ${Math.max(1,Math.ceil((+d.price||1)/DEF.bounty))} day${Math.ceil((+d.price||1)/DEF.bounty)>1?'s':''}.</span></label>
+          ${more('sficon',`Icon <img alt="" src="${url(icon(d.icon))}">`,`<div class="pick" id="sf-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${d.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div>`)}
+          <button class="btn hex block" type="submit">Put it in the shop</button></form>`)}
+      ${vsec('vshop','chest','Send a treasure chest',`
+        <form class="px vpanel" id="cf" autocomplete="off">
+          <label class="f">Treat inside<input class="inp" id="cf-name" maxlength="${LIM.reward}" placeholder="Leave empty for gold only" value="${esc(cd.name)}"></label>
+          <label class="f">Gold inside<input class="inp" id="cf-gold" type="number" min="0" max="${LIM.coins}" value="${cd.gold}"></label>
+          <label class="switch"><span>Make it a mimic<br><span class="small muted">It bites. ${P.He} has to beat it first</span></span><input type="checkbox" id="cf-mim" ${cd.mimic?'checked':''}></label>
+          ${cd.mimic?`<label class="f">Its surprise quest<input class="inp" id="cf-quest" maxlength="${LIM.quest}" placeholder="e.g. 20 push-ups, right now" value="${esc(cd.quest)}"></label>`:''}
+          ${more('cfx','More options',`<label class="f">What the treat is<textarea class="inp" id="cf-desc" maxlength="${LIM.desc}" placeholder="e.g. One bubble tea, any size.">${esc(cd.desc)}</textarea></label>
+            ${cd.mimic?`<label class="f">What it says when it bites<textarea class="inp" id="cf-taunt" maxlength="${LIM.taunt}" placeholder="You really thought it would be that easy?">${esc(cd.taunt)}</textarea></label>`:''}
+            <div class="f"><span>Icon</span><div class="pick" id="cf-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${cd.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div></div>`)}
+          <button class="btn hex block" type="submit" ${S.chests.length>=CHEST_MAX?'disabled':''}>${S.chests.length>=CHEST_MAX?`${CHEST_MAX} chests is plenty`:'Seal it and send it'}</button></form>
+        ${S.chests.length?`<div><h3>Waiting for ${P.him}</h3><div class="vlist">${S.chests.map(c=>`<div class="vrow"><img alt="" src="${url(boxPic(c.mimic?'mimic':'shut'),40)}"><div class="t"><b>${esc(chestLoot(c))}</b><span class="small muted">${c.mimic?'Mimic: '+esc(c.quest):'No teeth'}</span></div><button class="x" data-cx="${c.id}" aria-label="Take back the chest with ${esc(chestLoot(c))}">X</button></div>`).join('')}</div></div>`:''}`)}`}</div></div>`;
   const cv=$('#shopcv'); shopCtx=hiCanvas(cv); shopCtx.imageSmoothingEnabled=false; shopT0=performance.now();
   const lp=now=>{ if(!shopCtx) return; drawShop(now); shopRaf=requestAnimationFrame(lp); }; shopRaf=requestAnimationFrame(lp);
-  $('#go-room').onclick=()=>{ ui.shopRoom=forge?'shop':'forge'; renderMain(); };
+  $('#go-room').onclick=()=>{ if(!forge) sync(); ui.shopRoom=forge?'shop':'forge'; renderMain(); };
+  bindTip(m); if (forge) bindSecs(m,'forge');
   if (forge){
     const set=(k,o)=>{ S.forge[k]={...forgeOf(k),...o}; save(); };
     m.querySelectorAll('[data-price]').forEach(el=>el.onchange=()=>{ set(el.dataset.price,{price:Math.max(0,Math.min(9999,parseInt(el.value,10)||0))}); toast(`${gName(el.dataset.price)}: ${forgeOf(el.dataset.price).price} gold.`); });
@@ -3442,9 +3750,19 @@ function renderVShop(m){
     $('#gift-go').onclick=()=>{ const n=Math.max(1,Math.min(999,parseInt($('#gift').value,10)||0)); S.gold+=n; save(); renderHud(); rerender(); toast(`You gave ${P.him} ${n} gold. How generous.`); };
     return;
   }
-  const sync=()=>{ d.name=$('#sf-name').value; d.price=$('#sf-price').value; d.desc=$('#sf-desc').value; };
+  function sync(){ d.name=$('#sf-name').value; d.price=$('#sf-price').value; d.desc=$('#sf-desc').value;
+    cd.name=$('#cf-name').value; cd.gold=$('#cf-gold').value; cd.desc=$('#cf-desc').value; cd.mimic=$('#cf-mim').checked; if($('#cf-quest')) cd.quest=$('#cf-quest').value; if($('#cf-taunt')) cd.taunt=$('#cf-taunt').value; }
+  $('#cf-mim').onchange=()=>{ sync(); rerender(); };
+  $('#cf-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ sync(); cd.icon=b.dataset.k; rerender(); });
+  $('#cf').onsubmit=e=>{ e.preventDefault(); sync(); const name=cd.name.trim(), gold=clampN(parseInt(cd.gold,10)||0,0,LIM.coins), quest=cd.quest.trim();
+    if (!name&&!gold){ toast('Put something in it first. You’re cruel, not cheap.'); return; } if (cd.mimic&&!quest){ toast('Give the mimic a quest first.'); return; }
+    S.chests.push({id:nid(), name, desc:cd.desc.trim(), icon:cd.icon, gold, mimic:cd.mimic, quest:cd.mimic?quest:'', taunt:cd.mimic?cd.taunt.trim():''});
+    tellHero({ic:'chest', h:'A CHEST!', t:'Something is waiting in your Bag. Go on. Open it.'});
+    ui.chestDraft=null; ui.vsec={}; save(); rerender(); toast(`Sent. It’s in ${P.his} Bag.`); };
+  m.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{ sync(); S.chests=S.chests.filter(c=>c.id!==b.dataset.cx); save(); rerender(); toast('Taken back.'); });
+  bindSecs(m,'vshop',sync); $('#sf-price').onchange=()=>{ sync(); rerender(); };
   $('#sf-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ sync(); d.icon=b.dataset.k; rerender(); });
-  $('#sf').onsubmit=e=>{ e.preventDefault(); sync(); const name=d.name.trim(); if(!name){ toast('Name the reward first.'); return; } S.shop.push({id:nid(),name,desc:d.desc.trim(),price:clampN(parseInt(d.price,10)||1,1,LIM.price),icon:d.icon}); save(); ui.shopDraft={name:'',price:40,icon:'heart',desc:''}; rerender(); toast('Added to the shop.'); };
+  $('#sf').onsubmit=e=>{ e.preventDefault(); sync(); const name=d.name.trim(); if(!name){ toast('Name the reward first.'); return; } S.shop.push({id:nid(),name,desc:d.desc.trim(),price:clampN(parseInt(d.price,10)||1,1,LIM.price),icon:d.icon}); save(); ui.shopDraft={name:'',price:40,icon:'heart',desc:''}; ui.vsec={}; rerender(); toast('Added to the shop.'); };
   m.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ S.shop=S.shop.filter(x=>x.id!==b.dataset.del); save(); rerender(); });
 }
 // her raven's scouting reports: one per finished day, newest first (S.reports keeps 30)
@@ -3459,6 +3777,7 @@ function reportRows(r, ln){
     +ln('Quests',`${done} of ${r.qs.length} done`)
     +(r.qs.length?`<ul class="scout">${r.qs.map(q=>`<li class="${q.s}"><span>${esc(q.n)}</span><i>${QSTATE[q.s]}</i></li>`).join('')}</ul>`:'')
     +(r.amb?ln('Ambush',`${esc(r.amb.n)}: ${r.amb.s==='done'?'driven off':'ignored'}`):'')
+    +(r.mim?ln('Mimic',`${esc(r.mim.n)}: ${r.mim.s==='done'?'beaten':'snapped shut again'}`):'')
     +(r.spells.length?ln('Spells cast',r.spells.map(k=>SPELLS.find(x=>x.k===k)?.n||k).join(', ')):'')
     +(r.proofs||r.refused?ln('Proofs',`${r.proofs} sealed${r.refused?` · ${r.refused} refused`:''}`):'')
     +ln('Earned',`${r.gold} gold · ${r.vc} V.coins`)+ln('Streak',r.was?`lost (was ${r.was})`:r.streak);
@@ -3501,24 +3820,25 @@ function renderLair(m){
       <div class="glabels">${BLD.map(b=>`<button class="glab" data-b="${b.k}" aria-label="${b.n}: ${b.d}">${b.s}</button>`).join('')}</div>
       <button class="gnav u" id="gr-l" aria-label="Look further back">▲</button><button class="gnav d" id="gr-r" aria-label="Look closer">▼</button></div>
     <div class="below wrap"><div class="stack">
+      ${tip('lair')}${starter()}
       ${proofs.length?`<div><h3 style="color:var(--hex)">Proof to review</h3><div class="vlist">${proofs.map(t=>{ const pic=proofPic(t.id); return `<div class="px vpanel">
         <b>${esc(t.name)}</b>${pic?`<div class="proofpic"><img alt="${P.His} photo for ${esc(t.name)}" src="${pic}"></div>`:'<span class="small muted">The photo is gone. Judge on trust.</span>'}
-        <label class="f">Why not? (optional, only if you refuse)<textarea class="inp" id="pf-why-${t.id}" maxlength="${LIM.taunt}" placeholder="e.g. There’s still water in the glass. Drink all of it, then take another picture."></textarea></label>
-        <span class="small muted">Approve and the hit lands. Refuse and it goes back on ${P.his} list with your reason. Either way the photo is deleted. Unchecked proof is approved when the day ends.</span>
+        <label class="f">Why not? (optional, only if you refuse)<textarea class="inp" id="pf-why-${t.id}" maxlength="${LIM.taunt}" placeholder="e.g. There’s still water in the glass."></textarea></label>
+        <span class="small muted">The photo is deleted once you answer.</span>
         <div class="row2"><button class="btn ghost" data-pf-no="${t.id}">Refuse</button><button class="btn hex" data-pf-ok="${t.id}">Approve</button></div></div>`; }).join('')}</div></div>`:''}
       ${S.req&&!S.req.no?`<div class="px vpanel"><b>${P.He} asks for a rest day today</b><span class="small muted">${P.He}’s out of Inn tokens. If you don’t answer before the day ends, it’s granted automatically.</span><div class="row2"><button class="btn ghost" data-rq="rest-no">Refuse</button><button class="btn hex" data-rq="rest-ok">Grant</button></div></div>`:''}
       ${S.rev&&!S.rev.no&&S.lost?`<div class="px vpanel"><b>${P.He} begs you to revive ${P.his} ${S.lost.streak}-day streak</b><span class="small muted">It fell yesterday. The offer lapses when today ends.</span><div class="row2"><button class="btn ghost" data-rq="rev-no">Refuse</button><button class="btn hex" data-rq="rev-ok">Revive</button></div></div>`:''}
       ${endBy()==='hero'&&!S.endProp.no?`<div class="px vpanel"><b>${P.He} proposes ending the day at ${hm(S.endProp.min)}</b><span class="small muted">Instead of ${hm(S.dayEnd)}. If you accept, it starts tomorrow.</span><div class="row2"><button class="btn ghost" data-rq="end-no">Decline</button><button class="btn hex" data-rq="end-ok">Accept</button></div></div>`:''}
-      <div><h3 style="color:var(--gold)">Rewards to deliver</h3>${toDeliver.length?`<div class="vlist">${toDeliver.map(b=>`<div class="vrow px"><img alt="" src="${url(icon(b.icon))}"><div class="t"><b>${esc(b.name)}</b><span class="small muted">${esc(b.desc||`${P.He} cashed this in`)}</span></div><button class="btn hex" data-dl="${b.id}">Delivered</button></div>`).join('')}</div>`:`<p class="small muted">Nothing to deliver. ${P.He} hasn’t cashed anything in.</p>`}</div>
-      <div><h3>Today so far · Day ${S.day}</h3><div class="px vpanel">
-        ${ln('Today’s mob',esc(dailyName(mb)))}${ln('Its HP',{alive:Math.round(hpFrac()*100)+'% left',coming:'arrives at '+spawnHm(),rest:'rest day',dead:'Defeated'}[mb.state])}
-        ${ln('Day ends in',dur(dayEndAt(S.date)-clock()))}${ln('Inn tokens left',innLeft())}
-        ${ln('Quests done',`${done} of ${S.tasks.length}`)}${ln('Streak',`${S.streak} (best ${S.best})`)}
+      ${toDeliver.length?`<div><h3 style="color:var(--gold)">You owe ${P.him}</h3><div class="vlist">${toDeliver.map(b=>`<div class="vrow px"><img alt="" src="${url(icon(b.icon))}"><div class="t"><b>${esc(b.name)}</b><span class="small muted">${esc(b.desc||`${P.He} cashed this in`)}</span></div><button class="btn hex" data-dl="${b.id}">Delivered</button></div>`).join('')}</div></div>`:''}
+      <div><h3>Today</h3><div class="px vpanel">
+        ${ln(esc(dailyName(mb)),{alive:Math.round(hpFrac()*100)+'% HP left',coming:'arrives '+spawnHm(),rest:'rest day',dead:'Defeated'}[mb.state])}
+        ${ln('Quests done',`${done} of ${S.tasks.length}`)}${ln('Streak',S.streak+(S.streak===1?' day':' days'))}
+        <button type="button" class="btn hex block" id="lair-quest">Give ${P.him} a quest</button></div></div>
+      ${more('lmore','More about today',`<div class="px vpanel">${ln('Day ends in',dur(dayEndAt(S.date)-clock()))}${ln('Inn tokens left',innLeft())}${ln('Best streak',S.best)}
         ${ln(`${P.His} purse`,`${S.gold} gold · ${S.vcoins} V.coins`)}${ln('Unused rewards',unused.length?unused.map(b=>esc(b.name)).join(', '):'none')}
-        ${mb.cast&&Object.keys(mb.cast).length?ln('Spells cast',Object.keys(mb.cast).map(k=>SPELLS.find(x=>x.k===k).n).join(', ')):''}</div></div>
-      <div><h3>Your grounds</h3><div class="dirgrid">${BLD.map(b=>`<button class="px" data-b="${b.k}"><b>${b.n}</b><span>${b.d}</span></button>`).join('')}</div></div>
-      ${decorHTML('grounds')}
-      <div><h3>Earning Infamy</h3>${infHow()}<p class="small muted">Spend it on decorations for your grounds, garden and rooms. Nothing you need to run ${P.his} days ever costs Infamy.</p></div></div></div>`;
+        ${mb.cast&&Object.keys(mb.cast).length?ln('Spells cast',Object.keys(mb.cast).map(k=>SPELLS.find(x=>x.k===k).n).join(', ')):''}</div>`)}
+      ${more('lbld','Your castle',`<div class="dirgrid">${BLD.map(b=>`<button class="px" data-b="${b.k}"><b>${b.n}</b><span>${b.d}</span></button>`).join('')}</div>`)}
+      ${more('ldec',`Decorate · ${S.infamy} Infamy`,`${decorHTML('grounds')}<div><h3>Earning Infamy</h3>${infHow()}</div>`)}</div></div>`;
   const cv=$('#grcv'), stg=cv.parentElement, labs=[...m.querySelectorAll('.glab')];
   GVH=Math.max(360,Math.min(720,Math.round(480*stg.clientHeight/Math.max(1,stg.clientWidth)))); cv.height=GVH; ui.gy=clampG(ui.gy??0);
   const place=()=>labs.forEach((el,i)=>{ const b=BLD[i]; el.style.left=(b.x/480*100)+'%'; el.style.top=((TIERS[b.t].g+6-tierY(b.t,ui.gy))/GVH*100)+'%'; });
@@ -3532,7 +3852,8 @@ function renderLair(m){
   cv.addEventListener('wheel',e=>{ e.preventDefault(); ui.gy=clampG(ui.gy+e.deltaY*.6); place(); },{passive:false});
   $('#gr-l').onclick=()=>{ ui.gy=clampG(ui.gy-160); place(); }; $('#gr-r').onclick=()=>{ ui.gy=clampG(ui.gy+160); place(); };
   m.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>goBuilding(b.dataset.b));
-  bindDecor(m,'grounds');
+  bindDecor(m,'grounds'); bindSecs(m,'lair'); bindTip(m); bindStarter(m);
+  $('#lair-quest').onclick=()=>openVill('mobs','add');
   m.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{ const it=S.bag.find(x=>x.id===b.dataset.dl); it.delivered=true; save(); renderTabs(); rerender(); toast('Marked as delivered.'); });
   m.querySelectorAll('[data-pf-ok],[data-pf-no]').forEach(b=>b.onclick=()=>{ const ok=!!b.dataset.pfOk, t=S.tasks.find(x=>x.id===(b.dataset.pfOk||b.dataset.pfNo)); if(!t) return;
     sealProof(t,ok,$('#pf-why-'+t.id)?.value||''); save(); renderHud(); renderTabs(); rerender(); toast(ok?'Sealed. The hit lands when '+P.he+' looks.':'Refused. It’s back on '+P.his+' list.'); });
@@ -3636,19 +3957,19 @@ function renderTheater(m){
       <button class="csnav l" id="cs-prev" aria-label="Previous art" ${pan?'':'disabled'}>◀</button><button class="csnav r" id="cs-next" aria-label="Next art" ${pan<n-1?'':'disabled'}>▶</button>
       <button class="go back" id="go-lair" aria-label="Back to your grounds"><i></i>GROUNDS</button></div>
     <div class="below wrap"><div class="stack">
-      <div><h2 style="color:var(--hex)">Cutscene theater</h2><p class="small muted">Pick a cutscene and write its lines: on a black screen between the pictures, or in a box over one. Each picture waits until ${P.he}’s read every line. Then play it on a day (Mobs tab, Plan ahead) or send it right now.</p></div>
-      ${Object.entries(CS_CATS).map(([c,l])=>`<div><h3>${l}</h3><div class="csgrid">${CUTSCENES.filter(t=>t.cat===c).map(t=>`<button type="button" data-cs="${t.k}" aria-pressed="${t.k===T.k}"><img alt="" src="${csThumb(t.k,0,mob)}"><b>${esc(t.n)}</b><span>${t.panels.length} pictures${S.cs[t.k]?' · yours':''}</span></button>`).join('')}</div></div>`).join('')}
+      ${tip('theater')}
       <div class="px vpanel">
-        <div><h3 style="margin:0 0 6px;color:var(--hex)">${esc(T.n)}</h3><p class="small muted" style="margin:0">${esc(T.d)}</p></div>
-        <div class="switch"><span>Lines</span><b${full?' style="color:var(--bad)"':''}>${used} of ${CS_MAX}</b></div>
-        <p class="small muted" style="margin:0">Up to ${CS_SLOT} lines in one spot, ${LIM.cline} letters a line. {hero}, {mob} and {me} fill in ${P.his} name, that day’s mob and your name.</p>
-        <div class="cs-script">${[...Array(n+1)].map((_,i)=>spot('b',i,sc.gaps[i])+(i<n?spot('p',i,sc.on[i]):'')).join('')}</div>
-        <button class="btn block" id="cs-play">▶ Preview it</button>
-        <button class="btn hex block" id="cs-send">Play it for ${P.him} now</button>
-        ${S.cs[T.k]?'<button class="btn ghost block" id="cs-reset">Go back to the default lines</button>':''}
-        ${planUse.length?`<p class="small muted" style="margin:0">Planned: ${planUse.join(', ')}.</p>`:''}</div>
-      <div><h3>Waiting for ${P.him}</h3>${q.length?`<div class="vlist">${q.map(c=>`<div class="vrow"><div class="t"><b>${esc(csTpl(c.k).n)}</b><span class="small muted">Plays ${when(c)}</span></div><button class="x" data-unq="${c.id}" aria-label="Call off ${esc(csTpl(c.k).n)}">X</button></div>`).join('')}</div>`
-        :`<p class="small muted">Nothing waiting. Cutscenes you send play the next time ${P.he} opens the Idle tab.</p>`}</div></div></div>`;
+        <p style="margin:0">${esc(T.d)}</p>
+        <div class="row2"><button class="btn" id="cs-play">▶ Watch</button><button class="btn hex" id="cs-send">Send to ${P.him}</button></div>
+        ${planUse.length?`<p class="small muted" style="margin:0">Planned: ${planUse.join(', ')}.</p>`:''}
+        ${more('cslines',`Change the lines · ${used} of ${CS_MAX}`,`
+          <p class="small muted" style="margin:0">{hero}, {mob} and {me} turn into the real names.</p>
+          <div class="cs-script">${[...Array(n+1)].map((_,i)=>spot('b',i,sc.gaps[i])+(i<n?spot('p',i,sc.on[i]):'')).join('')}</div>
+          ${S.cs[T.k]?'<button class="btn ghost block" id="cs-reset">Go back to the default lines</button>':''}`)}</div>
+      ${q.length?`<div><h3>Waiting for ${P.him}</h3><div class="vlist">${q.map(c=>`<div class="vrow"><div class="t"><b>${esc(csTpl(c.k).n)}</b><span class="small muted">Plays ${when(c)}</span></div><button class="x" data-unq="${c.id}" aria-label="Call off ${esc(csTpl(c.k).n)}">X</button></div>`).join('')}</div></div>`:''}
+      ${Object.entries(CS_CATS).map(([c,l])=>`<div><h3>${l}</h3><div class="csgrid">${CUTSCENES.filter(t=>t.cat===c).map(t=>`<button type="button" data-cs="${t.k}" aria-pressed="${t.k===T.k}"><img alt="" src="${csThumb(t.k,0,mob)}"><b>${esc(t.n)}</b>${S.cs[t.k]?'<span>yours</span>':''}</button>`).join('')}</div></div>`).join('')}
+      </div></div>`;
+  bindSecs(m,'theater'); bindTip(m);
   const cv=$('#cscv'), draw=()=>{ if(cv.isConnected) csDraw(hiCanvas(cv),T.panels[pan],mob); };
   draw(); document.fonts&&document.fonts.ready.then(draw);
   const keep=()=>{ S.cs[T.k]=csTidy(sc,T); save(); };
@@ -3664,7 +3985,7 @@ function renderTheater(m){
     if (csCount(sc)>=CS_MAX||l.length>=CS_SLOT){ toast('That’s the limit. Short and sharp is scarier anyway.'); return; }
     l.push({w:'her', t:''}); keep(); rerender(); const ta=m.querySelectorAll(`[data-t^="${b.dataset.add}:"]`); ta[ta.length-1]?.focus(); });
   $('#cs-play').onclick=()=>{ if(document.activeElement) document.activeElement.blur(); showCut({k:T.k, when:'now', sc:csScript(T.k), mob}); };
-  $('#cs-send').onclick=()=>{ if(document.activeElement) document.activeElement.blur(); queueCut(T.k,'now'); rerender(); toast(`It plays the next time ${P.he} opens the Idle tab.`); };
+  $('#cs-send').onclick=()=>{ if(document.activeElement) document.activeElement.blur(); queueCut(T.k,'now'); save(); rerender(); toast(`It plays the next time ${P.he} opens the Idle tab.`); };
   if ($('#cs-reset')) $('#cs-reset').onclick=()=>{ delete S.cs[T.k]; save(); rerender(); toast('Back to the default lines.'); };
   m.querySelectorAll('[data-unq]').forEach(b=>b.onclick=()=>{ S.csQ=S.csQ.filter(c=>c.id!==b.dataset.unq); save(); rerender(); toast('Called off.'); });
 }
@@ -3687,6 +4008,7 @@ function spellWhy(k){
   if ((m.cast||{})[k]) return 'Already cast today. It’s ready again tomorrow.';
   if (st==='rest') return `${P.He}’s resting at the inn today.`;
   if (st==='dead') return 'Today’s mob is already beaten.';
+  if (k==='ambush' && ambAlive()) return 'A mimic is already loose behind '+P.him+'. One surprise at a time.';
   if (k==='ambush' && st!=='alive') return `Wait for today’s mob: it arrives at ${spawnHm()}.`;
   if (k==='haste' && !hasteable().length) return 'No open quests to put a deadline on.';
   if (k==='haste' && dayEndAt(S.date)-clock()<HASTE_MIN[0]*60000) return 'The day is nearly over already.';
@@ -3720,7 +4042,7 @@ function renderSpells(m){
         return `<button role="tab" style="--c:${x.c}" data-k="${x.k}" aria-selected="${j===i}" aria-label="Page ${j+1}: ${esc(x.n)}${!bl&&castT(x.k)?', cast today':''}">${bl?'<b class="q">?</b>':`<img alt="" src="${url(icon(x.ic))}">`}<b>${ROMAN[j]}</b>${!bl&&castT(x.k)?'<i class="ck">&#10003;</i>':''}</button>`; }).join('')}</div>
       <div class="px vpanel incant"><h3 style="margin:0;color:${sp.c}">${blank?'An empty page':'Incantation'}</h3><p class="small" style="margin:0">${esc(sp.d())}</p>
         ${blank?'':`${why?`<p class="small muted" style="margin:0">${why}</p>`:form}<button class="btn hex block" id="sp-cast" ${why?'disabled':''}>Cast ${esc(sp.n)}</button>`}</div>
-      <p class="hint">Hexes and blessings for ${P.his} day. Each works once a day, and ${P.he} gets a pop-up when you cast one.</p></div></div>`;
+      </div></div>`;
   // turning pages: corner arrows, the ribbons below, or a swipe across the book
   const go=j=>{ if(j<0||j>=PAGES.length||j===i) return; ui.spellSel=PAGES[j].k; ui.turn=j>i?'turn-n':'turn-p'; rerender(); };
   $('#pg-prev').onclick=()=>go(i-1); $('#pg-next').onclick=()=>go(i+1);
@@ -3744,44 +4066,57 @@ function renderSpells(m){
   $('#sp-cast').onclick=()=>{ if (spellWhy(sp.k)) return; sync(); const msg=spells[sp.k](); if(!msg) return;
     mb.cast={...(mb.cast||{}), [sp.k]:1}; save(); renderTabs(); rerender(); toast(msg); };
 }
-const taxText=(ex,g)=>`Shown once a day, when the daily mob dies. If the bounty is ${ex} V.coins, the receipt says ${g} earned and ${g-ex} paid in taxes. ${P.He} still keeps ${ex}. The tax becomes your Infamy.`;
+const taxText=(ex,g)=>g>ex?`Just for show: ${P.his} receipt says ${g} earned, ${g-ex} taxed. ${P.He} still gets the full ${ex}, and you get ${g-ex} Infamy.`:`No tax, and no Infamy from ${P.his} wins.`;
 function renderVRules(m){
   const md=ui.mileDraft||(ui.mileDraft={days:7, name:'', desc:'', icon:'star'});
   const mine=endBy()==='vill', hisEnd=endBy()==='hero'&&!S.endProp.no, ex=20, gross=S.taxRate>0?Math.round(ex/(1-S.taxRate)):ex, spawnOpts=[...Array(19)].map((_,i)=>300+i*30), todOpts=[['auto','Match the phone clock'],['morning','Morning'],['day','Day'],['evening','Evening'],['night','Night']];
   m.classList.add('split');
-  m.innerHTML=showcase(url(villSprite(false,true)), S.villName, `Tax ${Math.round(S.taxRate*100)}% · default threshold ${DEF.threshold}% · default bounty ${DEF.bounty} V.coins`, '<span class="st">RULES OF THE REALM</span>')+`<div class="below wrap"><div class="stack">
-    <div class="px vpanel"><label class="f">Your name<input class="inp" id="vr-name" maxlength="${LIM.vill}" value="${esc(S.villName)}"></label>
-      <div class="f"><div class="switch"><span>Cosmetic tax rate</span><span class="rateval" id="vr-rv">${Math.round(S.taxRate*100)}%</span></div><input type="range" id="vr-rate" min="0" max="50" step="5" value="${Math.round(S.taxRate*100)}" aria-label="Tax rate">
-        <span class="small muted" id="vr-ex">${taxText(ex,gross)}</span></div>
-      <label class="switch"><span>Show ${P.him} each quest’s damage<br><span class="small muted">Off: ${P.he} can’t tell which quests hit hardest. The fight itself never shows numbers</span></span><input type="checkbox" id="vr-dmg" ${S.showDmg?'checked':''}></label>
-      <label class="switch"><span>Show a juicy bounty<br><span class="small muted">Crown and glow when the bounty is above ${DEF.bounty} V.coins</span></span><input type="checkbox" id="vr-show" ${S.showValue?'checked':''}></label></div>
-    <div><h3>Your day</h3><div class="px vpanel">
-      <label class="f">Mob spawns at<select class="inp" id="vd-spawn">${spawnOpts.map(v=>`<option value="${v}" ${S.spawnMin===v?'selected':''}>${hm(v)}</option>`).join('')}</select><span class="small muted">${P.His} local time. If nothing is assigned by then, ${P.his} daily quests (or my default list) are used.</span></label>
+  m.innerHTML=showcase(url(villSprite(false,true)), S.villName, 'Your realm, your rules. The defaults are fine to start with.', '')+`<div class="below wrap"><div class="stack">
+    ${tip('rules')}
+    ${vhome('rules',`<div class="menu">
+      ${vrowBtn('you',url(villSprite(false)),'You and your taxes',`${esc(S.villName)} · ${Math.round(S.taxRate*100)}% tax`)}
+      ${vrowBtn('day',url(icon('cocoa')),`${P.His} day`,`Mob at ${hm(S.spawnMin)} · ends ${hm(S.dayEnd)}`)}
+      ${vrowBtn('rest',url(icon('key')),'Days off',`${S.inn.per} a month · ${innLeft()} left`)}
+      ${vrowBtn('miles',url(icon('trophy')),'Streak treats',(S.miles||[]).length?`${S.miles.length} set · ${P.he}’s at ${S.streak} day${S.streak===1?'':'s'}`:'None yet')}
+      ${vrowBtn('see',url(icon('orb')),`What ${P.he} sees`,`Damage ${S.showDmg?'shown':'hidden'}`)}
+      ${vrowBtn('test',url(icon('scroll')),'Saves and tester tools','Jump ahead, reset, switch saves')}</div>`)}
+    ${vsec('rules','you','You and your taxes',`<div class="px vpanel"><label class="f">Your name<input class="inp" id="vr-name" maxlength="${LIM.vill}" value="${esc(S.villName)}"></label>
+      <div class="f"><div class="switch"><span>Pretend tax</span><span class="rateval" id="vr-rv">${Math.round(S.taxRate*100)}%</span></div><input type="range" id="vr-rate" min="0" max="50" step="5" value="${Math.round(S.taxRate*100)}" aria-label="Tax rate">
+        <span class="small muted" id="vr-ex">${taxText(ex,gross)}</span></div></div>`)}
+    ${vsec('rules','see',`What ${P.he} sees`,`<div class="px vpanel">
+      <label class="switch"><span>Show each quest’s damage<br><span class="small muted">Off: ${P.he} can’t cherry-pick the strongest ones</span></span><input type="checkbox" id="vr-dmg" ${S.showDmg?'checked':''}></label>
+      <label class="switch"><span>Crown on juicy bounties<br><span class="small muted">When a mob is worth more than ${DEF.bounty} V.coins</span></span><input type="checkbox" id="vr-show" ${S.showValue?'checked':''}></label></div>`)}
+    ${vsec('rules','day',`${P.His} day`,`<div class="px vpanel">
+      <label class="f">Mob arrives at<select class="inp" id="vd-spawn">${spawnOpts.map(v=>`<option value="${v}" ${S.spawnMin===v?'selected':''}>${hm(v)}</option>`).join('')}</select></label>
       ${hisEnd?`<div class="f"><span>Day ends at ${hm(S.dayEnd)}</span><span class="small muted">${P.He} proposes ${hm(S.endProp.min)} instead. Answer ${P.him} on your Lair.</span></div>`
         :`<label class="f">Day ends at<select class="inp" id="vd-end">${END_OPTS.map(v=>`<option value="${v}" ${(mine&&!S.endProp.no?S.endProp.min:S.dayEnd)===v?'selected':''}>${hm(v)}${v===0?' (midnight)':''}</option>`).join('')}</select>
-        <span class="small muted">${mine?(S.endProp.no?`${P.He} declined ${hm(S.endProp.min)}. The day still ends at ${hm(S.dayEnd)}.`:`Waiting for ${P.him} to accept ${hm(S.endProp.min)}. Until then it’s ${hm(S.dayEnd)}.`):`Both of you have to agree on a change. ${P.He} answers at ${P.his} Inn, and it starts the day after ${P.he} accepts.`}</span></label>
-      ${mine?`<button class="btn ghost block" id="vd-withdraw">${S.endProp.no?'OK':'Withdraw the proposal'}</button>`:''}`}
-      <div class="f"><div class="switch"><span>Inn tokens per month</span><span class="rateval" id="vd-iv">${S.inn.per}</span></div><input type="range" id="vd-inn" min="0" max="10" step="1" value="${S.inn.per}" aria-label="Inn tokens per month">
-        <span class="small muted">${P.He} can spend one for a rest day without asking. ${innLeft()} left this month.</span></div>
-      <button class="btn ghost block" id="vd-gift">Give ${P.him} an extra Inn token</button></div></div>
-    <div><h3>Streak milestones</h3><div class="px vpanel">
-      <span class="small muted">Extra-special treats that never show up in your shop. When ${P.his} streak reaches one, it lands in ${P.his} bag, once per streak. Streaks never pay gold. ${P.His} streak: ${S.streak} days.</span>
-      ${(S.miles||[]).length?`<div class="vlist">${S.miles.slice().sort((a,b)=>a.days-b.days).map(r=>`<div class="vrow"><img alt="" src="${url(icon(r.icon))}"><div class="t"><b>${r.days} days · ${esc(r.name)}</b><span class="small muted">${esc(r.desc)}</span></div><button class="x" data-mdel="${r.id}" aria-label="Remove the ${r.days}-day milestone">X</button></div>`).join('')}</div>`:'<div class="empty">No milestones yet. Write one below.</div>'}
-      <form class="stack" id="ms-f" autocomplete="off" style="gap:12px">
-        <label class="f">Streak length<select class="inp" id="ms-days">${MILE_DAYS.map(v=>`<option value="${v}" ${v===md.days?'selected':''}>${v} days in a row</option>`).join('')}</select></label>
-        <label class="f">Reward name<input class="inp" id="ms-name" maxlength="${LIM.reward}" placeholder="e.g. Weekend getaway" value="${esc(md.name)}"></label>
-        <label class="f">Description<textarea class="inp" id="ms-desc" maxlength="${LIM.desc}" placeholder="e.g. A whole weekend away, just the two of us. You pick the place.">${esc(md.desc)}</textarea></label>
-        <div class="f"><span>Icon</span><div class="pick" id="ms-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${md.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div></div>
-        <button class="btn hex block" type="submit">Add milestone</button>
-        <span class="small muted">One reward per streak length: a new one replaces the old.</span></form></div></div>
-    <div><h3>Prototype controls</h3><div class="px vpanel">
+        <span class="small muted">${mine?(S.endProp.no?`${P.He} declined ${hm(S.endProp.min)}. The day still ends at ${hm(S.dayEnd)}.`:`Waiting for ${P.him} to accept ${hm(S.endProp.min)}.`):`You both have to agree. It starts the day after ${P.he} accepts.`}</span></label>
+      ${mine?`<button class="btn ghost block" id="vd-withdraw">${S.endProp.no?'OK':'Withdraw the proposal'}</button>`:''}`}</div>`)}
+    ${vsec('rules','rest','Days off',`<div class="px vpanel">
+      <div class="f"><div class="switch"><span>Inn tokens a month</span><span class="rateval" id="vd-iv">${S.inn.per}</span></div><input type="range" id="vd-inn" min="0" max="10" step="1" value="${S.inn.per}" aria-label="Inn tokens per month">
+        <span class="small muted">One token is one day off, no questions asked. ${P.His} streak stays safe.</span></div>
+      <button class="btn ghost block" id="vd-gift">Give an extra token this month</button></div>`)}
+    ${vsec('rules','miles','Streak treats',`
+      ${(S.miles||[]).length?`<div class="vlist">${S.miles.slice().sort((a,b)=>a.days-b.days).map(r=>`<div class="vrow"><img alt="" src="${url(icon(r.icon))}"><div class="t"><b>${r.days} days · ${esc(r.name)}</b><span class="small muted">${esc(r.desc)}</span></div><button class="x" data-mdel="${r.id}" aria-label="Remove the ${r.days}-day milestone">X</button></div>`).join('')}</div>`:`<div class="empty">A free, extra-special treat for a long streak. Set one below.</div>`}
+      <form class="px vpanel" id="ms-f" autocomplete="off">
+        <label class="f">After<select class="inp" id="ms-days">${MILE_DAYS.map(v=>`<option value="${v}" ${v===md.days?'selected':''}>${v} days in a row</option>`).join('')}</select></label>
+        <label class="f">${P.He} gets<input class="inp" id="ms-name" maxlength="${LIM.reward}" placeholder="e.g. Weekend getaway" value="${esc(md.name)}"></label>
+        <label class="f">Details<textarea class="inp" id="ms-desc" maxlength="${LIM.desc}" placeholder="e.g. A whole weekend away. You pick the place.">${esc(md.desc)}</textarea></label>
+        ${more('msicon',`Icon <img alt="" src="${url(icon(md.icon))}">`,`<div class="pick" id="ms-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${md.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div>`)}
+        <button class="btn hex block" type="submit">Set it</button></form>`)}
+    ${vsec('rules','test','Saves and tester tools',`<div class="px vpanel">
+      ${solo()?'':'<button class="btn ghost block" id="pc-tour">Replay the walkthrough</button>'}
+      <button class="btn ghost block" id="pc-bk">Back up or restore</button><button class="btn ghost block" id="pc-title">Back to the title screen</button>
+      ${solo()?`<button class="btn ghost block" id="pc-quiz">Retake the solo questions</button>`:''}<button class="btn ghost block" id="pc-cls">Let ${P.him} pick a new class</button></div>
+      <div class="px vpanel"><h3 style="margin:0">Tester tools</h3>
       <div class="switch"><span>Game clock</span><b>${esc(new Date(clock()).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}))}</b></div>
       ${S.mob.state==='coming'?`<button class="btn ghost block" id="pc-spawn">Jump to ${spawnHm()} (spawn)</button>`:''}
-      <button class="btn ghost block" id="pc-day">Jump to day ${S.day+1}’s spawn</button><button class="btn ghost block" id="pc-hour">Jump ahead 1 hour</button>
-      <p class="small muted">Moves the game clock forward (it can’t go back, except with Reset). When a day ends with the mob alive, it flees and ${P.his} streak resets.</p>
+      <button class="btn ghost block" id="pc-day">Jump to day ${S.day+1}</button><button class="btn ghost block" id="pc-hour">Jump ahead 1 hour</button>
+      <p class="small muted">The clock only goes forward. A mob still alive at day end flees, and the streak resets.</p>
       <label class="f">Time of day in scenes<select class="inp" id="pc-tod">${todOpts.map(([v,l])=>`<option value="${v}" ${S.tod===v?'selected':''}>${l}</option>`).join('')}</select></label>
-      <button class="btn ghost block" id="pc-gold">Give ${P.him} 50 gold and 50 V.coins</button><button class="btn ghost block" id="pc-inf">Give yourself 100 Infamy (tests decorating)</button><button class="btn ghost block" id="pc-lv">Level ${P.him} up (to 10, then +2; tests talents)</button><button class="btn ghost block" id="pc-cls">Let ${P.him} pick a new class</button>${solo()?`<button class="btn ghost block" id="pc-quiz">Retake the solo questions</button>`:''}<button class="btn ghost block" id="pc-title">Back to the title screen (switch saves)</button>
-      <button class="btn ghost block" id="pc-reset" style="${ui.resetArm?'background:var(--bad);color:#fff':''}">${ui.resetArm?`Tap again to erase this ${solo()?'Single player':'Multiplayer'} save`:'Reset this save'}</button></div></div></div></div>`;
+      <button class="btn ghost block" id="pc-gold">Give ${P.him} 50 gold and 50 V.coins</button><button class="btn ghost block" id="pc-inf">Give yourself 100 Infamy</button><button class="btn ghost block" id="pc-lv">Level ${P.him} up</button>
+      <button class="btn ghost block" id="pc-reset" style="${ui.resetArm?'background:var(--bad);color:#fff':''}">${ui.resetArm?`Tap again to erase this ${solo()?'Single player':'Multiplayer'} save`:'Reset this save'}</button></div>`)}</div></div>`;
+  bindSecs(m,'rules',()=>msync()); bindTip(m); if ($('#pc-tour')) $('#pc-tour').onclick=()=>{ S.vset=0; S.vtips={}; ui.vw=null; ui.vsec={}; save(); render(); };
   $('#vr-name').onchange=e=>{ S.villName=e.target.value.trim()||'Lady Malvessa'; save(); renderHud(); rerender(); };
   $('#vr-rate').oninput=e=>{ S.taxRate=(+e.target.value)/100; save(); const g=S.taxRate>0?Math.round(ex/(1-S.taxRate)):ex; $('#vr-rv').textContent=e.target.value+'%'; $('#vr-ex').textContent=taxText(ex,g); };
   $('#vr-show').onchange=e=>{ S.showValue=e.target.checked; save(); };
@@ -3809,6 +4144,7 @@ function renderVRules(m){
   $('#pc-lv').onclick=()=>{ S.level=S.level<TAL_LV?TAL_LV:S.level+2; save(); render(); toast(`Level ${S.level}. ${talEarned(S.level)} talent points earned in all.`); };
   $('#pc-cls').onclick=()=>{ S.cls=null; S.sex=null; ui.newHero=null; save(); ui.role='hero'; render(); };
   if ($('#pc-quiz')) $('#pc-quiz').onclick=()=>{ ui.setup={...S.solo, step:0}; S.solo=null; save(); ui.role='hero'; render(); };
+  $('#pc-bk').onclick=showBackup;
   $('#pc-title').onclick=()=>{ save(); ui.title=true; ui.setup=null; ui.role='hero'; render(); };
   $('#pc-reset').onclick=()=>{ if(!ui.resetArm){ ui.resetArm=true; rerender(); setTimeout(()=>{ ui.resetArm=false; if(ui.role==='vill'&&ui.villTab==='rules') rerender(); },3000); return; } ui.resetArm=false; const mode=S.mode; try{ if(mode) localStorage.removeItem(slotKey(mode)); }catch(e){} S=freshState(); S.mode=mode; if(mode==='duo') S.shop=DUO_SHOP.map(r=>({...r, id:nid()})); tick(); ui.role='hero'; hit=null; render(); toast(mode?`The ${mode==='solo'?'Single player':'Multiplayer'} save was erased. The other one is untouched.`:'Prototype reset.'); };
 }
