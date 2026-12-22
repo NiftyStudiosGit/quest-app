@@ -845,6 +845,82 @@ main .stage .contents,main .stage .btn.ghost{color:#fff}main .stage .btn.ghost{b
 .paper .idea{background:#fff8e2;color:#3a2010;box-shadow:inset 0 0 0 2px #d9b36a;border:0}.paper .idea[aria-pressed="true"]{background:#ffc83d;color:#3a1d08;box-shadow:inset 0 0 0 2px #24110a}.hers .paper .idea{background:#fff;box-shadow:inset 0 0 0 2px #e3a9c4}
 .paper .pactrow{border:0;border-radius:14px;margin:0}.pactrow>span{padding:0}.stage.field .tpop.react{align-items:center}.stage.field .tpop.react p{margin:0}
 
+/* =========================================================
+   One look for one kind of thing (Dec 22, consistency pass). These rules win over everything above. Before styling something new, use these:
+   - Text: --t1 titles (page, pop-up, back row), --t2 headings, row titles and buttons, --t3 switches, signs and small headings, --t4 tags.
+     Body is 17px bold; helper text is 15px semibold in --muted. Titles are always --ink; only links, prices and speakers' names have a colour.
+   - Everything on a page lines up on the page's 16px edge. Outlines are drawn outside that edge.
+   - Buttons: one filled button per card for the main action; the rest are .ghost (light) on pages and in pop-ups alike.
+   - Chosen: small pills fill with --on; picture and text cards turn --sel with an --acc outline. Gold on his side, pink on hers.
+   - Pop-ups are light paper with the same colours as the page behind them.
+   ========================================================= */
+:root{--t1:23px;--t2:18px;--t3:16px;--t4:13px;--acc:#d98a16;--on-ink:#3a1d08}
+.app.hers{--acc:#ee4f8b;--on-ink:#fff}
+main,.paper{color-scheme:light}
+.paper{--ink:#3a2010;--muted:#77573a;--gold:#8a5600;--hex:#b8245c;--ok:#2f7d1e;--bad:#b92a2a;--wood:#fffaf0;--wood2:#fff3d9;--wood-hi:#fff;--ink-dk:#3a2010;--ink-mid:#77573a;color:var(--ink);box-shadow:0 0 0 3px var(--line),inset 0 0 0 4px var(--parch-dk)}
+.hers .paper{--ink:#401232;--muted:#80496a;--wood:#fff;--wood2:#ffeaf2;--ink-dk:#401232;--ink-mid:#80496a;--parch:#fff6fa;--parch-dk:#f3c6d9}
+
+/* text */
+main h1,main h2,main .title-card h1:not(.logo),.backrow,.paper .hd,.detail h3,.qpar h2,.vpar .hrow h2,.mcard .hd{font-size:var(--t1);line-height:1.2;letter-spacing:0;color:var(--ink)}
+main .stage h2,main .stage h1{color:#fff3dc;font-size:var(--t2)}.pg h2{color:var(--ink-dk)!important}
+h3,.btn,.btn.big,.menurow b,.pactrow b,.cls b,.clsbtn b,.did>b,.paper h4,.talkcard b,.taleto b{font-family:var(--f-display);font-weight:400;font-size:var(--t2);line-height:1.25}
+main h3,.paper h3,.paper h4,.cls b,.clsbtn b,.pactrow b,.menurow b{color:var(--ink)}.paper h4{margin:16px 0 8px}
+.seg button,.who2,.speech .who2,details.more summary,details.cat summary,.go,.sizes button b,.dirgrid b,.plate b{font-size:var(--t3)}.speech .who2{color:var(--hex)}
+.small,.menurow span span,.pactrow span span,.cls span,.did>span,.paper .sub,.hint,label.f,.f,.paper label.f,.paper .f,.switch small,.paper .switch small,.vrow .small,.dirgrid span,.lims span,.need,.answer span{font-size:15px;line-height:1.35;font-weight:600}
+.cls span{color:var(--muted)}.cls .t{gap:4px}.paper .sub,.paper .switch small,.paper label.f,.paper .f,.paper .menurow span span,.pactrow span span,.paper .slain,.tale small,.chatlog small{color:var(--muted)}
+.vrow .t b,.chip,.qi .txt,.crate .tagp,.csgrid b,.decgrid b,.decspot b{font-weight:700}.decspot b{font-size:var(--t2)}
+.detail p,.paper p{font-size:17px}.paper p.small,.paper p.slain{font-size:15px}.detail p.hand,.paper .hand{font-size:25px}.paper .riddle{font-size:21px}
+.link,.vtip i,main .stack>.link{font-size:15px;color:var(--gold)}.hers main .link,.hers .paper .link,.vtip i{color:var(--hex)}
+.rtag,.qtag,.ptag,.stamp,.tal b,.gate,.show .st,.inv .tag{font-size:var(--t4)}
+main .below .hint,main .stack>.hint{text-align:left}
+
+/* start screen */
+.title-screen #titlecv{border-radius:16px;box-shadow:0 0 0 3px var(--line)}main .title-card h1.logo{font-size:29px;line-height:1.1;color:var(--gold);margin-top:4px}main .title-card h1.logo span{font-size:.72em;vertical-align:baseline;color:var(--hex);margin:0 .06em}
+.cls .pair{width:86px;justify-content:center;gap:0}.cls .pair img+img{margin-left:-18px}
+
+/* one left and right edge */
+main .px,main .banner,main .crate{margin:0}.menu{gap:14px}.chips{gap:12px}.roomchips{gap:12px;padding:4px 4px 10px}.roomchips .chip{margin:0}.crates{gap:16px}
+.menurow{border-radius:16px;padding:12px 14px}.vsec{gap:16px}.backrow{padding-block:2px}
+
+/* buttons */
+.hers .btn:not(.ghost):not([disabled]){background:#ee4f8b;color:#fff;box-shadow:0 0 0 3px var(--line),inset 0 -5px 0 #ab2860,inset 0 3px 0 rgba(255,255,255,.4)}
+.paper .btn.ghost{background:var(--wood);color:var(--ink);box-shadow:0 0 0 2.5px var(--edge),inset 0 -4px 0 rgba(0,0,0,.08)}.paper .btn.ghost:active{box-shadow:0 0 0 2.5px var(--edge)}
+.paper .btn[disabled]{background:#e2d3ba;color:#75614a;opacity:1;box-shadow:0 0 0 2.5px var(--edge)}.hers .paper .btn[disabled]{background:#ecd3df;color:#7d5a6e}
+.paper .menu .btn{font-family:var(--f-display);font-size:var(--t2)}.paper .btn.block+.btn.block{margin-top:13px}.paper .menu .btn.block+.btn.block{margin-top:0}
+.btnrow,.row2{gap:14px}
+
+/* pop-ups: rows, fields and gaps like on a page */
+.paper .hd{letter-spacing:0}.paper .hd:not(:has(+.sub)):not(:has(+.hd)){margin-bottom:12px}
+.paper .menu{gap:12px}.paper .menurow{background:var(--wood);border-radius:14px;box-shadow:0 0 0 2.5px var(--edge);padding:10px 12px}
+.paper .vrow{background:rgba(90,50,20,.07);color:var(--ink)}.hers .paper .vrow{background:rgba(120,30,80,.07)}
+.paper .inp{background:#fff;color:var(--ink);border-color:transparent;border-width:1px;box-shadow:0 0 0 2.5px var(--edge)}.paper .inp::placeholder{color:#8d7560;opacity:1}.hers .paper .inp::placeholder{color:#94708a}
+.pactrow{padding:10px 2px}.lims{padding-left:46px}.lims{padding-right:0;gap:7px}.lims button{background:var(--wood);color:var(--ink);box-shadow:0 0 0 2px var(--edge);font-size:15px;padding:6px 9px}.qday .link.rough{margin:0;padding:8px 0}
+button.menurow:not([disabled]):not([data-rr]):not(:has(>i))::after{content:"\203A";font-size:26px;line-height:1;color:var(--acc);flex:none}.menurow>i:not(.ptag){color:var(--acc)}
+
+/* chosen */
+.idea,.paper .idea,main .idea{background:var(--wood);color:var(--ink);border:0;box-shadow:0 0 0 2px var(--edge);padding:9px 12px;border-radius:12px;font-weight:700}main .idea.dice{color:var(--hex);box-shadow:0 0 0 2px var(--hex)}.ideas{gap:10px}
+.app .idea[aria-pressed="true"],.app .lims button[aria-pressed="true"],.app .roomchips .chip[aria-pressed="true"],.app .seg button[aria-selected="true"]{background:var(--on);color:var(--on-ink);box-shadow:0 0 0 2px var(--line)}.app.hers{--on:#ee4f8b}.app.hers .tabs{--on:#ff9cc3}.app .seg button[aria-selected="true"]{box-shadow:none}
+main .chip[aria-pressed="true"]{box-shadow:0 0 0 3px var(--acc)}
+main .cal button[aria-pressed="true"],main .pick button[aria-pressed="true"],main .dexg button[aria-pressed="true"],main .sizes button[aria-pressed="true"],main .csgrid button[aria-pressed="true"],main .decgrid button[aria-pressed="true"]{border-color:transparent;box-shadow:0 0 0 3px var(--acc)}
+main .tal[aria-pressed="true"] i{box-shadow:0 0 0 4px var(--acc)}main .vdots i.on,main .dots i.on{background:var(--acc)}.dots i,.vdots i{border-radius:5px}
+
+/* ticks and sliders: the same box as the quest log */
+.switch input[type=checkbox],.switch input[type=radio],.pactrow input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border-radius:8px;background:#fff center/20px no-repeat;box-shadow:inset 0 0 0 3px var(--ink);cursor:pointer}.switch input[type=radio]{border-radius:50%}
+.switch input[type=checkbox]:checked,.pactrow input[type=checkbox]:checked{background-color:var(--on);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4.5 8-10' fill='none' stroke='%233a2010' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.hers .switch input[type=checkbox]:checked,.hers .pactrow input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4.5 8-10' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.switch input[type=radio]:checked{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 7px #fff;background-color:var(--acc)}
+input[type=range]{accent-color:var(--acc)}.vpick i,.starts button[data-st] i{border-radius:7px}main .vpick i{border-color:var(--ink)}main .vpick[aria-pressed="true"] i{border-color:var(--acc);background:var(--acc)}
+
+/* signs and buttons on a picture: the frame's wood, not grey glass */
+.plate,.gnav,.csnav{background:var(--wood);box-shadow:0 0 0 3px var(--line)}.stage .plate b,.stage .plate.hex b{color:var(--gold)}.plate span{font-size:15px;color:#fff3dc}.slot{background:rgba(74,40,20,.88)}
+input[type=range]{appearance:none;-webkit-appearance:none;background:none;height:30px;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--edge)}input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--edge)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:var(--on);box-shadow:inset 0 0 0 3px var(--line)}input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--on);box-shadow:inset 0 0 0 3px var(--line)}
+.paper .btnrow{margin-top:16px}.talkcard .btnrow{margin-top:8px}.paper .sub.top{margin:0 0 2px}.talkcard{background:var(--wood);box-shadow:0 0 0 2.5px var(--edge)}.below .empty:not(.px){padding:0;text-align:left;font-size:15px;font-weight:600}.clsnote{color:var(--muted);font-weight:600;opacity:1}
+.rdot{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 7px 0 3px;vertical-align:-1px;box-shadow:0 0 0 2px var(--line)}details.cat summary{color:var(--ink)}
+/* "Bigger text" in Settings must win over the sizes above */
+.bigtext .detail p:not(.hand),.bigtext .paper p:not(.hand):not(.small):not(.slain):not(.riddle){font-size:21px}.bigtext :is(.small,.hint,label.f,.f,.need,.empty,.clsnote,.menurow span span,.pactrow span span,.cls span,.did>span,.paper .sub,.switch small,.dirgrid span,.lims span),.bigtext .paper p:is(.small,.slain){font-size:18px}
+
 </style>
 
 <div class="app" id="app">
@@ -1795,11 +1871,11 @@ function drawRoom(x, rk, now, lay, o={}){
 const TIERS={far:{sp:.35}, back:{g:300, sp:.7}, mid:{g:540, sp:.86}, fore:{g:682, sp:1.12}};
 const GH=680;   // the bottom of the grounds: the most she can scroll is GH minus the screen's height
 const BLD=[
-  {k:'rookery', n:'Rookery', s:'ROOKERY', t:'back', x:64, h:196, w:70, d:'Your raven’s scouting reports'},
-  {k:'keep', n:'Castle keep', s:'KEEP', t:'back', x:240, h:245, w:230, d:'Throne room, bedroom and dungeon to decorate'},
-  {k:'pens', n:'Monster pens', s:'PENS', t:'mid', x:392, h:80, w:116, d:'Your Bestiary: favorites, bans, names'},
-  {k:'theater', n:'Theater', s:'THEATER', t:'mid', x:92, h:165, w:120, d:'Picture stories to send'},
-  {k:'treasury', n:'Treasury', s:'TREASURY', t:'back', x:414, h:136, w:84, d:'Your Infamy hoard'}];
+  {k:'rookery', n:'Rookery', s:'Rookery', t:'back', x:64, h:196, w:70, d:'Your raven’s scouting reports'},
+  {k:'keep', n:'Castle keep', s:'Keep', t:'back', x:240, h:245, w:230, d:'Throne room, bedroom and dungeon to decorate'},
+  {k:'pens', n:'Monster pens', s:'Pens', t:'mid', x:392, h:80, w:116, d:'Your Bestiary: favorites, bans, names'},
+  {k:'theater', n:'Theater', s:'Theater', t:'mid', x:92, h:165, w:120, d:'Picture stories to send'},
+  {k:'treasury', n:'Treasury', s:'Treasury', t:'back', x:414, h:136, w:84, d:'Your Infamy hoard'}];
 const LAMP_X=[34,150,330,446];
 // the grounds' decor spots, by tier: [tier, box in that tier's coordinates] (for thumbnails)
 const GSPOT={plaza:['mid',[180,500,120,100]], banner:['back',[160,190,160,120]], lamps:['mid',[105,498,90,80]]};
@@ -2010,7 +2086,7 @@ function npcChest(){
   if (S.day<3||S.chests.length||S.day-(S.npcChest||0)<5||Math.random()>=.25) return; S.npcChest=S.day;
   const have=new Set(S.tasks.map(t=>t.name)), goals=(S.solo||{}).goals||Object.keys(GOALS), l=POOL_ALL.filter(e=>e.size===1&&goals.includes(e.g)&&!have.has(e.name)), e=l[Math.floor(Math.random()*l.length)], mimic=!!e&&Math.random()<.35;
   S.chests.push({id:nid(), name:'', desc:'', icon:'star', gold:15+Math.floor(Math.random()*16), mimic, quest:mimic?e.name:'', taunt:mimic?e.taunt:'', npc:1});
-  tellHero({ic:'chest', h:'A CHEST!', t:'I left something in your Bag. Go on. Open it. What’s the worst that could happen?'});
+  tellHero({ic:'chest', h:'A chest!', t:'I left something in your Bag. Go on. Open it. What’s the worst that could happen?'});
 }
 // a new schedule; today gets its copy right away if today is one of its days
 function newRecur(q,days,from){ const r={rid:nid(), name:q.name, dmg:q.dmg, taunt:q.taunt||'', days:[...days].sort(), ...(from&&from>S.date?{from}:{}), ...(q.npc?{npc:q.npc}:{}), ...(q.proof?{proof:true}:{})}; S.recur.push(r); addRecur(S.date,r); return r; }
@@ -2168,7 +2244,7 @@ function render(){ regCustom(); if(iAm()&&!ui.title) ui.role=iAm(); demoBar(); $
 function renderHud(){
   const h=$('#hud'), coin=url(COIN());
   const roleSw=iAm()?`<div class="role solo">${syncErr?'Offline':link.both?'Linked':'Waiting'}</div>`:`<div class="role" role="group" aria-label="View as"><button id="r-hero" aria-pressed="${ui.role==='hero'}">Hero</button><button id="r-vill" class="v" aria-pressed="${ui.role==='vill'}">Villainess</button></div>`;
-  if (!setupDone() && ui.role==='hero'){ h.innerHTML=`<div class="hud-row"><div class="who"><div class="nm">New game</div></div>${S.mode?roleSw:''}</div>`; if(!S.mode) return; bindRole(); return; }
+  if (!setupDone() && ui.role==='hero'){ h.innerHTML=`<div class="hud-row"><div class="who"><div class="nm">${ui.title&&(localStorage.getItem(slotKey('solo'))||localStorage.getItem(slotKey('duo')))?'Your games':'New game'}</div></div>${S.mode?roleSw:''}</div>`; if(!S.mode) return; bindRole(); return; }
   if (ui.role==='hero'){
     const need=expNeed(S.level), pct=Math.min(100,S.exp/need*100);
     // one row (owner, Dec 22). Two phones have no switch, so the Inn moves up here; until then its button sits on the field
@@ -2180,7 +2256,7 @@ function renderHud(){
   }
   bindRole();
 }
-const innBtn=c=>`<button class="${c}${innAlert()?' alert':''}" id="inn-open" aria-label="The Inn${innAlert()?', something needs you':''}"><img alt="" src="${url(innIcon())}"><span>INN</span></button>`;
+const innBtn=c=>`<button class="${c}${innAlert()?' alert':''}" id="inn-open" aria-label="The Inn${innAlert()?', something needs you':''}"><img alt="" src="${url(innIcon())}"><span>Inn</span></button>`;
 const openInn=()=>{ ui.heroTab='inn'; ui.arrive=true; render(); $('#main').scrollTop=0; };
 function bindRole(){ if(iAm()) return; $('#r-hero').onclick=()=>{ ui.pq=null; ui.role='hero'; render(); }; $('#r-vill').onclick=()=>{ ui.pq=null; ui.role='vill'; render(); }; }
 function renderTabs(){
@@ -2239,7 +2315,7 @@ function renderClassPick(m){
     const looks=nh.sex?(HERO_LOOKS[nh.cls]||{})[nh.sex]||[['',CLASSES[nh.cls].name]]:[];
     m.innerHTML=`<div class="stack">
       <div class="title-card"><img alt="" src="${url(icon(nh.cls),64)}" style="width:64px;height:64px"><h1>${CLASSES[nh.cls].name}</h1><p class="muted">${nh.sex?'Now pick your look.':'Is your hero a he or a she?'}</p></div>
-      <div class="row2">${[['m','He'],['f','She']].map(([s,l])=>`<button class="btn ${nh.sex===s?'hex':'ghost'} sexbtn" data-s="${s}" aria-pressed="${nh.sex===s}">${l}</button>`).join('')}</div>
+      <div class="seg">${[['m','He'],['f','She']].map(([s,l])=>`<button class="sexbtn" data-s="${s}" aria-selected="${nh.sex===s}" aria-pressed="${nh.sex===s}">${l}</button>`).join('')}</div>
       ${nh.sex?`<div class="looks n${looks.length}">${looks.map(([lk,ln])=>`<button class="cls px pick" data-l="${lk}"><img alt="" src="${url(heroThumb(nh.cls,nh.sex,lk),150)}"><b>${ln}</b></button>`).join('')}</div>${looks.length<2?'<p class="small muted" style="text-align:center">More looks for this class are on the way.</p>':''}`:''}
       ${back}</div>`;
     m.querySelectorAll('.sexbtn').forEach(b=>b.onclick=()=>{ if(nh.sex!==b.dataset.s){ nh.sex=b.dataset.s; nh.name=''; } render(); });
@@ -2338,11 +2414,11 @@ function showBackup(){
 function renderTitle(m){
   m.innerHTML=`<div class="stack title-screen">
     <div class="title-card"><canvas id="titlecv" width="480" height="270" aria-label="A hero faces the Villainess"></canvas>
-      <h1 class="logo">HERO <span>vs</span> VILLAINESS</h1><p class="muted">Real-life quests. Cartoon monsters. A villainess who sets the rules.</p></div>
+      <h1 class="logo">Hero <span>vs</span> Villainess</h1><p class="muted">Real-life quests. Cartoon monsters. A villainess who sets the rules.</p></div>
     <button class="cls px row" id="tm-solo"><span class="pair"><img alt="" src="${url(heroThumb('warrior','m'),72)}"></span><span class="t"><b>Single player</b><span>${slotInfo('solo')||`${esc(S.villName)}, an NPC Villainess, sends your mobs and builds your quests from a few questions.`}</span></span></button>
     <button class="cls px row" id="tm-duo"><span class="pair"><img alt="" src="${url(heroThumb('archer','f'),72)}"><img alt="" src="${url(villSprite(false,true),72)}"></span><span class="t"><b>Multiplayer</b><span>${slotInfo('duo')||(linkUI()?'Pair up with a real Villainess, on one phone or two.':'Pair up with a real Villainess. For now you both play on this phone.')}</span></span></button>
     <button class="btn ghost block" id="tm-look">Look around first</button><button class="btn ghost block" id="tm-bk">Back up or restore</button>${linkUI()?`<button class="btn ghost block" id="tm-link">${link?'Two phones':'Play on two phones'}</button>`:''}
-    <p class="small muted" style="text-align:center">Single player and Multiplayer are separate saves. Accounts and pairing two phones come later; for now your saves live on this phone.</p></div>`;
+    <p class="small muted" style="text-align:center">Single player and Multiplayer are separate saves, and both live on this phone.${linkUI()?'':' Playing on two phones comes later.'}</p></div>`;
   const pick=mode=>{
     if (S.mode!==mode){ pauseSolo(); save(); const saved=current(mode);   // leave the other save as it is
       // a save without a mode yet (older versions, or a brand-new game) becomes this mode's; otherwise this mode starts fresh
@@ -3198,9 +3274,9 @@ function renderInn(m){
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="shopcv" width="480" height="300" aria-label="Your hero inside the inn, with the innkeeper behind the counter"></canvas>
       <div class="shopsign"><span>The Inn</span></div>
-      <button class="go back" id="go-field" aria-label="Back to the field"><i></i>FIELD</button></div>
+      <button class="go back" id="go-field" aria-label="Back to the field"><i></i>Field</button></div>
     <div class="below wrap"><div class="stack">
-      <div class="px speech"><img alt="" src="${url(innFace())}"><div style="min-width:0"><div class="who2" style="color:var(--gold)">The Innkeeper</div><p id="shopline">${arriving?'Welcome, traveler! I am definitely just an innkeeper.':il[Math.floor(Math.random()*il.length)]}</p></div></div>
+      <div class="px speech"><img alt="" src="${url(innFace())}"><div style="min-width:0"><div class="who2">The Innkeeper</div><p id="shopline">${arriving?'Welcome, traveler! I am definitely just an innkeeper.':il[Math.floor(Math.random()*il.length)]}</p></div></div>
       <div><h3>A room for the day</h3><div class="px vpanel innp"><div class="switch"><span>Inn tokens left this month</span><b>${left}</b></div>${keys}${rest}<button class="btn ghost block" data-n="break">Ill, or a rough day?</button></div></div>
       ${wp&&wp.boss?`<div class="wanted"><b>WANTED</b><img alt="" src="${url(wp.mob?mobShade(wp.mob):mobShade({b:2,v:0}))}"><span>${esc(wp.name||(wp.mob?mobName(wp.mob):'A great big somebody'))}</span><small>Expected tomorrow. Bring a friend. Or a mop.</small></div>`:''}
       ${S.lost?`<div><h3>Save your streak</h3><div class="px vpanel innp"><div class="switch"><span>Fell yesterday</span><b>${S.lost.streak} days</b></div><p>You can still save it until today ends.${V?(V.no?' She refused your revive. Rude.':' Revive requested. Waiting for her answer.'):''}</p>
@@ -3296,11 +3372,11 @@ const dayLeftText=()=>dur(dayEndAt(S.date)-clock())+' left';
 // little ink tags on a quest: her spells and proof checks (never whether it repeats)
 function qTags(t){ const a=[];
   if (S.showDmg && !t.amb && t.dmg) a.push(`<i class="qtag dmg">${t.dmg} DMG</i>`);   // only if she switched it on (off by default)
-  if (t.amb) a.push(`<i class="qtag amb">${t.mim?'MIMIC':'AMBUSH'}</i>`);
-  if (t.riddle&&!t.riddle.open) a.push('<i class="qtag pf">RIDDLE</i>');
-  if (t.burnt) a.push('<i class="qtag bad">BURNED UP</i>');
-  else if (t.haste && !t.done) a.push(`<i class="qtag haste">HASTE <span data-h="${t.id}">${dur(t.haste-clock())}</span></i>`);
-  if (t.proof && !t.hit && !t.burnt) a.push(t.pf==='wait'?'<i class="qtag pf">AWAITING HER SEAL</i>':t.pf==='no'?'<i class="qtag bad">PROOF REFUSED. TRY AGAIN</i>':t.pf==='ok'?'<i class="qtag pf">SEALED</i>':'<i class="qtag pf">PHOTO PROOF</i>');
+  if (t.amb) a.push(`<i class="qtag amb">${t.mim?'Mimic':'Ambush'}</i>`);
+  if (t.riddle&&!t.riddle.open) a.push('<i class="qtag pf">Riddle</i>');
+  if (t.burnt) a.push('<i class="qtag bad">Burned up</i>');
+  else if (t.haste && !t.done) a.push(`<i class="qtag haste">Haste <span data-h="${t.id}">${dur(t.haste-clock())}</span></i>`);
+  if (t.proof && !t.hit && !t.burnt) a.push(t.pf==='wait'?'<i class="qtag pf">Awaiting her seal</i>':t.pf==='no'?'<i class="qtag bad">Proof refused. Try again</i>':t.pf==='ok'?'<i class="qtag pf">Sealed</i>':'<i class="qtag pf">Photo proof</i>');
   return a.length?`<em class="tags">${a.join('')}</em>`:''; }
 // shrink a photo to 640 px so it fits in the phone's storage
 function shrinkPhoto(file, cb){
@@ -3456,14 +3532,14 @@ function renderHero(m){
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="herocv" width="480" height="300" aria-label="${esc(S.heroName)}, level ${S.level} ${C.name}"></canvas>
       <div class="doll-l">${DOLL_L.map(slotBtn).join('')}</div><div class="doll-r">${DOLL_R.map(slotBtn).join('')}</div>
-      <div class="shopsign namesign"><span>${esc(S.heroName.toUpperCase())} · LV ${S.level} ${C.name.toUpperCase()}</span></div></div>
+      <div class="shopsign namesign"><span>${esc(S.heroName)} · Lv ${S.level} ${C.name}</span></div></div>
     <div class="below wrap"><div class="stack">${meNav()}
       ${sel?`<div class="px selbar gear"><img alt="" src="${url(gearIcon(sel))}"><div class="t"><b style="color:${rarOf(sel).c}">${esc(gName(sel))}</b>${rtag(sel)} <span class="small muted">${slotName(GEAR[sel].slot)}</span><br><span class="small boon">${curseSlot(GEAR[sel].slot)&&on(sel)?`Cursed. ${curseWhat(S.curse)}`:boonText(GEAR[sel].boon).split(' · ').join('<br>')}</span><br><span class="small muted">${esc(gDesc(sel))}</span>${swap?`<div class="gdiff"><small>Instead of your ${esc(gName(swap))}</small>${diffHTML(sel)}</div>`:''}</div><button class="btn${on(sel)?' ghost':''}" id="eq">${on(sel)?curseSlot(GEAR[sel].slot)?'Break the curse':'Unequip':'Equip'}</button></div>`
         :`<p class="hint">${S.gear.length?'Tap a slot or a piece of gear. A gold dot means you own something finer for that slot.':has('forge')?'No gear yet. Visit the forge through the shop.':'No gear yet. A blacksmith will turn up once you have some gold.'}</p>`}
       <div><div class="hrow"><h3>Equipment${fs?' · '+slotName(fs):''}</h3>${fs?'<button class="link" id="all">Show all</button>':GEAR_SLOTS.some(([s])=>canFiner(s))?'<button class="link" id="finest">Wear my finest</button>':''}</div>
         ${rack.length?`<div class="inv">${rack.map(k=>`<button data-g="${k}" style="--rc:${rarOf(k).c}" aria-pressed="${k===sel}" aria-label="${esc(gName(k))}, ${rarOf(k).n}${on(k)?' (equipped)':''}"><img alt="" src="${url(gearIcon(k))}">${on(k)?'<span class="tag">E</span>':''}</button>`).join('')}</div>`
         :`<div class="px empty">${fs?`Nothing for your ${slotName(fs).toLowerCase()} slot yet. The forge has some.`:'Your gear rack is empty.'}</div>`}</div>
-      <div class="row2"><button class="btn" id="hr-ch">Chronicle</button><button class="btn ghost" id="hr-st">Settings</button></div>${taleBtn()}
+      <div class="row2"><button class="btn ghost" id="hr-ch">Chronicle</button><button class="btn ghost" id="hr-st">Settings</button></div>${taleBtn()}
       <div><h3>Boons</h3><div class="vlist">${BOONS.some(([k])=>b[k])?'':'<div class="px empty">None yet. Gear and talents add small ones.</div>'}${BOONS.filter(([k])=>b[k]).map(([k,t,ic])=>{ const from=Object.values(S.equip).filter(g=>GEAR[g]&&GEAR[g].boon[k]&&!(S.curse&&S.curse.k===g)).map(g=>`${esc(gName(g))} +${GEAR[g].boon[k]}`)
           .concat(Object.keys(S.tal).filter(x=>TAL[x]?.boon[k]&&S.tal[x]).map(x=>`${esc(TAL[x].n)} +${TAL[x].boon[k]*S.tal[x]}`));
         return `<div class="vrow px${b[k]?'':' off'}"><img alt="" src="${url(icon(ic))}"><div class="t"><b>+${b[k]} ${t}</b><span class="small muted">${from.length?from.join(', '):'No gear or talent gives this yet'}</span></div></div>`; }).join('')}</div>
@@ -3535,9 +3611,9 @@ function renderTalents(m){
   const lines=b=>boonText(b).split(' · ').join('<br>');
   const now=r?`<span class="small boon">Now: ${lines(talBoon(t.k,r))}</span>`:'';
   const next=maxed?'':`<span class="small muted">${r?'Next':'Rank 1'}: ${lines(talBoon(t.k,r+1))}</span>`;
-  const st=maxed?'MASTERED':S.level<TAL_LV?`TALENTS UNLOCK AT LEVEL ${TAL_LV}`:!open?`LOCKED · SPEND ${TALENTS[t.tier].need} POINTS TO OPEN`:pts?'':`NO POINTS LEFT · NEXT AT LEVEL ${S.level+2-(S.level-TAL_LV)%2}`;
+  const st=maxed?'Mastered':S.level<TAL_LV?`Talents unlock at level ${TAL_LV}`:!open?`Locked · spend ${TALENTS[t.tier].need} points to open`:pts?'':`No points left · next at level ${S.level+2-(S.level-TAL_LV)%2}`;
   m.classList.add('split');
-  m.innerHTML=showcase(url(icon(t.ic)), t.n, t.d, `<span class="st">RANK ${r}/${t.max}</span>${now}${next}${st?`<span class="st">${st}</span>`:''}${!maxed&&open&&pts?'<button class="btn" id="learn">Learn</button>':''}`, !r)+`<div class="below wrap"><div class="stack">${meNav()}
+  m.innerHTML=showcase(url(icon(t.ic)), t.n, t.d, `<span class="st">Rank ${r}/${t.max}</span>${now}${next}${st?`<span class="st">${st}</span>`:''}${!maxed&&open&&pts?'<button class="btn" id="learn">Learn</button>':''}`, !r)+`<div class="below wrap"><div class="stack">${meNav()}
     <div class="hrow"><p class="hint" style="margin:0">One tree for every class. Talent points: <b style="color:var(--gold)">${pts}</b></p></div>
     <div class="px tree">${TALENTS.map((tier,i)=>{ const lock=spent<tier.need;
       return `${i?`<div class="gate${lock?'':' open'}">${lock?`${spent}/${tier.need} spent`:''}</div>`:''}<div class="tier">${tier.row.map(x=>{ const n=talRank(x.k);
@@ -3566,14 +3642,14 @@ function renderShop(m){
   if (!atlasReady){ m.innerHTML='<p class="hint">Loading…</p>'; readyCbs.push(()=>{ if(ui.role==='hero'&&ui.heroTab==='shop') renderMain(); }); return; }
   const forge=ui.shopRoom==='forge', lines=forge?ownLines('forge',FORGE_LINES):ownLines('shop',SHOP_LINES), arriving=ui.arrive, coin=url(COIN()); ui.arrive=false;
   const stock = forge
-    ? madeForge().concat(S.stock.keys).filter(k=>GEAR[k]).sort((a,b)=>S.gear.includes(a)-S.gear.includes(b)||byRarity(a,b)).map(k=>{ const own=S.gear.includes(k), price=forgeOf(k).price; return `<button class="crate gearc ${own?'own':S.gold<price?'poor':''}" style="--rc:${rarOf(k).c}" data-g="${k}"><span class="slotn">${slotName(GEAR[k].slot)}</span><img alt="" src="${url(gearIcon(k))}" style="width:64px;height:64px"><span class="tagp">${esc(gName(k))}</span><span class="boon small">${boonShort(GEAR[k].boon)}</span><span class="price">${own?'OWNED':`<img alt="" src="${coin}">${price}`}</span></button>`; }).join('')
+    ? madeForge().concat(S.stock.keys).filter(k=>GEAR[k]).sort((a,b)=>S.gear.includes(a)-S.gear.includes(b)||byRarity(a,b)).map(k=>{ const own=S.gear.includes(k), price=forgeOf(k).price; return `<button class="crate gearc ${own?'own':S.gold<price?'poor':''}" style="--rc:${rarOf(k).c}" data-g="${k}"><span class="slotn">${slotName(GEAR[k].slot)}</span><img alt="" src="${url(gearIcon(k))}" style="width:64px;height:64px"><span class="tagp">${esc(gName(k))}</span><span class="boon small">${boonShort(GEAR[k].boon)}</span><span class="price">${own?'Owned':`<img alt="" src="${coin}">${price}`}</span></button>`; }).join('')
     : S.shop.map(it=>`<button class="crate ${S.vcoins<it.price?'poor':''}" data-id="${it.id}"><img alt="" src="${url(icon(it.icon))}" style="width:64px;height:64px"><span class="tagp">${esc(it.name)}</span><span class="price" style="color:var(--hex)"><img alt="" src="${url(VCOIN())}">${it.price}</span></button>`).join('');
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="shopcv" width="480" height="300" aria-label="${forge?'Your hero in the forge, with the blacksmith behind the workbench':'Your hero inside the shop, with the shopkeeper behind the counter'}"></canvas>
       <div class="shopsign"><span>${forge?'The Forge':'Ye Olde Shoppe'}</span></div>
-      ${forge||has('forge')?`<button class="go${forge?' back':''}" id="go-room" aria-label="${forge?'Back to the shop':'Go to the forge'}"><i></i>${forge?'SHOP':'FORGE'}</button>`:''}</div>
+      ${forge||has('forge')?`<button class="go${forge?' back':''}" id="go-room" aria-label="${forge?'Back to the shop':'Go to the forge'}"><i></i>${forge?'Shop':'Forge'}</button>`:''}</div>
     <div class="below wrap"><div class="stack">
-      <div class="px speech"><img alt="" src="${url(forge?smithFace():villSprite(true))}"><div style="min-width:0"><div class="who2" style="color:var(--gold)">${forge?'The Blacksmith':'The Shopkeeper'}</div><p id="shopline">${arriving?ARRIVE_LINES[ui.shopRoom]:lines[Math.floor(Math.random()*lines.length)]}</p></div></div>
+      <div class="px speech"><img alt="" src="${url(forge?smithFace():villSprite(true))}"><div style="min-width:0"><div class="who2">${forge?'The Blacksmith':'The Shopkeeper'}</div><p id="shopline">${arriving?ARRIVE_LINES[ui.shopRoom]:lines[Math.floor(Math.random()*lines.length)]}</p></div></div>
       <p class="hint">${forge?`This week’s stock. New gear arrives in ${stockDays()} day${stockDays()===1?'':'s'}. You have <b style="color:var(--gold)">${S.gold} gold</b>.`:`You have <b style="color:var(--hex)">${S.vcoins} V.coins</b>. Tap a crate to look closer.`}</p>
       ${stock?`<div class="crates">${stock}</div>`:`<div class="px empty">${forge?'The racks are bare this week.':'The shelves are empty. Ask your Villainess to stock them.'}</div>`}</div></div>`;
   const cv=$('#shopcv'); shopCtx=hiCanvas(cv); shopCtx.imageSmoothingEnabled=true; shopT0=performance.now();
@@ -3654,10 +3730,10 @@ function renderBag(m){
   m.innerHTML=(box
       ? showcase(url(boxPic('shut'),88), 'A sealed chest', `${esc(S.villName)} left it for you. No peeking.`, '<button class="btn" id="bag-open">Open it</button>')
       : sel
-      ? showcase(url(icon(sel.icon)), sel.name, sel.desc||'Bought on day '+sel.day, sel.held?`<span class="st">CONFISCATED</span><span class="small">${esc(sel.held==='1'?'She’ll give it back. Eventually.':sel.held)}</span>`:sel.used?'<span class="st">USED · WAITING FOR HER TO DELIVER</span>':'<button class="btn" id="bag-use">Use</button>')
+      ? showcase(url(icon(sel.icon)), sel.name, sel.desc||'Bought on day '+sel.day, sel.held?`<span class="st">Confiscated</span><span class="small">${esc(sel.held==='1'?'She’ll give it back. Eventually.':sel.held)}</span>`:sel.used?'<span class="st">Used · waiting for her to deliver</span>':'<button class="btn" id="bag-use">Use</button>')
       : showcase(url(icon('bag')), 'Your bag is empty', 'Defeat the daily mob, earn V.coins, then visit the shop.'))
     +`<div class="below wrap"><div class="stack">${meNav()}<p class="hint">${solo()?'Use a reward when you treat yourself to it.':`Use a reward to tell ${esc(S.villName)} you’re cashing it in.`}</p>
-      <div><h3>Items</h3>${items.length||boxes.length?`<div class="inv">${boxes.map(c=>`<button data-id="${c.id}" aria-pressed="${c===box}" aria-label="A sealed chest"><img alt="" src="${url(boxPic('shut'),50)}"></button>`).join('')}${items.map(b=>`<button data-id="${b.id}" aria-pressed="${!box&&b===sel}" aria-label="${esc(b.name)}"><img alt="" src="${url(icon(b.icon))}">${b.held?'<span class="tag">HELD</span>':b.used?'<span class="tag">USED</span>':''}</button>`).join('')}</div>`:'<div class="px empty">Nothing here yet.</div>'}</div>
+      <div><h3>Items</h3>${items.length||boxes.length?`<div class="inv">${boxes.map(c=>`<button data-id="${c.id}" aria-pressed="${c===box}" aria-label="A sealed chest"><img alt="" src="${url(boxPic('shut'),50)}"></button>`).join('')}${items.map(b=>`<button data-id="${b.id}" aria-pressed="${!box&&b===sel}" aria-label="${esc(b.name)}"><img alt="" src="${url(icon(b.icon))}">${b.held?'<span class="tag">Held</span>':b.used?'<span class="tag">Used</span>':''}</button>`).join('')}</div>`:'<div class="px empty">Nothing here yet.</div>'}</div>
       ${lts.length?`<div><h3>Letters</h3><div class="menu">${lts.map(l=>`<button class="menurow px" data-lt="${l.id}" ${l.ready||l.open?'':'disabled'}><img alt="" src="${url(icon('scroll'))}"><span><b>${l.open?`The ${l.days}-day letter`:l.ready?'The seal is broken!':'A sealed letter'}</b><span>${l.open?'Read it again':l.ready?'Tap to open it':`Opens at a ${l.days}-day streak. You’re at ${S.streak}.`}</span></span></button>`).join('')}</div></div>`:''}</div></div>`;
   m.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>openLetter(S.letters.find(l=>l.id===b.dataset.lt)));
   m.querySelectorAll('.inv button').forEach(b=>b.onclick=()=>{ ui.bagSel=b.dataset.id; renderMain(); });
@@ -3787,7 +3863,7 @@ function renderVMobs(m){
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="fieldcv" width="480" height="300" aria-label="${P.His} field with today’s mob"></canvas>
       <div class="plate hex"><b>${esc(dailyName(mb))}</b>${plate}</div>
-      <button class="go" id="go-lib" aria-label="Open your Bestiary"><i></i>BESTIARY</button></div>
+      <button class="go" id="go-lib" aria-label="Open your Bestiary"><i></i>Bestiary</button></div>
     <div class="below wrap"><div class="stack">${tip('mobs')}
     ${vhome('mobs',`
       <button type="button" class="btn hex block big" data-open="add">+ Give ${P.him} a quest</button>
@@ -3945,13 +4021,13 @@ function renderBestiary(m){
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="libcv" width="480" height="300" aria-label="${esc(shown)}"></canvas>
       <div class="plate hex"><b>${esc(shown)}</b><span>${e.fav?'★ Favorite':e.ban?'Banned':'In your pool'}</span></div>
-      <button class="go back" id="go-field" aria-label="Back to the field"><i></i>FIELD</button></div>
+      <button class="go back" id="go-field" aria-label="Back to the field"><i></i>Field</button></div>
     <div class="below wrap"><div class="stack">
     ${tip('best')}
     <div class="px vpanel">
       <button class="btn hex block" id="lb-send" ${sent?'disabled':''}>${sent?'Already coming':'Send it'} ${esc(when)}${ui.libHorde&&!sent?' as a horde':''}</button>
       <div class="row2"><button class="btn ${e.fav?'hex':'ghost'}" id="lb-fav" aria-pressed="${!!e.fav}">${e.fav?'★':'☆'} Favorite</button><button class="btn ${e.ban?'hex':'ghost'}" id="lb-ban" aria-pressed="${!!e.ban}">${e.ban?'Banned':'Ban'}</button></div>
-      <div class="f"><span>Preview</span><div class="row2"><button class="btn ${ui.libHorde?'ghost':'hex'}" id="lb-one" aria-pressed="${!ui.libHorde}">Alone</button><button class="btn ${ui.libHorde?'hex':'ghost'}" id="lb-pack" aria-pressed="${!!ui.libHorde}">As a horde</button></div></div>
+      <div class="f"><span>Preview</span><div class="seg"><button type="button" id="lb-one" aria-selected="${!ui.libHorde}" aria-pressed="${!ui.libHorde}">Alone</button><button type="button" id="lb-pack" aria-selected="${!!ui.libHorde}" aria-pressed="${!!ui.libHorde}">As a horde</button></div></div>
       ${more('lbname','Name and lore',`<label class="f">Name<input class="inp" id="lb-name" maxlength="${LIM.mob}" placeholder="${esc(defName(sel))}" value="${esc(e.name||'')}"></label>
       <label class="f">Horde name<input class="inp" id="lb-horde" maxlength="${LIM.mob}" placeholder="${esc(defHorde(sel))}" value="${esc(e.horde||'')}"></label>
       <label class="f">Lore<textarea class="inp" id="lb-lore" maxlength="${LIM.lore}" placeholder="${esc(defLore(sel))}">${esc(e.lore||'')}</textarea><span class="small muted">Leave a box empty to keep the default.</span></label>
@@ -3986,14 +4062,14 @@ function renderVShop(m){
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="shopcv" width="480" height="300" aria-label="${forge?'Your forge':'Your shop'}"></canvas>
       <div class="shopsign"><span>${forge?'The Forge':'Ye Olde Shoppe'}</span></div>
-      <button class="go${forge?' back':''}" id="go-room" aria-label="${forge?'Back to the shop':'Go to the forge'}"><i></i>${forge?'SHOP':'FORGE'}</button></div>
+      <button class="go${forge?' back':''}" id="go-room" aria-label="${forge?'Back to the shop':'Go to the forge'}"><i></i>${forge?'Shop':'Forge'}</button></div>
     <div class="below wrap"><div class="stack">${forge?`
       ${tip('forge')}
       <div><h3>Give ${P.him} gold</h3><div class="px vpanel"><div class="row2"><input class="inp" id="gift" type="number" min="1" max="999" value="20" aria-label="Gold to give"><button class="btn hex" id="gift-go">Give</button></div><p class="small muted">${P.He} has ${S.gold} gold to spend on gear here.</p></div></div>
       ${more('fstock',`This week’s gear · ${S.stock.keys.length}`,`<div class="vlist">${S.stock.keys.filter(k=>GEAR[k]).sort(byRarity).map(gearRow).join('')||'<div class="px empty">The racks are bare.</div>'}</div>
         <button class="btn ghost block" id="reroll">Roll a new stock now</button><p class="small muted">A new stock rolls in by itself every Monday.</p>`)}
       ${more('fcat','Add gear from the catalog',RARITY.map((R,r)=>{ const ks=Object.keys(GEAR).filter(k=>GEAR[k].r===r&&!inStock(k)).sort(byRarity);
-        return ks.length?`<details class="cat"><summary style="color:${R.c}">${R.n} <span class="muted small">(${ks.length})</span></summary><div class="vlist">${ks.map(gearRow).join('')}</div></details>`:''; }).reverse().join(''))}`
+        return ks.length?`<details class="cat"><summary><i class="rdot" style="background:${R.c}"></i>${R.n} <span class="muted small">(${ks.length})</span></summary><div class="vlist">${ks.map(gearRow).join('')}</div></details>`:''; }).reverse().join(''))}`
     :`
       ${tip('vshop')}
       ${vhome('vshop',`
@@ -4050,7 +4126,7 @@ function renderVShop(m){
     return;
   }
   $('#lt-go').onclick=()=>{ sync(); const t=ld.text.trim(); if(!t){ toast('An empty letter? Cruel, even for you.'); return; } if(+ld.days<=S.streak){ toast(`${P.He}’s already past that. Pick a longer streak.`); return; }
-    S.letters.push({id:nid(),days:+ld.days,text:clip(t,LIM.letter)}); S.letters=S.letters.filter(l=>!l.open).concat(S.letters.filter(l=>l.open).slice(-12)); tellHero({ic:'scroll',h:'A SEALED LETTER',t:`It’s in your Bag. It opens at a ${ld.days}-day streak, and not one day sooner.`}); soft(); sfx('seal'); ui.letDraft=null; ui.vsec={}; save(); rerender(); toast('Sealed.'); };
+    S.letters.push({id:nid(),days:+ld.days,text:clip(t,LIM.letter)}); S.letters=S.letters.filter(l=>!l.open).concat(S.letters.filter(l=>l.open).slice(-12)); tellHero({ic:'scroll',h:'A sealed letter',t:`It’s in your Bag. It opens at a ${ld.days}-day streak, and not one day sooner.`}); soft(); sfx('seal'); ui.letDraft=null; ui.vsec={}; save(); rerender(); toast('Sealed.'); };
   m.querySelectorAll('[data-lx]').forEach(b=>b.onclick=()=>{ sync(); S.letters=S.letters.filter(l=>l.id!==b.dataset.lx); save(); rerender(); toast('Burned. The letter, not the bridge.'); });
   m.querySelectorAll('[data-hold]').forEach(b=>b.onclick=()=>{ const it=S.bag.find(x=>x.id===b.dataset.hold), w=$('#hb-why').value.trim(); if(!it) return; if(it.held){ delete it.held; tellHero({t:`You can have “${it.name}” back. For now.`}); } else { it.held=clip(w,LIM.taunt)||'1'; tellHero({t:`“${it.name}” is mine until further notice.${w?' '+w:''}`}); } save(); rerender(); toast(it.held?'Confiscated.':'Given back.'); });
   m.querySelectorAll('[data-bin]').forEach(b=>b.onclick=()=>{ const it=S.bag.find(x=>x.id===b.dataset.bin); if(!it||!pactOn('bin')||it.used) return; if(!confirm(`Destroy “${it.name}” for good? ${P.He} won’t get the V.coins back.`)) return;
@@ -4062,7 +4138,7 @@ function renderVShop(m){
   $('#cf').onsubmit=e=>{ e.preventDefault(); sync(); const name=cd.name.trim(), gold=clampN(parseInt(cd.gold,10)||0,0,LIM.coins), quest=cd.quest.trim();
     if (!name&&!gold){ toast('Put something in it first. You’re cruel, not cheap.'); return; } if (cd.mimic&&!quest){ toast('Give the mimic a quest first.'); return; }
     S.chests.push({id:nid(), name, desc:cd.desc.trim(), icon:cd.icon, gold, mimic:cd.mimic, quest:cd.mimic?quest:'', taunt:cd.mimic?cd.taunt.trim():''});
-    tellHero({ic:'chest', h:'A CHEST!', t:'Something is waiting in your Bag. Go on. Open it.'});
+    tellHero({ic:'chest', h:'A chest!', t:'Something is waiting in your Bag. Go on. Open it.'});
     if(!cd.mimic) soft(); ui.chestDraft=null; ui.vsec={}; save(); rerender(); toast(`Sent. It’s in ${P.his} Bag.`); };
   m.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{ sync(); S.chests=S.chests.filter(c=>c.id!==b.dataset.cx); save(); rerender(); toast('Taken back.'); });
   bindSecs(m,'vshop',sync); bindMaker(m,sync); bindPrize(m,sync); $('#sf-price').onchange=()=>{ sync(); rerender(); };
@@ -4147,10 +4223,10 @@ function renderRoom(m, rk){
   const d=ui.dec, lay0=layOf(rk);
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="rmcv" width="480" height="300" aria-label="${R.n}"></canvas>
-      <div class="plate hex corner"><b>${R.n.toUpperCase()}</b><span>${S.infamy} Infamy</span></div>
-      ${spots.map(s=>{ const [px,py]=pinAt(rk,s,d.spot), on=s===d.spot; return py<14||py>288?'':`<button class="decpin${on?' on':''}" data-spot="${s}" style="left:${(px/4.8).toFixed(1)}%;top:${(py/3).toFixed(1)}%" aria-pressed="${on}" aria-label="${SPOT_N[s]}: ${lay0[s]?esc(PC[lay0[s]].n):'empty'}"><i>${s==='walls'?'WALLS':lay0[s]?'':'+'}</i></button>`; }).join('')}
-      <button class="go back" id="go-gr" aria-label="Back to your grounds"><i></i>${out?'DONE':'GROUNDS'}</button>
-      ${R.mirror?'<button class="go" id="go-mir" aria-label="Look in the mirror: change your look"><i></i>MIRROR</button>':''}</div>
+      <div class="plate hex corner"><b>${R.n}</b><span>${S.infamy} Infamy</span></div>
+      ${spots.map(s=>{ const [px,py]=pinAt(rk,s,d.spot), on=s===d.spot; return py<14||py>288?'':`<button class="decpin${on?' on':''}" data-spot="${s}" style="left:${(px/4.8).toFixed(1)}%;top:${(py/3).toFixed(1)}%" aria-pressed="${on}" aria-label="${SPOT_N[s]}: ${lay0[s]?esc(PC[lay0[s]].n):'empty'}"><i>${s==='walls'?'Walls':lay0[s]?'':'+'}</i></button>`; }).join('')}
+      <button class="go back" id="go-gr" aria-label="Back to your grounds"><i></i>${out?'Done':'Grounds'}</button>
+      ${R.mirror?'<button class="go" id="go-mir" aria-label="Look in the mirror: change your look"><i></i>Mirror</button>':''}</div>
     <div class="below wrap"><div class="stack">
       <div class="chips roomchips">${DEC_ROOMS.map(k=>`<button class="chip px" data-room="${k}" aria-pressed="${k===rk}">${ROOMS[k].n}</button>`).join('')}</div>
       ${decorHTML(rk)}
@@ -4182,8 +4258,8 @@ function renderRookery(m){
   const ln=(a,b)=>`<div class="switch"><span>${a}</span><b>${b}</b></div>`;
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="rkcv" width="480" height="300" aria-label="Your rookery"></canvas>
-      <div class="plate hex corner"><b>ROOKERY</b><span>${(S.reports||[]).length} reports</span></div>
-      <button class="go back" id="go-gr" aria-label="Back to your grounds"><i></i>GROUNDS</button></div>
+      <div class="plate hex corner"><b>Rookery</b><span>${(S.reports||[]).length} reports</span></div>
+      <button class="go back" id="go-gr" aria-label="Back to your grounds"><i></i>Grounds</button></div>
     <div class="below wrap"><div class="stack"><button class="btn hex block" id="rk-ch">Read the Chronicle</button><div><h3>Scouting reports</h3>${(S.reports||[]).length?S.reports.map(r=>`<details class="cat"><summary>Day ${r.day} · ${esc(dayLabel(r.date))} · <span style="color:${r.out==='slain'?'var(--ok)':r.out==='fled'?'var(--bad)':'var(--muted)'}">${OUTCOME[r.out]}</span></summary><div class="px vpanel rep">${reportRows(r,ln)}</div></details>`).join('')
         :'<p class="small muted">Your raven reports at the end of each day.</p>'}</div></div></div>`;
   stageLoop($('#rkcv'),drawRookery); $('#rk-ch').onclick=()=>showChronicle();
@@ -4199,9 +4275,9 @@ function renderTheater(m){
   const planUse=Object.entries(S.plans).filter(([,p])=>p.csA===T.k||p.csK===T.k).map(([d,p])=>esc(dayLabel(d))+(p.csA===T.k?' (arrives)':' (falls)'));
   m.classList.add('split');
   m.innerHTML=`<div class="stage"><canvas id="cscv" width="${CW}" height="${CH}" aria-label="${esc(T.n)}, picture ${pan+1} of ${n}"></canvas>
-      <div class="plate hex"><b>${esc(T.n.toUpperCase())}</b><span>${pan+1} of ${n}</span></div>
+      <div class="plate hex"><b>${esc(T.n)}</b><span>${pan+1} of ${n}</span></div>
       <button class="csnav l" id="cs-prev" aria-label="Previous picture" ${pan?'':'disabled'}>◀</button><button class="csnav r" id="cs-next" aria-label="Next picture" ${pan<n-1?'':'disabled'}>▶</button>
-      <button class="go back" id="go-lair" aria-label="Back to your grounds"><i></i>GROUNDS</button></div>
+      <button class="go back" id="go-lair" aria-label="Back to your grounds"><i></i>Grounds</button></div>
     <div class="below wrap"><div class="stack">
       ${tip('theater')}
       <div class="px vpanel">
@@ -4265,7 +4341,7 @@ function renderSpells(m){
       <label class="f">Time to finish it<select class="inp" id="sp-min">${HASTE_MIN.filter(n=>n*60000<=left).map(n=>`<option value="${n}">${n<60?n+' minutes':n/60+' hour'+(n>60?'s':'')}</option>`).join('')}</select></label>`,
     riddle:`<label class="f">Which quest<select class="inp" id="sp-q">${riddleable().map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></label>
       <label class="f">Your riddle<textarea class="inp" id="sp-rid" maxlength="${LIM.riddle}" placeholder="e.g. I’m full every night and empty every morning. What am I?"></textarea></label>`}[sp.k]||'';
-  const stamp=blank?'':castT(sp.k)?'<span class="stamp cast">CAST TODAY</span>':spellRest(sp.k)?`<span class="stamp not">${spellRest(sp.k)} DAY${spellRest(sp.k)>1?'S':''}</span>`:why?'<span class="stamp not">NOT NOW</span>':'<span class="stamp">READY</span>';
+  const stamp=blank?'':castT(sp.k)?'<span class="stamp cast">Cast today</span>':spellRest(sp.k)?`<span class="stamp not">${spellRest(sp.k)} day${spellRest(sp.k)>1?'s':''}</span>`:why?'<span class="stamp not">Not now</span>':'<span class="stamp">Ready</span>';
   m.classList.add('split');
   // the open book: sigil and name on the left page, what it does and an ink stamp on the right
   m.innerHTML=`<div class="stage book"><div class="tome ${turn}" style="--c:${sp.c}">
@@ -4280,7 +4356,7 @@ function renderSpells(m){
     <div class="below wrap"><div class="stack">
       <div class="contents" role="tablist" aria-label="Spellbook pages">${PAGES.map((x,j)=>{ const bl=!SPELLS.includes(x);
         return `<button role="tab" style="--c:${x.c}" data-k="${x.k}" aria-selected="${j===i}" aria-label="Page ${j+1}: ${esc(x.n)}${!bl&&castT(x.k)?', cast today':''}">${bl?'<b class="q">?</b>':`<img alt="" src="${url(icon(x.ic))}">`}<b>${ROMAN[j]}</b>${!bl&&castT(x.k)?'<i class="ck">&#10003;</i>':''}</button>`; }).join('')}</div>
-      <div class="px vpanel incant"><h3 style="margin:0;color:var(--gold)">${blank?'An empty page':'Incantation'}</h3><p class="small" style="margin:0">${esc(sp.d())}</p>
+      <div class="px vpanel incant"><h3 style="margin:0">${blank?'An empty page':'Incantation'}</h3><p class="small" style="margin:0">${esc(sp.d())}</p>
         ${blank?'':`${why?`<p class="small muted" style="margin:0">${why}</p>`:form}<button class="btn hex block" id="sp-cast" ${why?'disabled':''}>Cast ${esc(sp.n)}</button>`}</div>
       </div></div>`;
   // turning pages: corner arrows, the ribbons below, or a swipe across the book
@@ -4296,14 +4372,14 @@ function renderSpells(m){
     ambush:()=>{ const name=ad.name.trim(); if(!name){ toast('Write the ambusher’s quest first.'); return false; }
       const gold=clampN(parseInt(ad.gold,10)||1,1,LIM.coins), taunt=clip(ad.taunt.trim(),LIM.taunt), art=rmob();
       S.amb={...art, gold, state:'alive'}; S.tasks.unshift({id:nid(), name, dmg:0, amb:true, taunt, done:false, hit:false});
-      tellHero({ic:'sword', h:'AMBUSH!', t:(taunt?taunt+' ':'')+`A ${mobName(art)} jumped you! Finish “${name}” to drive it off.`});
+      tellHero({ic:'sword', h:'Ambush!', t:(taunt?taunt+' ':'')+`A ${mobName(art)} jumped you! Finish “${name}” to drive it off.`});
       ui.ambDraft={name:'', gold:ad.gold, taunt:''}; return `A ${mobName(art)} lies in wait behind ${P.him}.`; },
     haste:()=>{ const t=S.tasks.find(x=>x.id===$('#sp-q').value), n=+$('#sp-min').value; if(!t||!n) return false;
-      t.haste=clock()+n*60000; tellHero({ic:'potion', h:'HASTE!', t:`“${t.name}” must be done by ${clockHm(t.haste)}, or it burns up.`});
+      t.haste=clock()+n*60000; tellHero({ic:'potion', h:'Haste!', t:`“${t.name}” must be done by ${clockHm(t.haste)}, or it burns up.`});
       return `“${t.name}” is due by ${clockHm(t.haste)}. Tick tock.`; },
-    fog:()=>{ mb.fog=true; tellHero({ic:'orb', h:'FOG!', t:'A thick fog rolls in. Something is out there… finish a quest to find out what.'}); return 'The fog rolls in.'; },
-    riddle:()=>{ const t=S.tasks.find(x=>x.id===$('#sp-q').value), q=$('#sp-rid').value.trim(); if(!t) return false; if(!q){ toast('Write the riddle first.'); return false; } t.riddle={q:clip(q,LIM.riddle)}; tellHero({ic:'scroll',h:'A RIDDLE!',t:'One of your quests is hiding. Tap it in your Quest Log and guess.'}); return 'Hidden. This should be good.'; },
-    blessing:()=>{ mb.bless=true; soft(); tellHero({ic:'star', h:'BLESSING!', t:'Today’s mob drops double gold when it falls. Don’t get used to it.'}); return 'Blessed. Double gold today. How soft of you.'; }};
+    fog:()=>{ mb.fog=true; tellHero({ic:'orb', h:'Fog!', t:'A thick fog rolls in. Something is out there… finish a quest to find out what.'}); return 'The fog rolls in.'; },
+    riddle:()=>{ const t=S.tasks.find(x=>x.id===$('#sp-q').value), q=$('#sp-rid').value.trim(); if(!t) return false; if(!q){ toast('Write the riddle first.'); return false; } t.riddle={q:clip(q,LIM.riddle)}; tellHero({ic:'scroll',h:'A riddle!',t:'One of your quests is hiding. Tap it in your Quest Log and guess.'}); return 'Hidden. This should be good.'; },
+    blessing:()=>{ mb.bless=true; soft(); tellHero({ic:'star', h:'Blessing!', t:'Today’s mob drops double gold when it falls. Don’t get used to it.'}); return 'Blessed. Double gold today. How soft of you.'; }};
   $('#sp-cast').onclick=()=>{ if (spellWhy(sp.k)) return; sync(); const msg=spells[sp.k](); if(!msg) return;
     mb.cast={...(mb.cast||{}), [sp.k]:1}; S.spellDay[sp.k]=S.date; sfx('spell'); save(); renderTabs(); rerender(); toast(msg); };
 }
@@ -4358,7 +4434,7 @@ function renderVRules(m){
         ${more('msicon',`Icon <img alt="" src="${url(icon(md.icon))}">`,`<div class="pick" id="ms-pick">${ICON_KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${md.icon===k}"><img alt="" src="${url(icon(k))}"></button>`).join('')}</div>`)}
         <button class="btn hex block" type="submit">Set it</button></form>`)}
     ${vsec('rules','test','Settings and saves',`<div class="px vpanel">
-      <button class="btn hex block" id="pc-set">Sound and settings</button>
+      <button class="btn ghost block" id="pc-set">Sound and settings</button>
       ${solo()?'':'<button class="btn ghost block" id="pc-tour">Replay the walkthrough</button>'}
       <button class="btn ghost block" id="pc-bk">Back up or restore</button><button class="btn ghost block" id="pc-title">Back to the title screen</button>
       ${solo()?`<button class="btn ghost block" id="pc-quiz">Retake the solo questions</button>`:''}<button class="btn ghost block" id="pc-cls">Let ${P.him} pick a new class</button></div>
@@ -4379,7 +4455,7 @@ function renderVRules(m){
   if (m.querySelector('[data-open="pact"]')) m.querySelector('[data-open="pact"]').onclick=showPact; m.querySelectorAll('[data-pa]').forEach(b=>b.onclick=showPact);
   const xp0=xpSet();   // he only hears about it once she lets go of the slider
   if ($('#vr-xp')) $('#vr-xp').oninput=e=>{ S.xpLoss=+e.target.value; save(); $('#vr-xv').textContent=xpVal(); $('#vr-xt').textContent=xpText(); };
-  if ($('#vr-xp')) $('#vr-xp').onchange=()=>{ if(xpSet()===(ui.xpTold??xp0)) return; ui.xpTold=xpSet(); tellHero({ic:'scroll',h:'A NEW DECREE',t:xpSet()?`From tomorrow, a mob that gets away takes ${xpSet()}% of a level’s EXP with it. Yes, you can drop levels. So don’t let it.`:'Mobs that get away no longer take your EXP. You’re welcome.'}); save(); };
+  if ($('#vr-xp')) $('#vr-xp').onchange=()=>{ if(xpSet()===(ui.xpTold??xp0)) return; ui.xpTold=xpSet(); tellHero({ic:'scroll',h:'A new decree',t:xpSet()?`From tomorrow, a mob that gets away takes ${xpSet()}% of a level’s EXP with it. Yes, you can drop levels. So don’t let it.`:'Mobs that get away no longer take your EXP. You’re welcome.'}); save(); };
   $('#vr-dmg').onchange=e=>{ S.showDmg=e.target.checked; save(); };
   $('#pc-tod').onchange=e=>{ S.tod=e.target.value; save(); toast('Scenes now show: '+(S.tod==='auto'?'the phone clock ('+getTod()+')':S.tod)+'.'); };
   $('#vd-spawn').onchange=e=>{ S.spawnMin=+e.target.value; save(); tick(); render(); toast('Mobs now spawn at '+hm(S.spawnMin)+'.'); };
@@ -4450,12 +4526,12 @@ function endSick(){ const m=S.mob; S.sick=null;
 const SOFT=[[3,'I heard she smiled yesterday. Nobody tell her I told you.'],[8,'She keeps a list of things you like. It’s in a locked drawer. It’s two pages long.'],[15,'She asked the cook what you eat when you’re sad.'],
   [30,'She practised saying “well done” in the mirror. Twice.'],[50,'There’s a drawing of you in the throne room. Behind the curtain. With a little heart.'],[80,'She told the raven she’s proud. The raven told everyone.'],[120,'We’ve all agreed. She’s soft. We’ll deny it if you ask.']];
 const SOFT_DENY=['Lies. Goblins lie.','I have no idea what they mean. Back to work.','That goblin has been reassigned to the moat.'];
-function soft(n=1){ if(solo()) return; S.soft=(S.soft||0)+n; const i=SOFT.filter(x=>x[0]<=S.soft).length; if(i>(S.softSeen||0)){ S.softSeen=i; S.softNew=i; tellHero({ic:'heart',h:'GOBLIN GOSSIP',t:SOFT[i-1][1]}); } }
+function soft(n=1){ if(solo()) return; S.soft=(S.soft||0)+n; const i=SOFT.filter(x=>x[0]<=S.soft).length; if(i>(S.softSeen||0)){ S.softSeen=i; S.softNew=i; tellHero({ic:'heart',h:'Goblin gossip',t:SOFT[i-1][1]}); } }
 
 /* ---- Sealed letters: she writes one, picks a streak, and it sits in his Bag until he gets there ---- */
 const LETTER_MAX=3, LETTER_DAYS=[3,7,14,21,30,50,75,100,180,365];
 const NPC_LETTER={days:14,text:'Two weeks. I had a whole speech ready about how you’d quit by day four. I’ve had to throw it away. It was a good speech.\n\nDon’t let this go to your head. But do keep going.'};
-function lettersReady(){ (S.letters||[]).forEach(l=>{ if(!l.open&&!l.ready&&S.streak>=l.days){ l.ready=1; tellHero({ic:'scroll',h:'A SEAL BREAKS',t:`${l.days} days in a row. The letter in your Bag can be opened now.`}); } }); }
+function lettersReady(){ (S.letters||[]).forEach(l=>{ if(!l.open&&!l.ready&&S.streak>=l.days){ l.ready=1; tellHero({ic:'scroll',h:'A seal breaks',t:`${l.days} days in a row. The letter in your Bag can be opened now.`}); } }); }
 
 /* ---- Quest seasons: themed ideas for the "More ideas" button ---- */
 const SEASONS={ clean:{n:'Spring cleaning',l:[['Clear out one drawer',1,'What lives in there? Do I want to know?'],['Wash the windows in one room',2,'I’d like to be able to see you suffer.'],['Give away five things you never use',2,'Five. The goblins will take four.'],['Clean behind something heavy',2,'Something moved back there. Good luck.'],['Wipe down every light switch',1,'Small. Grubby. Like my army.'],['Sort the wardrobe and donate a bag',3,'That shirt was a crime. Release it.'],['Scrub the shower until it shines',2,'I want to see my crown in it.'],['Empty and wipe the fridge',2,'That jar has seniority over you.']]},
@@ -4484,7 +4560,7 @@ const chapterOf=w=>{ const star=w.l.find(e=>e.o==='slain'&&e.boss)||w.l.filter(e
 function showChronicle(i){
   const w=chronicleWeeks(); if(!w.length){ toast('The first page writes itself when today ends.'); return; }
   const n=i==null?w.length-1:Math.max(0,Math.min(w.length-1,i)), p=w[n], won=p.l.filter(e=>e.o==='slain').length;
-  const o=sheet(`<div class="hd">Chapter ${n+1}<br>${esc(chapterOf(p))}</div><div class="sub">${esc(dayLabel(p.l[0].date))} to ${esc(dayLabel(p.l[p.l.length-1].date))} · ${won} won</div>
+  const o=sheet(`<div class="sub top">Chapter ${n+1}</div><div class="hd">${esc(chapterOf(p))}</div><div class="sub">${esc(dayLabel(p.l[0].date))} to ${esc(dayLabel(p.l[p.l.length-1].date))} · ${won} won</div>
     <div class="tale">${p.l.map(e=>`<div class="day"><img alt="" src="${url(e.o==='slain'?mobThumb(e):mobShade(e))}"><div><p>${esc(taleOf(e))}</p>${e.taunt?`<small>${esc(S.villName)}: “${esc(e.taunt)}”</small>`:''}${e.note?`<small class="hand">${esc(e.note)}</small>`:''}</div></div>`).join('')}</div>
     <div class="btnrow"><button class="btn ghost" id="ch-p" ${n?'':'disabled'} aria-label="Previous chapter">&lsaquo;</button><button class="btn" id="ch-s">Share</button><button class="btn ghost" id="ch-n" ${n<w.length-1?'':'disabled'} aria-label="Next chapter">&rsaquo;</button></div><button class="btn ghost block" id="ch-x">Close the book</button>`,'The Chronicle','chron');
   if (!o) return; sfx('page');
@@ -4602,7 +4678,7 @@ function settlePact(k){
   return true;
 }
 const tellVill=(t,id)=>{ if(id&&S.vnews.some(n=>n.id===id)) return; S.vnews=S.vnews.concat({id:id||nid(),t}).slice(-8); };
-const tellOther=t=>{ if(ui.role==='vill') tellHero({ic:'scroll',h:'YOUR AGREEMENT',t}); else tellVill(t); };
+const tellOther=t=>{ if(ui.role==='vill') tellHero({ic:'scroll',h:'Your agreement',t}); else tellVill(t); };
 // one of them changes an answer. quiet = the first questions (nobody is told, no cooldown)
 function answerPact(k,a,quiet=false){
   const s=side(), was=pactGoal(k), p=S.pact[k]={...PACT0,...S.pact[k]}, will=a==='yes'&&p[s==='h'?'v':'h']==='yes';
@@ -4664,7 +4740,7 @@ function renderPactQ(m){
   m.innerHTML=`<div class="stack pactq"><div class="hrow"><h2>Before you begin</h2><span class="muted">Question ${i+1} of ${n}</span></div>
     ${i?'':`<p class="muted">Five harsher extras. All of them are off unless you both want them. ${esc(otherName())} answers alone too, and won’t see a “no”.</p>`}
     <div class="px vpanel pqcard"><img alt="" src="${url(d.ic(),88)}"><h3>${d.n}</h3><p>${d[s]}</p></div>
-    ${s==='h'&&d.lims?`<div class="px vpanel"><b>If yes, never more than</b><div class="ideas">${[...d.lims,null].map(v=>`<button type="button" class="idea" data-ql="${v??''}" aria-pressed="${lim===v}">${v==null?'No limit':v+'%'}</button>`).join('')}</div></div>`:''}
+    ${s==='h'&&d.lims?`<div class="px vpanel"><h3>If yes, never more than</h3><div class="ideas">${[...d.lims,null].map(v=>`<button type="button" class="idea" data-ql="${v??''}" aria-pressed="${lim===v}">${v==null?'No limit':v+'%'}</button>`).join('')}</div></div>`:''}
     <button class="btn block" data-a="yes">Yes, bring it on</button><button class="btn ghost block" data-a="talk">Let’s talk about it</button><button class="btn ghost block" data-a="no">No thanks</button>
     <p class="small muted" style="text-align:center">You can switch any of these on or off later, in Settings.</p>${i?'<button class="link" id="pq-back">Back</button>':'<button class="link" id="pq-skip">Not now, leave everything off</button>'}</div>`;
   m.querySelectorAll('[data-ql]').forEach(b=>b.onclick=()=>{ ui.pq.lim=b.dataset.ql===''?null:+b.dataset.ql; renderMain(); });
@@ -4673,7 +4749,7 @@ function renderPactQ(m){
 }
 // "Let's talk": the question itself, with this side's two answers. In the chat it's pinned on top
 const talks=()=>S.mode==='duo'&&pactBoth()?PACT_K.filter(k=>pactState(k)==='talk'&&pactP(k)[side()]!=='yes'):[];
-const talkCard=k=>{ const p=pactP(k), other=p[side()==='h'?'v':'h']; return `<div class="talkcard"><b>${PACT[k].n}</b><span>${other==='yes'?`${esc(otherName())} said yes. You wanted to talk.`:'You both wanted to talk about this one.'}</span><div class="btnrow"><button type="button" class="btn" data-tk="yes" data-k="${k}">I’m in</button><button type="button" class="btn ghost" data-tk="no" data-k="${k}">Leave it off</button></div></div>`; };
+const talkCard=k=>{ const p=pactP(k), other=p[side()==='h'?'v':'h']; return `<div class="talkcard"><b>${PACT[k].n}</b><span>${other==='yes'?`${esc(otherName())} said yes. You wanted to talk.`:'You both wanted to talk about this one.'}</span><div class="btnrow"><button type="button" class="btn ghost" data-tk="no" data-k="${k}">Leave it off</button><button type="button" class="btn" data-tk="yes" data-k="${k}">I’m in</button></div></div>`; };
 const bindTalk=(o,after)=>o.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k, a=b.dataset.tk; answerPact(k,a); toast(a==='no'?'It stays off.':pactGoal(k)?`“${PACT[k].n}” starts tomorrow.`:`Now it’s up to ${otherName()}.`); after(); });
 function showTalk(k){ const o=sheet(`<div class="hd">Let’s talk</div><p class="slain">${PACT[k][side()]}</p>${talkCard(k)}<button class="btn ghost block" id="tk-x">Not yet</button>`,'Let’s talk','plain',()=>render()); if(!o) return; $('#tk-x').onclick=o.shut; bindTalk(o,o.shut); }
 // the little card that brings either of them back to the questions
@@ -4783,7 +4859,7 @@ function renderLair(m){
   m.classList.add('split');
   m.innerHTML=`<div class="stage lairv" id="lstage"><div class="lpic" id="lpic"><canvas id="grcv" class="pan" width="480" height="580" aria-label="Your castle grounds. Scroll up and down to look around, tap a building"></canvas>
       <div class="glabels">${BLD.map(b=>`<button class="glab" data-b="${b.k}" aria-label="${b.n}: ${b.d}">${b.s}</button>`).join('')}</div></div>
-      <button class="gnav u" id="gr-l" aria-label="Look further back">▲</button><button class="gnav d" id="gr-r" aria-label="Look closer">▼</button><button class="go" id="go-dec"><i></i>DECORATE</button></div>
+      <button class="gnav u" id="gr-l" aria-label="Look further back">▲</button><button class="gnav d" id="gr-r" aria-label="Look closer">▼</button><button class="go" id="go-dec"><i></i>Decorate</button></div>
     <div class="vsheet" id="vsheet"><button class="vgrip" id="vgrip"><img alt="" src="${url(CROWN())}"></button><div class="vpar" id="vpar"><div class="stack">
       <div class="hrow"><h2>Today</h2><span class="muted">${done} of ${S.tasks.length} done</span></div>
       ${lairNeeds(proofs,toDeliver)}${doneBlock()}${pactCard()}${chatBtn()}${wickedBlock()}${tip('lair')}${starter()}
@@ -4810,7 +4886,7 @@ function renderLair(m){
   $('#go-dec').onclick=()=>{ ui.lairRoom=ROOMS[ui.decRoom]?ui.decRoom:'grounds'; ui.dec=null; renderMain(); }; bindSecs(m,'lair'); bindTip(m); bindStarter(m); bindPactCard(m);
   m.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{ const t=toReact()[0]; if(!t) return; b.dataset.re?sendReact(b.dataset.re,t.id):showReacts(t.id); });
   m.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>({gap:()=>showGap(),quest:()=>openVill('mobs','add'),spell:()=>{ const s=SPELLS.find(s=>!spellWhy(s.k)); if(s) ui.spellSel=s.k; openVill('spells'); }})[b.dataset.wk]());
-  m.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{ const p=S.prizes.find(x=>x.id===b.dataset.cl), c=claimNow(); if(!p||!c) return; S.owed=S.owed.filter(o=>!o.got).concat({id:c.id,name:p.name,date:S.date}); S.claim=null; tellHero({ic:'heart',h:'YOU OWE HER',t:`${p.name}. A deal’s a deal.`}); save(); renderTabs(); rerender(); toast(`${P.He}’ll hear about it.`); });
+  m.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{ const p=S.prizes.find(x=>x.id===b.dataset.cl), c=claimNow(); if(!p||!c) return; S.owed=S.owed.filter(o=>!o.got).concat({id:c.id,name:p.name,date:S.date}); S.claim=null; tellHero({ic:'heart',h:'You owe her',t:`${p.name}. A deal’s a deal.`}); save(); renderTabs(); rerender(); toast(`${P.He}’ll hear about it.`); });
   m.querySelectorAll('[data-ow]').forEach(b=>b.onclick=()=>{ const o=S.owed.find(x=>x.id===b.dataset.ow); if(!o) return; o.got=1; tellHero({t:`“${o.name}”: received. Consider that debt paid.`}); save(); renderTabs(); rerender(); toast('Paid in full.'); });
   m.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{ const it=S.bag.find(x=>x.id===b.dataset.dl); it.delivered=true; soft(); save(); renderTabs(); rerender(); toast('Marked as delivered.'); });
   m.querySelectorAll('[data-pf-ok],[data-pf-no]').forEach(b=>b.onclick=()=>{ const ok=!!b.dataset.pfOk, t=S.tasks.find(x=>x.id===(b.dataset.pfOk||b.dataset.pfNo)); if(!t) return;
@@ -4818,7 +4894,7 @@ function renderLair(m){
   if (S.reportNew) setTimeout(showReport,300);
   bindChat();
   const answer={deny:()=>{ S.softNew=0; return pickOf(SOFT_DENY); }, news:()=>{ S.vnews=[]; return ''; },
-    'beg-ok':()=>{ S.beg=null; breakCurse('her'); soft(2); return 'Lifted. You’re getting soft.'; }, 'beg-no':()=>{ S.beg=null; tellHero({ic:'ring',h:'NOT GOOD ENOUGH',t:'I’ve heard better begging from a goblin. Try again.'}); return `Refused. ${P.He} can try again.`; },
+    'beg-ok':()=>{ S.beg=null; breakCurse('her'); soft(2); return 'Lifted. You’re getting soft.'; }, 'beg-no':()=>{ S.beg=null; tellHero({ic:'ring',h:'Not good enough',t:'I’ve heard better begging from a goblin. Try again.'}); return `Refused. ${P.He} can try again.`; },
     well:()=>{ const v=$('#sick-note').value.trim(); if(!v) return 'Write something first.'; S.sick.note=clip(v,LIM.taunt); S.sick.seen=0; soft(2); return 'Delivered by a very quiet goblin.'; },
     'rest-ok':()=>{ if(S.mob.state==='alive'||S.mob.state==='coming') restDay(); S.req=null; soft(); return 'Rest day granted. So generous.'; },
     'rest-no':()=>{ S.req.no=true; return 'Refused. The mob stays.'; },
@@ -4887,7 +4963,7 @@ function checkCurse(){ const c=S.curse; if(!c||!S.date) return false; const done
   if(!done&&!old&&!off) return false; breakCurse(done?'done':old?'old':'off'); return true; }
 function breakCurse(why){ const c=S.curse; if(!c) return; const g=GEAR[c.k], n=g?gName(c.k):'It'; S.curse=null; S.beg=null; S.gear=S.gear.filter(k=>k!==c.k);
   if (g&&S.equip[g.slot]===c.k){ delete S.equip[g.slot]; if(c.was&&S.gear.includes(c.was)) S.equip[g.slot]=c.was; }
-  tellHero({ic:'ring',h:'THE CURSE IS BROKEN!',t:why==='her'?`Fine. I’ve lifted it. “${n}” is only dust now.`:why==='old'?`Two weeks is long enough, even for me. “${n}” crumbles to dust.`:`“${n}” slips off and crumbles to dust. Enjoy it while it lasts.`});
+  tellHero({ic:'ring',h:'The curse is broken!',t:why==='her'?`Fine. I’ve lifted it. “${n}” is only dust now.`:why==='old'?`Two weeks is long enough, even for me. “${n}” crumbles to dust.`:`“${n}” slips off and crumbles to dust. Enjoy it while it lasts.`});
   if (why!=='her') tellVill(why==='done'?`${S.heroName||'The Hero'} broke the curse on “${n}”.`:why==='old'?`“${n}” wore off. Two weeks is the limit.`:`The curse on “${n}” is gone: cursed items are off now.`,'cb'+c.k); }
 function showCurse(fresh){
   const c=S.curse; if(!c||!GEAR[c.k]) return; if(document.querySelector('.overlay')){ if(fresh) setTimeout(()=>showCurse(true),300); return; } c.seen=1; const n=gName(c.k), have=curseHave(c), word={quests:'Quest',days:'Day',streak:'Win'}[c.off];
@@ -4940,7 +5016,7 @@ function bindMaker(m,sync){
     if (S.custom.length>=MK_MAX){ const i=S.custom.findIndex(x=>itemAt(x)==='gone'); if(i<0) return toast('That’s plenty of items. Take one back first.'); S.custom.splice(i,1); }
     S.custom=S.custom.concat(c); regCustom();
     if (d.to==='chest'){ S.chests.push({id:nid(),name:'',desc:'',icon:'star',gold:0,mimic:false,quest:'',taunt:'',gear:c.k}); tellHero({ic:'chest',h:'A CHEST!',t:'Something is waiting in your Bag. Go on. Open it.'}); }
-    else if (d.to==='forge') tellHero({ic:'shield',h:'NEW AT THE FORGE',t:`The blacksmith just finished something: “${name}”. One of a kind.`});
+    else if (d.to==='forge') tellHero({ic:'shield',h:'New at the forge',t:`The blacksmith just finished something: “${name}”. One of a kind.`});
     if (!d.bad) soft(2); ui.mk=null; save(); sfx('seal'); $('#mk-name').value=''; $('#mk-desc').value=''; ui.vsec={}; again(); toast(d.bad?'Sent. Try to look innocent.':'Sent. How sweet of you.'); };
 }
 
